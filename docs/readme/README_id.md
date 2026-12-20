@@ -35,6 +35,12 @@ Skill ini bekerja dengan Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI,
 npx skills add ahmedelakkad/kill-or-build
 ```
 
+Di Claude Code, Anda juga bisa memasangnya sebagai plugin:
+
+```text
+/plugin install kill-or-build --marketplace ahmedelakkad/kill-or-build
+```
+
 Lalu minta agen Anda:
 
 ```text
@@ -186,7 +192,7 @@ Folder skill hanya berisi instruksi. Ide, bukti, dan papan peringkat Anda disimp
 ```text
 skills/kill-or-build/
   SKILL.md                  prosedur yang diikuti agen
-  scripts/kob.py            init / new / verdict / board (hanya pustaka standar)
+  scripts/kob.py            init / new / log / edit / verdict / board (hanya pustaka standar)
   templates/                idea.md, check.json, report.md
   references/
     kill-check.md           lapisan query, definisi flag, aturan wedge
@@ -196,6 +202,7 @@ tests/test_kob.py           tes logika putusan
 examples/                   tiga run nyata beserta semua filenya
 docs/INSTALL.md             panduan instalasi untuk setiap agen
 docs/USAGE.md               panduan penggunaan
+.claude-plugin/             plugin dan marketplace Claude Code
 ```
 
 ## Berkontribusi
@@ -209,7 +216,7 @@ docs/USAGE.md               panduan penggunaan
 
 ## Status
 
-**v0.4.0** ([catatan perubahan](../../CHANGELOG.md)) menjalankan pemeriksaan pasar dalam bahasa pembeli, putusan, dan papan peringkat. Setiap putusan mencantumkan pesaing yang dihitung beserta tautan, harga, dan bukti penggunaan. Delapan paket wilayah: global, AS, Inggris dan UE, MENA, Amerika Latin, India, Asia Tenggara, dan Afrika. Berikutnya: tahap validasi mendalam yang mencakup bukti permintaan dan kesediaan membayar. Setelah itu, tahap uji di dunia nyata, dengan batas lulus yang ditulis sebelum uji.
+**v0.4.1** ([catatan perubahan](../../CHANGELOG.md)) menjalankan pemeriksaan pasar dalam bahasa pembeli, putusan, dan papan peringkat. Setiap putusan mencantumkan pesaing yang dihitung beserta tautan, harga, dan bukti penggunaan. Delapan paket wilayah: global, AS, Inggris dan UE, MENA, Amerika Latin, India, Asia Tenggara, dan Afrika. Bisa dipasang dengan `npx skills` atau sebagai plugin Claude Code. Berikutnya: tahap validasi mendalam yang mencakup bukti permintaan dan kesediaan membayar. Setelah itu, tahap uji di dunia nyata, dengan batas lulus yang ditulis sebelum uji.
 
 ## Kredit
 

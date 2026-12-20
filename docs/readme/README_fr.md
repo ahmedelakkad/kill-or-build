@@ -35,6 +35,12 @@ Il fonctionne avec Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Curso
 npx skills add ahmedelakkad/kill-or-build
 ```
 
+Dans Claude Code, vous pouvez aussi l'installer comme plugin :
+
+```text
+/plugin install kill-or-build --marketplace ahmedelakkad/kill-or-build
+```
+
 Ensuite, demandez à votre agent :
 
 ```text
@@ -186,7 +192,7 @@ Le dossier du skill ne contient que des instructions. Vos idées, vos preuves et
 ```text
 skills/kill-or-build/
   SKILL.md                  la procédure que suit l'agent
-  scripts/kob.py            init / new / verdict / board (bibliothèque standard uniquement)
+  scripts/kob.py            init / new / log / edit / verdict / board (bibliothèque standard uniquement)
   templates/                idea.md, check.json, report.md
   references/
     kill-check.md           couches de requêtes, définitions des signaux, règles d'angle d'attaque
@@ -196,6 +202,7 @@ tests/test_kob.py           tests de la logique du verdict
 examples/                   trois vrais passages avec tous leurs fichiers
 docs/INSTALL.md             guide d'installation pour chaque agent
 docs/USAGE.md               guide d'utilisation
+.claude-plugin/             plugin et marketplace Claude Code
 ```
 
 ## Contribuer
@@ -209,7 +216,7 @@ docs/USAGE.md               guide d'utilisation
 
 ## Statut
 
-La **v0.4.0** ([journal des modifications](../../CHANGELOG.md)) fait la vérification du marché dans les langues de l'acheteur, le verdict et le classement. Chaque verdict liste les concurrents comptés avec lien, prix et adoption. Huit packs de région : global, États-Unis, Royaume-Uni et UE, MENA, Amérique latine, Inde, Asie du Sud-Est et Afrique. Ensuite : une étape de validation approfondie, qui couvre les preuves de demande et la volonté de payer. Puis une étape de test en conditions réelles, avec des critères de réussite écrits avant le test.
+La **v0.4.1** ([journal des modifications](../../CHANGELOG.md)) fait la vérification du marché dans les langues de l'acheteur, le verdict et le classement. Chaque verdict liste les concurrents comptés avec lien, prix et adoption. Huit packs de région : global, États-Unis, Royaume-Uni et UE, MENA, Amérique latine, Inde, Asie du Sud-Est et Afrique. Il s'installe avec `npx skills` ou comme plugin Claude Code. Ensuite : une étape de validation approfondie, qui couvre les preuves de demande et la volonté de payer. Puis une étape de test en conditions réelles, avec des critères de réussite écrits avant le test.
 
 ## Crédits
 

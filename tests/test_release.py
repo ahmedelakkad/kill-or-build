@@ -37,6 +37,17 @@ class ReleaseTests(unittest.TestCase):
                                  f"{p.name}: the Status line must name **v{skill_version()}** once. "
                                  "Update what it says, not just the number")
 
+    def test_claude_code_plugin_version_matches(self):
+        """Plugin users only get an update when plugin.json's version changes."""
+        import json
+        manifest = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest.get("version"), skill_version(),
+                         "Bump .claude-plugin/plugin.json version together with SKILL.md")
+        self.assertEqual(manifest.get("name"), "kill-or-build")
+        self.assertEqual([p.get("name") for p in market.get("plugins", [])], ["kill-or-build"])
+        self.assertTrue((ROOT / "skills" / "kill-or-build" / "SKILL.md").exists())
+
     def test_every_shipped_region_pack_is_described_everywhere(self):
         """A new pack must show up in the regions table and file tree of every README, and in USAGE."""
         packs = sorted(p.stem for p in (ROOT / "skills" / "kill-or-build" / "references" / "regions").glob("*.md")

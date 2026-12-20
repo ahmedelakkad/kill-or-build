@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "kill-or-build",
+  "description": "kill-or-build: market research before you build, with a verdict computed by a script.",
+  "owner": {
+    "name": "kill-or-build contributors",
+    "url": "https://github.com/ahmedelakkad/kill-or-build"
+  },
+  "plugins": [
+    {
+      "name": "kill-or-build",
+      "source": "./",
+      "description": "Researches your market like a local before you build, then a script makes the call: KILL, PIVOT, UNKNOWN or SURVIVES.",
+      "category": "productivity",
+      "homepage": "https://github.com/ahmedelakkad/kill-or-build"
+    }
+  ]
+}

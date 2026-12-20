@@ -2,6 +2,11 @@
 
 Each version is tagged and listed on the [Releases page](https://github.com/ahmedelakkad/kill-or-build/releases). The version number lives in `skills/kill-or-build/SKILL.md`.
 
+## 0.4.1 (2026-12-20)
+
+- Install as a Claude Code plugin: `/plugin install kill-or-build --marketplace ahmedelakkad/kill-or-build`. The repository is now also a one-plugin Claude Code marketplace. See [docs/INSTALL.md](docs/INSTALL.md#claude-code).
+- A test keeps the plugin version in step with `SKILL.md`, so plugin users get every release.
+
 ## 0.4.0 (2026-12-20)
 
 Four new region packs, each tested with a full kill check before shipping.

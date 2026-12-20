@@ -35,6 +35,12 @@ Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot, 
 npx skills add ahmedelakkad/kill-or-build
 ```
 
+Claude Code에서는 플러그인으로도 설치할 수 있습니다.
+
+```text
+/plugin install kill-or-build --marketplace ahmedelakkad/kill-or-build
+```
+
 그런 다음 에이전트에게 이렇게 요청하세요.
 
 ```text
@@ -186,7 +192,7 @@ ideas-lab/
 ```text
 skills/kill-or-build/
   SKILL.md                  에이전트가 따르는 절차
-  scripts/kob.py            init / new / verdict / board (표준 라이브러리만 사용)
+  scripts/kob.py            init / new / log / edit / verdict / board (표준 라이브러리만 사용)
   templates/                idea.md, check.json, report.md
   references/
     kill-check.md           검색 계층, 플래그 정의, 공략 지점 규칙
@@ -196,6 +202,7 @@ tests/test_kob.py           판정 로직 테스트
 examples/                   실제 실행 사례 3개와 전체 파일
 docs/INSTALL.md             에이전트별 설치 가이드
 docs/USAGE.md               사용 가이드
+.claude-plugin/             Claude Code 플러그인과 마켓플레이스
 ```
 
 ## 기여하기
@@ -209,7 +216,7 @@ docs/USAGE.md               사용 가이드
 
 ## 상태
 
-**v0.4.0**([변경 기록](../../CHANGELOG.md))는 구매자의 언어로 하는 시장 점검, 판정, 리더보드를 제공합니다. 각 판정에는 집계된 경쟁사가 링크, 가격, 사용 실적과 함께 나옵니다. 지역 팩 8개: global, 미국, 영국과 EU, MENA, 중남미, 인도, 동남아시아, 아프리카. 다음은 수요 증거와 지불 의사를 다루는 심층 검증 단계입니다. 그다음은 실제 환경 테스트 단계로, 통과 기준은 테스트 전에 미리 적어 둡니다.
+**v0.4.1**([변경 기록](../../CHANGELOG.md))는 구매자의 언어로 하는 시장 점검, 판정, 리더보드를 제공합니다. 각 판정에는 집계된 경쟁사가 링크, 가격, 사용 실적과 함께 나옵니다. 지역 팩 8개: global, 미국, 영국과 EU, MENA, 중남미, 인도, 동남아시아, 아프리카. `npx skills`로 설치하거나 Claude Code 플러그인으로 설치할 수 있습니다. 다음은 수요 증거와 지불 의사를 다루는 심층 검증 단계입니다. 그다음은 실제 환경 테스트 단계로, 통과 기준은 테스트 전에 미리 적어 둡니다.
 
 ## 크레딧
 

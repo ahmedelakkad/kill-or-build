@@ -35,6 +35,12 @@ Funciona con Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, Git
 npx skills add ahmedelakkad/kill-or-build
 ```
 
+En Claude Code también puedes instalarlo como plugin:
+
+```text
+/plugin install kill-or-build --marketplace ahmedelakkad/kill-or-build
+```
+
 Después, pídele a tu agente:
 
 ```text
@@ -186,7 +192,7 @@ La carpeta del skill solo contiene instrucciones. Tus ideas, evidencias y clasif
 ```text
 skills/kill-or-build/
   SKILL.md                  el procedimiento que sigue el agente
-  scripts/kob.py            init / new / verdict / board (solo biblioteca estándar)
+  scripts/kob.py            init / new / log / edit / verdict / board (solo biblioteca estándar)
   templates/                idea.md, check.json, report.md
   references/
     kill-check.md           capas de consultas, definiciones de señales, reglas de cuña
@@ -196,6 +202,7 @@ tests/test_kob.py           tests de la lógica del veredicto
 examples/                   tres ejecuciones reales con todos sus archivos
 docs/INSTALL.md             guía de instalación para cada agente
 docs/USAGE.md               guía de uso
+.claude-plugin/             plugin y marketplace de Claude Code
 ```
 
 ## Contribuir
@@ -209,7 +216,7 @@ docs/USAGE.md               guía de uso
 
 ## Estado
 
-La **v0.4.0** ([cambios](../../CHANGELOG.md)) hace la comprobación del mercado en los idiomas del comprador, el veredicto y la clasificación. Cada veredicto lista los rivales contados con enlace, precio y adopción. Ocho paquetes de región: global, EE. UU., Reino Unido y UE, MENA, América Latina, India, el Sudeste Asiático y África. Lo siguiente: una fase de validación profunda que cubre la evidencia de demanda y la disposición a pagar. Después, una fase de prueba en el mundo real, con criterios de éxito escritos antes de la prueba.
+La **v0.4.1** ([cambios](../../CHANGELOG.md)) hace la comprobación del mercado en los idiomas del comprador, el veredicto y la clasificación. Cada veredicto lista los rivales contados con enlace, precio y adopción. Ocho paquetes de región: global, EE. UU., Reino Unido y UE, MENA, América Latina, India, el Sudeste Asiático y África. Se instala con `npx skills` o como plugin de Claude Code. Lo siguiente: una fase de validación profunda que cubre la evidencia de demanda y la disposición a pagar. Después, una fase de prueba en el mundo real, con criterios de éxito escritos antes de la prueba.
 
 ## Créditos
 

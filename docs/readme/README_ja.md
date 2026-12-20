@@ -35,6 +35,12 @@ Hermes Agent、Claude Code、Codex、OpenCode、Gemini CLI、Cursor、GitHub Cop
 npx skills add ahmedelakkad/kill-or-build
 ```
 
+Claude Code では、プラグインとしてもインストールできます。
+
+```text
+/plugin install kill-or-build --marketplace ahmedelakkad/kill-or-build
+```
+
 あとはエージェントにこう頼むだけです。
 
 ```text
@@ -186,7 +192,7 @@ ideas-lab/
 ```text
 skills/kill-or-build/
   SKILL.md                  エージェントが従う手順
-  scripts/kob.py            init / new / verdict / board（標準ライブラリのみ）
+  scripts/kob.py            init / new / log / edit / verdict / board（標準ライブラリのみ）
   templates/                idea.md, check.json, report.md
   references/
     kill-check.md           クエリのレイヤー、フラグの定義、切り口のルール
@@ -196,6 +202,7 @@ tests/test_kob.py           判定ロジックのテスト
 examples/                   実際の実行例3つとその全ファイル
 docs/INSTALL.md             エージェントごとのインストールガイド
 docs/USAGE.md               使い方ガイド
+.claude-plugin/             Claude Code のプラグインとマーケットプレイス
 ```
 
 ## コントリビュート
@@ -209,7 +216,7 @@ docs/USAGE.md               使い方ガイド
 
 ## ステータス
 
-**v0.4.0**（[変更履歴](../../CHANGELOG.md)）では、買い手の言語での市場チェック、判定、リーダーボードを提供しています。各判定には、数えた競合がリンク、価格、利用実績つきで載ります。地域パックは8つ：global、米国、英国とEU、MENA、中南米、インド、東南アジア、アフリカ。次は、需要の証拠と支払い意欲を扱う深い検証のステージです。その後に、合格基準をテスト前に書いておく実地テストのステージが続きます。
+**v0.4.1**（[変更履歴](../../CHANGELOG.md)）では、買い手の言語での市場チェック、判定、リーダーボードを提供しています。各判定には、数えた競合がリンク、価格、利用実績つきで載ります。地域パックは8つ：global、米国、英国とEU、MENA、中南米、インド、東南アジア、アフリカ。`npx skills` でも、Claude Code のプラグインとしてもインストールできます。次は、需要の証拠と支払い意欲を扱う深い検証のステージです。その後に、合格基準をテスト前に書いておく実地テストのステージが続きます。
 
 ## クレジット
 

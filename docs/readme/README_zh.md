@@ -35,6 +35,12 @@ kill-or-build 是一个智能体技能（agent skill），在你投入一个想�
 npx skills add ahmedelakkad/kill-or-build
 ```
 
+在 Claude Code 中，也可以作为插件安装：
+
+```text
+/plugin install kill-or-build --marketplace ahmedelakkad/kill-or-build
+```
+
 然后对你的智能体说：
 
 ```text
@@ -186,7 +192,7 @@ ideas-lab/
 ```text
 skills/kill-or-build/
   SKILL.md                  智能体遵循的流程
-  scripts/kob.py            init / new / verdict / board（仅使用标准库）
+  scripts/kob.py            init / new / log / edit / verdict / board（仅使用标准库）
   templates/                idea.md, check.json, report.md
   references/
     kill-check.md           查询层级、标记定义、切入点规则
@@ -196,6 +202,7 @@ tests/test_kob.py           结论逻辑测试
 examples/                   三次真实运行及其全部文件
 docs/INSTALL.md             各智能体的安装指南
 docs/USAGE.md               使用指南
+.claude-plugin/             Claude Code 插件和插件市场
 ```
 
 ## 参与贡献
@@ -209,7 +216,7 @@ docs/USAGE.md               使用指南
 
 ## 状态
 
-**v0.4.0**（[更新日志](../../CHANGELOG.md)）用买家的语言做市场检查，给出结论并生成排行榜。每个结论都会列出计入的竞争对手，附链接、价格和使用情况。八个地区包：global、美国、英国和欧盟、中东北非、拉丁美洲、印度、东南亚和非洲。下一步是深度验证阶段，涵盖需求证据和付费意愿。之后是真实世界测试阶段，通过标准会在测试前写好。
+**v0.4.1**（[更新日志](../../CHANGELOG.md)）用买家的语言做市场检查，给出结论并生成排行榜。每个结论都会列出计入的竞争对手，附链接、价格和使用情况。八个地区包：global、美国、英国和欧盟、中东北非、拉丁美洲、印度、东南亚和非洲。可以用 `npx skills` 安装，也可以作为 Claude Code 插件安装。下一步是深度验证阶段，涵盖需求证据和付费意愿。之后是真实世界测试阶段，通过标准会在测试前写好。
 
 ## 致谢
 

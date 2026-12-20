@@ -4,7 +4,7 @@ description: "Use when deciding whether a business or product idea is worth purs
 license: MIT
 compatibility: Needs a web search tool and Python 3.8+ (standard library only). Works on Linux, macOS and Windows.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
   author: kill-or-build contributors
   tags: startups, idea-validation, market-research, competitor-analysis, market-gaps
 ---

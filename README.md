@@ -34,6 +34,12 @@ It works with Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, Gi
 npx skills add ahmedelakkad/kill-or-build
 ```
 
+In Claude Code you can also install it as a plugin:
+
+```text
+/plugin install kill-or-build --marketplace ahmedelakkad/kill-or-build
+```
+
 Then ask your agent:
 
 ```text
@@ -184,7 +190,7 @@ The skill folder only holds instructions. Your ideas, evidence and leaderboard l
 ```text
 skills/kill-or-build/
   SKILL.md                  the procedure the agent follows
-  scripts/kob.py            init / new / verdict / board (standard library only)
+  scripts/kob.py            init / new / log / edit / verdict / board (standard library only)
   templates/                idea.md, check.json, report.md
   references/
     kill-check.md           query layers, flag definitions, wedge rules
@@ -194,6 +200,7 @@ tests/test_kob.py           verdict logic tests
 examples/                   three real runs with every file
 docs/INSTALL.md             install guide for each agent
 docs/USAGE.md               usage guide
+.claude-plugin/             Claude Code plugin and marketplace files
 ```
 
 ## Contributing
@@ -207,7 +214,7 @@ docs/USAGE.md               usage guide
 
 ## Status
 
-**v0.4.0** ([changelog](CHANGELOG.md)) does the market check in the buyer's languages, the verdict and the leaderboard. Each verdict lists the counted rivals with link, price and adoption. Eight region packs: global, US, UK and EU, MENA, Latin America, India, Southeast Asia and Africa. Next: a deep-validation stage covering demand evidence and willingness to pay. After that, a real-world test stage, with pass bars written before the test.
+**v0.4.1** ([changelog](CHANGELOG.md)) does the market check in the buyer's languages, the verdict and the leaderboard. Each verdict lists the counted rivals with link, price and adoption. Eight region packs: global, US, UK and EU, MENA, Latin America, India, Southeast Asia and Africa. It installs with `npx skills` or as a Claude Code plugin. Next: a deep-validation stage covering demand evidence and willingness to pay. After that, a real-world test stage, with pass bars written before the test.
 
 ## Credits
 

@@ -1,0 +1,14 @@
+{
+  "name": "kill-or-build",
+  "displayName": "kill-or-build",
+  "version": "0.4.1",
+  "description": "Researches your market like a local before you build: competitors with links and prices, platforms that already do it, rules that block it, and the gaps nobody serves. A script, not the AI, makes the call: KILL, PIVOT, UNKNOWN or SURVIVES.",
+  "author": {
+    "name": "kill-or-build contributors",
+    "url": "https://github.com/ahmedelakkad/kill-or-build"
+  },
+  "homepage": "https://github.com/ahmedelakkad/kill-or-build",
+  "repository": "https://github.com/ahmedelakkad/kill-or-build",
+  "license": "MIT",
+  "keywords": ["idea-validation", "market-research", "competitor-analysis", "startup", "market-gaps"]
+}

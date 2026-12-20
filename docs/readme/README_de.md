@@ -35,6 +35,12 @@ Es funktioniert mit Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Curs
 npx skills add ahmedelakkad/kill-or-build
 ```
 
+In Claude Code kannst du es auch als Plugin installieren:
+
+```text
+/plugin install kill-or-build --marketplace ahmedelakkad/kill-or-build
+```
+
 Dann frag deinen Agenten:
 
 ```text
@@ -186,7 +192,7 @@ Der Skill-Ordner enthält nur Anweisungen. Deine Ideen, Belege und dein Leaderbo
 ```text
 skills/kill-or-build/
   SKILL.md                  das Verfahren, dem der Agent folgt
-  scripts/kob.py            init / new / verdict / board (nur Standardbibliothek)
+  scripts/kob.py            init / new / log / edit / verdict / board (nur Standardbibliothek)
   templates/                idea.md, check.json, report.md
   references/
     kill-check.md           Suchebenen, Flag-Definitionen, Regeln für die Einstiegsnische
@@ -196,6 +202,7 @@ tests/test_kob.py           Tests der Urteilslogik
 examples/                   drei echte Durchläufe mit allen Dateien
 docs/INSTALL.md             Installationsanleitung für jeden Agenten
 docs/USAGE.md               Nutzungsanleitung
+.claude-plugin/             Claude-Code-Plugin und Marketplace
 ```
 
 ## Mitmachen
@@ -209,7 +216,7 @@ docs/USAGE.md               Nutzungsanleitung
 
 ## Status
 
-**v0.4.0** ([Changelog](../../CHANGELOG.md)) macht die Marktprüfung in den Sprachen der Käufer, das Urteil und das Leaderboard. Jedes Urteil listet die gezählten Konkurrenten mit Link, Preis und Nutzung. Acht Regionspakete: global, USA, Großbritannien und EU, MENA, Lateinamerika, Indien, Südostasien und Afrika. Als Nächstes: eine Phase zur tieferen Validierung mit Nachfragebelegen und Zahlungsbereitschaft. Danach eine Testphase in der echten Welt, mit Erfolgskriterien, die vor dem Test feststehen.
+**v0.4.1** ([Changelog](../../CHANGELOG.md)) macht die Marktprüfung in den Sprachen der Käufer, das Urteil und das Leaderboard. Jedes Urteil listet die gezählten Konkurrenten mit Link, Preis und Nutzung. Acht Regionspakete: global, USA, Großbritannien und EU, MENA, Lateinamerika, Indien, Südostasien und Afrika. Installation per `npx skills` oder als Claude-Code-Plugin. Als Nächstes: eine Phase zur tieferen Validierung mit Nachfragebelegen und Zahlungsbereitschaft. Danach eine Testphase in der echten Welt, mit Erfolgskriterien, die vor dem Test feststehen.
 
 ## Danksagung
 

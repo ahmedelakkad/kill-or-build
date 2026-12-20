@@ -70,12 +70,29 @@ Manual install: copy or symlink the folder to `~/.hermes/skills/research/kill-or
 
 ### Claude Code
 
+**As a plugin (recommended for Claude Code).** In a Claude Code session, run:
+
+```text
+/plugin install kill-or-build --marketplace ahmedelakkad/kill-or-build
+```
+
+That one-step form needs Claude Code 2.1.275 or later. On older versions, add the marketplace first, then install:
+
+```text
+/plugin marketplace add ahmedelakkad/kill-or-build
+/plugin install kill-or-build@kill-or-build
+```
+
+The same commands work in your shell as `claude plugin ...`. Plugin skills carry the plugin name as a prefix, so you run it as `/kill-or-build:kill-or-build`, or just ask in plain words and Claude loads it from the description. The plugin updates only when a new version is released; turn on auto-update for the marketplace under **Marketplaces** in `/plugin`, or run `/plugin update kill-or-build`.
+
+**As a plain skill.** `npx skills` and the manual install put it in one of these folders:
+
 | Scope | Folder |
 |---|---|
 | User | `~/.claude/skills/kill-or-build/` |
 | Project | `.claude/skills/kill-or-build/` |
 
-Run it with `/kill-or-build`, or ask in plain words and Claude loads it from the description. Personal skills don't load in Claude's cloud sessions. For those, commit the project folder.
+Run it with `/kill-or-build`, or ask in plain words and Claude loads it from the description. Personal skills don't load in Claude's cloud sessions. For those, commit the project folder. Pick one way to install, not both, or Claude Code lists the skill twice.
 
 ### Codex (CLI and IDE extension)
 
@@ -195,6 +212,7 @@ The agent should ask up to 4 quick questions or show a one-line reading ("Checki
 | Installed with | Update | Remove |
 |---|---|---|
 | `npx skills` | `npx skills update -g` | `npx skills remove -g kill-or-build` |
+| Claude Code plugin | `/plugin update kill-or-build` | `/plugin uninstall kill-or-build@kill-or-build` |
 | Hermes | `hermes skills update` | `hermes skills uninstall kill-or-build` |
 | Gemini CLI | reinstall with `gemini skills install ...` | `gemini skills uninstall kill-or-build` |
 | git clone + symlink | `git -C ~/src/kill-or-build pull` | delete the symlinks, then the clone |

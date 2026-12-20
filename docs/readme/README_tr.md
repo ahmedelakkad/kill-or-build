@@ -35,6 +35,12 @@ Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot v
 npx skills add ahmedelakkad/kill-or-build
 ```
 
+Claude Code'da eklenti olarak da kurabilirsiniz:
+
+```text
+/plugin install kill-or-build --marketplace ahmedelakkad/kill-or-build
+```
+
 Ardından ajanınıza şunu sorun:
 
 ```text
@@ -186,7 +192,7 @@ Beceri klasörü yalnızca talimatları barındırır. Fikirleriniz, kanıtları
 ```text
 skills/kill-or-build/
   SKILL.md                  ajanın izlediği prosedür
-  scripts/kob.py            init / new / verdict / board (yalnızca standart kütüphane)
+  scripts/kob.py            init / new / log / edit / verdict / board (yalnızca standart kütüphane)
   templates/                idea.md, check.json, report.md
   references/
     kill-check.md           sorgu katmanları, bayrak tanımları, giriş noktası kuralları
@@ -196,6 +202,7 @@ tests/test_kob.py           karar mantığı testleri
 examples/                   tüm dosyalarıyla üç gerçek çalıştırma
 docs/INSTALL.md             her ajan için kurulum kılavuzu
 docs/USAGE.md               kullanım kılavuzu
+.claude-plugin/             Claude Code eklentisi ve pazar yeri
 ```
 
 ## Katkıda bulunma
@@ -209,7 +216,7 @@ docs/USAGE.md               kullanım kılavuzu
 
 ## Durum
 
-**v0.4.0** ([değişiklik günlüğü](../../CHANGELOG.md)), alıcının dillerinde pazar kontrolünü, kararı ve sıralama tablosunu yapar. Her karar, sayılan rakipleri bağlantı, fiyat ve kullanım kanıtıyla listeler. Sekiz bölge paketi: global, ABD, Birleşik Krallık ve AB, MENA, Latin Amerika, Hindistan, Güneydoğu Asya ve Afrika. Sırada, talep kanıtını ve ödeme isteğini kapsayan bir derin doğrulama aşaması var. Ardından, başarı ölçütleri testten önce yazılan gerçek dünya test aşaması gelecek.
+**v0.4.1** ([değişiklik günlüğü](../../CHANGELOG.md)), alıcının dillerinde pazar kontrolünü, kararı ve sıralama tablosunu yapar. Her karar, sayılan rakipleri bağlantı, fiyat ve kullanım kanıtıyla listeler. Sekiz bölge paketi: global, ABD, Birleşik Krallık ve AB, MENA, Latin Amerika, Hindistan, Güneydoğu Asya ve Afrika. `npx skills` ile ya da Claude Code eklentisi olarak kurulur. Sırada, talep kanıtını ve ödeme isteğini kapsayan bir derin doğrulama aşaması var. Ardından, başarı ölçütleri testten önce yazılan gerçek dünya test aşaması gelecek.
 
 ## Teşekkürler
 
