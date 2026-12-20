@@ -15,6 +15,7 @@
 [![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776ab?style=flat-square&logo=python&logoColor=white)](../../docs/INSTALL.md#before-you-start)
 [![skills.sh](https://skills.sh/b/ahmedelakkad/kill-or-build?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
+[![Contributions welcome](https://img.shields.io/badge/contributions-welcome-30a46c?style=flat-square)](../../CONTRIBUTING.md)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Português (Brasil)](README_pt-BR.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Русский](README_ru.md) · [Türkçe](README_tr.md) · [العربية](README_ar.md) · [Bahasa Indonesia](README_id.md) · **हिन्दी**</sub>
 
@@ -188,6 +189,8 @@ docs/USAGE.md               उपयोग गाइड
 
 ## योगदान
 
+**पहली बार आए हैं?** [CONTRIBUTING.md](../../CONTRIBUTING.md) पढ़ें और कोई [good first issue](https://github.com/ahmedelakkad/kill-or-build/labels/good%20first%20issue) चुनें। क्षेत्र पैक और अनुवाद के लिए Python की ज़रूरत नहीं है।
+
 - **क्षेत्र पैक** सबसे उपयोगी योगदान हैं। `references/regions/_template.md` कॉपी करें और उसमें ऐसे स्थानीय स्रोत भरें जिन्हें आपने खुद जाँचा हो; हर URL खुलना चाहिए। जिन स्रोतों के लिए लॉगिन चाहिए, या जो सामान्य fetch को ब्लॉक करते हैं, उन्हें `browser only` चिह्नित करें। फिर PR खोलें।
 - **फ़ैसले के लॉजिक में बदलाव** के लिए `tests/test_kob.py` में एक टेस्ट चाहिए। repo के रूट से `python3 -m unittest discover -s tests` के साथ टेस्ट सूट चलाएँ।
 - **अनुवाद:** अंग्रेज़ी README स्रोत है। अनुवाद `docs/readme/` में रहते हैं और उससे पीछे रह सकते हैं। सुधार और नई भाषाएँ स्वागत योग्य हैं। कमांड, कोड ब्लॉक और लिंक न बदलें, क्योंकि `tests/test_readme_translations.py` इन्हें जाँचता है।
@@ -195,7 +198,7 @@ docs/USAGE.md               उपयोग गाइड
 
 ## स्थिति
 
-v0.2 kill जाँच और लीडरबोर्ड का काम करता है। अगला कदम: गहरे वैलिडेशन का चरण, जिसमें माँग के सबूत और पैसे देने की इच्छा शामिल होंगे। उसके बाद, असल दुनिया में टेस्ट का चरण, जिसमें पास होने की शर्तें टेस्ट से पहले लिखी जाएँगी।
+v0.3 kill जाँच और लीडरबोर्ड का काम करता है। अगला कदम: गहरे वैलिडेशन का चरण, जिसमें माँग के सबूत और पैसे देने की इच्छा शामिल होंगे। उसके बाद, असल दुनिया में टेस्ट का चरण, जिसमें पास होने की शर्तें टेस्ट से पहले लिखी जाएँगी।
 
 ## आभार
 

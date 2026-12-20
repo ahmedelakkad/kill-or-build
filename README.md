@@ -14,6 +14,7 @@ logs every rival with a link, and a script, not the AI, decides: dig deeper, piv
 [![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776ab?style=flat-square&logo=python&logoColor=white)](docs/INSTALL.md#before-you-start)
 [![skills.sh](https://skills.sh/b/ahmedelakkad/kill-or-build?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
+[![Contributions welcome](https://img.shields.io/badge/contributions-welcome-30a46c?style=flat-square)](CONTRIBUTING.md)
 
 <sub>**English** · [简体中文](docs/readme/README_zh.md) · [日本語](docs/readme/README_ja.md) · [한국어](docs/readme/README_ko.md) · [Español](docs/readme/README_es.md) · [Português (Brasil)](docs/readme/README_pt-BR.md) · [Français](docs/readme/README_fr.md) · [Deutsch](docs/readme/README_de.md) · [Русский](docs/readme/README_ru.md) · [Türkçe](docs/readme/README_tr.md) · [العربية](docs/readme/README_ar.md) · [Bahasa Indonesia](docs/readme/README_id.md) · [हिन्दी](docs/readme/README_hi.md)</sub>
 
@@ -186,6 +187,8 @@ docs/USAGE.md               usage guide
 
 ## Contributing
 
+**New here?** Read [CONTRIBUTING.md](CONTRIBUTING.md) and pick a [good first issue](https://github.com/ahmedelakkad/kill-or-build/labels/good%20first%20issue). Region packs and translations need no Python.
+
 - **Region packs** are the most useful contribution. Copy `references/regions/_template.md` and fill it with local sources you've checked yourself; every URL must load. Mark sources that need a login, or that block plain fetches, as `browser only`. Then open a PR.
 - **Changes to the verdict logic** need a test in `tests/test_kob.py`. Run the suite from the repo root with `python3 -m unittest discover -s tests`.
 - **Translations:** the English README is the source. Translations live in `docs/readme/` and can lag behind it. Fixes and new languages are welcome. Keep commands, code blocks and links unchanged, because `tests/test_readme_translations.py` checks them.
@@ -193,7 +196,7 @@ docs/USAGE.md               usage guide
 
 ## Status
 
-v0.2 does the kill check and the leaderboard. Next: a deep-validation stage covering demand evidence and willingness to pay. After that, a real-world test stage, with pass bars written before the test.
+v0.3 does the kill check and the leaderboard. Next: a deep-validation stage covering demand evidence and willingness to pay. After that, a real-world test stage, with pass bars written before the test.
 
 ## Credits
 

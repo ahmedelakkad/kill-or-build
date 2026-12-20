@@ -15,6 +15,7 @@
 [![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776ab?style=flat-square&logo=python&logoColor=white)](../../docs/INSTALL.md#before-you-start)
 [![skills.sh](https://skills.sh/b/ahmedelakkad/kill-or-build?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
+[![Contributions welcome](https://img.shields.io/badge/contributions-welcome-30a46c?style=flat-square)](../../CONTRIBUTING.md)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · **日本語** · [한국어](README_ko.md) · [Español](README_es.md) · [Português (Brasil)](README_pt-BR.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Русский](README_ru.md) · [Türkçe](README_tr.md) · [العربية](README_ar.md) · [Bahasa Indonesia](README_id.md) · [हिन्दी](README_hi.md)</sub>
 
@@ -188,6 +189,8 @@ docs/USAGE.md               使い方ガイド
 
 ## コントリビュート
 
+**初めての方へ：** [CONTRIBUTING.md](../../CONTRIBUTING.md) を読んで、[good first issue](https://github.com/ahmedelakkad/kill-or-build/labels/good%20first%20issue) から 1 つ選んでください。リージョンパックと翻訳には Python は要りません。
+
 - **リージョンパック**が最も役に立つ貢献です。`references/regions/_template.md` をコピーし、自分で確認した現地の情報源で埋めてください。すべての URL が開ける必要があります。ログインが必要な情報源や、普通の取得をブロックする情報源には `browser only` と付けてください。そのうえで PR を作成してください。
 - **判定ロジックの変更**には、`tests/test_kob.py` にテストが必要です。リポジトリのルートで `python3 -m unittest discover -s tests` を実行してテストスイートを回してください。
 - **翻訳：** 英語の README が原文です。翻訳は `docs/readme/` にあり、原文より古い場合があります。修正や新しい言語の追加を歓迎します。`tests/test_readme_translations.py` がチェックするので、コマンド、コードブロック、リンクは変えないでください。
@@ -195,7 +198,7 @@ docs/USAGE.md               使い方ガイド
 
 ## ステータス
 
-v0.2 ではキルチェックとリーダーボードを提供しています。次は、需要の証拠と支払い意欲を扱う深い検証のステージです。その後に、実地テストのステージを予定しています。合格ラインはテストの前に書いておきます。
+v0.3 ではキルチェックとリーダーボードを提供しています。次は、需要の証拠と支払い意欲を扱う深い検証のステージです。その後に、実地テストのステージを予定しています。合格ラインはテストの前に書いておきます。
 
 ## クレジット
 

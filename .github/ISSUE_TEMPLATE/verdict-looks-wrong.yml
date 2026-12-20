@@ -1,0 +1,46 @@
+name: Verdict looks wrong
+description: The script returned KILL, PIVOT, UNKNOWN or SURVIVES and you think the evidence says otherwise.
+title: "Verdict: "
+labels: ["verdict", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks, these reports are how the rules get better. **Remove anything private from the files before you attach them.**
+  - type: input
+    id: got
+    attributes:
+      label: Verdict you got
+      placeholder: "KILL (saturated)"
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: Verdict you expected
+      placeholder: "PIVOT: Arabic-first segment is unserved"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: Which evidence was missed, misread or wrongly classified? Links help.
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Idea folder
+      description: Drag in or paste idea.md, searches.csv, evidence.csv, check.json and verdict.json.
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and model
+      placeholder: "Claude Code, Codex, Hermes, Cursor..."
+  - type: input
+    id: version
+    attributes:
+      label: kill-or-build version
+      description: "`version` in SKILL.md"
+      placeholder: "0.3.0"

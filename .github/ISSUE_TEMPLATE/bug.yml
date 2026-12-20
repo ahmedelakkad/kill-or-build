@@ -1,0 +1,29 @@
+name: Bug
+description: The script crashed, gave an error, or the agent couldn't follow the instructions.
+labels: ["bug", "needs triage"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the exact command and error output.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. python3 kob.py init ./lab
+        2. ...
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "macOS 15, Python 3.12, Claude Code, kill-or-build 0.3.0"
+    validations:
+      required: true

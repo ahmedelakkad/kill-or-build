@@ -1,0 +1,36 @@
+name: Region pack
+description: Ask for a new region, offer to write one, or fix sources in an existing pack.
+title: "Region: "
+labels: ["region pack"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Region packs are the most useful contribution. See [CONTRIBUTING.md](https://github.com/ahmedelakkad/kill-or-build/blob/main/CONTRIBUTING.md#region-packs-most-wanted) for how to write one.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this?
+      options:
+        - I'd like a pack for a new region
+        - I can write a pack for a new region
+        - A source in an existing pack is wrong or dead
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: Countries
+      placeholder: "Brazil, Mexico, Argentina"
+    validations:
+      required: true
+  - type: input
+    id: languages
+    attributes:
+      label: Languages buyers search in
+      placeholder: "pt, es, en"
+  - type: textarea
+    id: sources
+    attributes:
+      label: Local sources you know
+      description: Tenders, job boards, marketplaces, funding news, review sites, company registries. Links please.

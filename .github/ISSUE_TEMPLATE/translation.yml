@@ -1,0 +1,26 @@
+name: Translation
+description: Fix a README translation or add a new language.
+title: "Translation: "
+labels: ["translation"]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: "Italian (it)"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this?
+      options:
+        - A translation is wrong or out of date
+        - I'd like to add a new language
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Quote the line and suggest better wording, or tell us you're starting a new translation so nobody duplicates it.

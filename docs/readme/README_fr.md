@@ -15,6 +15,7 @@ note chaque concurrent avec un lien, et un script, pas l'IA, décide : creuser, 
 [![Licence MIT](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776ab?style=flat-square&logo=python&logoColor=white)](../../docs/INSTALL.md#before-you-start)
 [![skills.sh](https://skills.sh/b/ahmedelakkad/kill-or-build?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
+[![Contributions welcome](https://img.shields.io/badge/contributions-welcome-30a46c?style=flat-square)](../../CONTRIBUTING.md)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Português (Brasil)](README_pt-BR.md) · **Français** · [Deutsch](README_de.md) · [Русский](README_ru.md) · [Türkçe](README_tr.md) · [العربية](README_ar.md) · [Bahasa Indonesia](README_id.md) · [हिन्दी](README_hi.md)</sub>
 
@@ -188,6 +189,8 @@ docs/USAGE.md               guide d'utilisation
 
 ## Contribuer
 
+**Nouveau ici ?** Lisez [CONTRIBUTING.md](../../CONTRIBUTING.md) et choisissez une [good first issue](https://github.com/ahmedelakkad/kill-or-build/labels/good%20first%20issue). Les packs régionaux et les traductions ne demandent pas de Python.
+
 - **Les packs régionaux** sont la contribution la plus utile. Copiez `references/regions/_template.md` et remplissez-le avec des sources locales que vous avez vérifiées vous-même ; chaque URL doit se charger. Marquez comme `browser only` les sources qui demandent une connexion ou qui bloquent les fetchs simples. Puis ouvrez une PR.
 - **Les changements de la logique du verdict** demandent un test dans `tests/test_kob.py`. Lancez la suite depuis la racine du repo avec `python3 -m unittest discover -s tests`.
 - **Traductions :** le README anglais est la source. Les traductions sont dans `docs/readme/` et peuvent avoir du retard sur lui. Les corrections et les nouvelles langues sont les bienvenues. Ne modifiez pas les commandes, les blocs de code ni les liens, car `tests/test_readme_translations.py` les vérifie.
@@ -195,7 +198,7 @@ docs/USAGE.md               guide d'utilisation
 
 ## Statut
 
-La v0.2 fait la vérification KILL et le classement. Prochaine étape : une phase de validation approfondie couvrant les preuves de demande et la disposition à payer. Ensuite, une phase de test en conditions réelles, avec des critères de réussite écrits avant le test.
+La v0.3 fait la vérification KILL et le classement. Prochaine étape : une phase de validation approfondie couvrant les preuves de demande et la disposition à payer. Ensuite, une phase de test en conditions réelles, avec des critères de réussite écrits avant le test.
 
 ## Crédits
 

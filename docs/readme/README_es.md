@@ -15,6 +15,7 @@ registra cada rival con un enlace y un script, no la IA, decide: investigar más
 [![Licencia MIT](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776ab?style=flat-square&logo=python&logoColor=white)](../../docs/INSTALL.md#before-you-start)
 [![skills.sh](https://skills.sh/b/ahmedelakkad/kill-or-build?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
+[![Contributions welcome](https://img.shields.io/badge/contributions-welcome-30a46c?style=flat-square)](../../CONTRIBUTING.md)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · **Español** · [Português (Brasil)](README_pt-BR.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Русский](README_ru.md) · [Türkçe](README_tr.md) · [العربية](README_ar.md) · [Bahasa Indonesia](README_id.md) · [हिन्दी](README_hi.md)</sub>
 
@@ -188,6 +189,8 @@ docs/USAGE.md               guía de uso
 
 ## Contribuir
 
+**¿Eres nuevo?** Lee [CONTRIBUTING.md](../../CONTRIBUTING.md) y elige un [good first issue](https://github.com/ahmedelakkad/kill-or-build/labels/good%20first%20issue). Los packs regionales y las traducciones no requieren Python.
+
 - **Los packs regionales** son la contribución más útil. Copia `references/regions/_template.md` y rellénalo con fuentes locales que hayas comprobado tú mismo; cada URL debe cargar. Marca como `browser only` las fuentes que piden iniciar sesión o que bloquean las descargas simples. Después abre un PR.
 - **Los cambios en la lógica del veredicto** necesitan un test en `tests/test_kob.py`. Ejecuta la suite desde la raíz del repo con `python3 -m unittest discover -s tests`.
 - **Traducciones:** el README en inglés es la fuente. Las traducciones están en `docs/readme/` y pueden quedarse atrás. Se agradecen correcciones e idiomas nuevos. No cambies los comandos, los bloques de código ni los enlaces, porque `tests/test_readme_translations.py` los comprueba.
@@ -195,7 +198,7 @@ docs/USAGE.md               guía de uso
 
 ## Estado
 
-La v0.2 hace la comprobación de KILL y la clasificación. Lo siguiente: una fase de validación profunda que cubra evidencias de demanda y disposición a pagar. Después, una fase de prueba en el mundo real, con criterios de aprobado escritos antes de la prueba.
+La v0.3 hace la comprobación de KILL y la clasificación. Lo siguiente: una fase de validación profunda que cubra evidencias de demanda y disposición a pagar. Después, una fase de prueba en el mundo real, con criterios de aprobado escritos antes de la prueba.
 
 ## Créditos
 

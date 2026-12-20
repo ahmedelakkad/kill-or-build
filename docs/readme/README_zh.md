@@ -15,6 +15,7 @@
 [![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776ab?style=flat-square&logo=python&logoColor=white)](../../docs/INSTALL.md#before-you-start)
 [![skills.sh](https://skills.sh/b/ahmedelakkad/kill-or-build?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
+[![Contributions welcome](https://img.shields.io/badge/contributions-welcome-30a46c?style=flat-square)](../../CONTRIBUTING.md)
 
 <sub>[English](../../README.md) · **简体中文** · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Português (Brasil)](README_pt-BR.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Русский](README_ru.md) · [Türkçe](README_tr.md) · [العربية](README_ar.md) · [Bahasa Indonesia](README_id.md) · [हिन्दी](README_hi.md)</sub>
 
@@ -188,6 +189,8 @@ docs/USAGE.md               使用指南
 
 ## 参与贡献
 
+**第一次来？** 先读 [CONTRIBUTING.md](../../CONTRIBUTING.md)，再挑一个 [good first issue](https://github.com/ahmedelakkad/kill-or-build/labels/good%20first%20issue)。地区包和翻译不需要会 Python。
+
 - **地区包**是最有用的贡献。复制 `references/regions/_template.md`，填入你亲自核实过的本地来源；每个 URL 都必须能打开。需要登录或会拦截普通抓取的来源，标记为 `browser only`。然后提交 PR。
 - **修改结论逻辑**需要在 `tests/test_kob.py` 中添加测试。在仓库根目录用 `python3 -m unittest discover -s tests` 运行测试套件。
 - **翻译：**英文 README 是源文件。译文放在 `docs/readme/` 中，可能落后于英文版。欢迎修正和新增语言。请保持命令、代码块和链接不变，因为 `tests/test_readme_translations.py` 会检查它们。
@@ -195,7 +198,7 @@ docs/USAGE.md               使用指南
 
 ## 状态
 
-v0.2 提供淘汰检查和排行榜。下一步是深度验证阶段，涵盖需求证据和付费意愿。之后是真实世界测试阶段，通过标准会在测试前写好。
+v0.3 提供淘汰检查和排行榜。下一步是深度验证阶段，涵盖需求证据和付费意愿。之后是真实世界测试阶段，通过标准会在测试前写好。
 
 ## 致谢
 

@@ -15,6 +15,7 @@ mencatat setiap pesaing beserta tautannya, lalu sebuah skrip, bukan AI, yang mem
 [![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776ab?style=flat-square&logo=python&logoColor=white)](../../docs/INSTALL.md#before-you-start)
 [![skills.sh](https://skills.sh/b/ahmedelakkad/kill-or-build?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
+[![Contributions welcome](https://img.shields.io/badge/contributions-welcome-30a46c?style=flat-square)](../../CONTRIBUTING.md)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Português (Brasil)](README_pt-BR.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Русский](README_ru.md) · [Türkçe](README_tr.md) · [العربية](README_ar.md) · **Bahasa Indonesia** · [हिन्दी](README_hi.md)</sub>
 
@@ -188,6 +189,8 @@ docs/USAGE.md               panduan penggunaan
 
 ## Berkontribusi
 
+**Baru di sini?** Baca [CONTRIBUTING.md](../../CONTRIBUTING.md) lalu pilih satu [good first issue](https://github.com/ahmedelakkad/kill-or-build/labels/good%20first%20issue). Paket wilayah dan terjemahan tidak memerlukan Python.
+
 - **Paket wilayah** adalah kontribusi yang paling berguna. Salin `references/regions/_template.md` dan isi dengan sumber lokal yang sudah Anda periksa sendiri; setiap URL harus bisa dibuka. Tandai sumber yang butuh login, atau yang memblokir fetch biasa, sebagai `browser only`. Lalu buka PR.
 - **Perubahan pada logika putusan** membutuhkan tes di `tests/test_kob.py`. Jalankan rangkaian tes dari root repo dengan `python3 -m unittest discover -s tests`.
 - **Terjemahan:** README bahasa Inggris adalah sumbernya. Terjemahan ada di `docs/readme/` dan bisa tertinggal darinya. Perbaikan dan bahasa baru kami sambut. Jangan ubah perintah, blok kode, dan tautan, karena `tests/test_readme_translations.py` memeriksanya.
@@ -195,7 +198,7 @@ docs/USAGE.md               panduan penggunaan
 
 ## Status
 
-v0.2 menjalankan pemeriksaan kill dan papan peringkat. Berikutnya: tahap validasi mendalam yang mencakup bukti permintaan dan kesediaan membayar. Setelah itu, tahap uji di dunia nyata, dengan batas lulus yang ditulis sebelum pengujian.
+v0.3 menjalankan pemeriksaan kill dan papan peringkat. Berikutnya: tahap validasi mendalam yang mencakup bukti permintaan dan kesediaan membayar. Setelah itu, tahap uji di dunia nyata, dengan batas lulus yang ditulis sebelum pengujian.
 
 ## Kredit
 
