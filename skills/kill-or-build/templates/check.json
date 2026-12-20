@@ -1,0 +1,19 @@
+{
+  "checked_on": "",
+  "flags": {
+    "platform_native":     {"status": "unknown", "evidence": [], "note": ""},
+    "saturated":           {"status": "unknown", "evidence": [], "note": "computed by kob.py; leave as is"},
+    "dominant_incumbent":  {"status": "unknown", "evidence": [], "note": ""},
+    "done_for_you_labour": {"status": "unknown", "evidence": [], "note": ""},
+    "regulatory_blocker":  {"status": "unknown", "evidence": [], "note": ""},
+    "tarpit":              {"status": "unknown", "evidence": [], "note": ""},
+    "precedent_failure":   {"status": "unknown", "evidence": [], "note": ""},
+    "platform_dependency": {"status": "unknown", "evidence": [], "note": ""},
+    "ai_commodity":        {"status": "unknown", "evidence": [], "note": ""},
+    "unreachable_buyer":   {"status": "unknown", "evidence": [], "note": ""}
+  },
+  "wedge": {"segment": "", "evidence": [], "why_unserved": ""},
+  "classification_rule": "",
+  "premortem": "",
+  "dissent": ""
+}

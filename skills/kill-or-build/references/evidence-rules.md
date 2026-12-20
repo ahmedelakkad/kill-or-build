@@ -1,0 +1,58 @@
+# Evidence rules
+
+## What counts
+Only things that exist and things people did:
+- **Exists:** a live product page, a pricing page, an app store listing, a platform's feature documentation, a funding announcement, a shutdown post.
+- **Did:** paid (pricing tiers with named customers, reviews written after buying), hired (job ads for a person doing the job by hand), awarded (tenders, contracts), requested and paid (freelance jobs with budgets), installed (app install or review counts).
+
+## What does not count
+- Surveys, "X% of businesses are interested", analyst market-size reports.
+- Your own estimates, or another AI's opinion.
+- Synthetic personas, simulated customers.
+- Compliments, likes, "I would use this".
+- Vendor marketing about results. Keep it as `vendor_claim` if it proves the product exists, never as proof that it works.
+
+## `evidence.csv` columns
+| Column | Rule |
+|---|---|
+| `id` | `E1`, `E2`, ... Unique. |
+| `kind` | See `kill-check.md`. One of `direct`, `indirect`, `adjacent`, `diy`, `platform_native`, `failure`, `regulatory`, `demand`, `funding`, `other`. |
+| `company` | The company or product brand. **Use the same spelling every time.** The script counts rivals once per company, so the same vendor on its own site and on two marketplaces is one rival, and ten different apps on one marketplace are ten. |
+| `name` | What this row is about (product, feature, page). |
+| `url` | The real page. **Never a redirect link** (`google.com/goto`, `google.com/url`, `bing.com/ck`, `t.co`, `lnkd.in`): open it and record where it lands. The script rejects redirect links. |
+| `region` | The region code this row is evidence for. |
+| `same_buyer` | `yes`, `no` or `unclear` (rules below). |
+| `stage` | `live` (people can sign up or buy now), `prelaunch` (waitlist, "coming soon", early-access form only), `dead`, or `unknown`. Prelaunch and dead rivals do not count toward saturation. |
+| `source_type` | `official`, `vendor_claim`, `third_party`, `review`, `news`, `directory`, `job`, `tender`, `marketplace`. |
+| `claim` | At most 25 words, quoted or closely paraphrased. Add `(snippet)` if you only saw it in a search result. |
+| `price` | As shown, local currency: `SAR 149/mo`, `$29/mo`, `free tier`. If the price is on another page, put that URL in a second row. |
+| `scale` | Adoption you can see: `136 reviews 5.0`, `Series A $8M 2026`, `"10,000+ businesses" (vendor claim)`. Leave empty if none. **Saturation needs at least one rival with something here.** |
+| `checked_on` | The date you checked, ISO format, in the workspace timezone (`config.json` `timezone`). |
+| `query_id` | The `searches.csv` id that found it, if any. |
+
+### `same_buyer`
+- `yes`: sells this job to the idea's buyer **in the idea's regions**. A global tool counts as `yes` only if it visibly targets that region (local language UI, local pricing or currency, local integrations, local customers named), or if the idea's region is `global`.
+- `unclear`: a horizontal tool with a landing page for this buyer but no sign of serving the region, or you can't tell.
+- `no`: different buyer.
+- Same job and same buyer through a different channel (voice call vs WhatsApp) is still `direct` + `yes`. The buyer is paying for the job, not the channel.
+
+## Searches: `searches.csv` columns
+| Column | Rule |
+|---|---|
+| `id` | `S1`, `S2`, ... |
+| `region` | A query belongs to `global` if it names no country and is in the global pack's language. If it names a country or uses a local language, it belongs to that region. |
+| `language` | The pack's language code. Romanised scripts use `<lang>-latn` (Roman Urdu `ur-latn`, Arabizi `ar-latn`, Hinglish `hi-latn`). |
+| `layer` | One of the layers in `kill-check.md`, or `discovery` for region-discovery queries. The script rejects anything else. |
+| `tool` | `search` for a web search, `fetch` for opening one page. Only `search` rows count toward coverage. Log fetches so failures are visible. |
+| `status` | `ok`: results came back. `empty_verified`: the search worked and nothing relevant came back. `failed`: tool error, timeout, 5xx. `blocked`: 403, captcha or login wall. |
+| `results_kept` | How many evidence rows came from this query. |
+
+- A failed or blocked search counts as nothing. It is never "no competitors".
+- If a page fetch fails but the search snippet shows the fact, you may keep the row with `(snippet)` in the claim.
+- A search that fell back to a different backend but returned results is `ok`.
+- Skipping a source that does not fit the buyer (consumer app stores for a B2B plugin) is fine. You don't need to log it.
+
+## Labels in reports
+Prefix any number that is not straight from a source with `[Estimate]` and the arithmetic, or with `[Assumption]`. An unlabelled number is treated as a fact, so it must have a source. Write `Not found` when you searched and found nothing. Never fill a gap from memory.
+
+A duplicate source is not corroboration. Two articles quoting the same press release count once.

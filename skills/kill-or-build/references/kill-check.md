@@ -1,0 +1,100 @@
+# Kill check: query matrix and flag definitions
+
+## Query layers
+The script checks that each required layer ran at least once per region:
+- **global** needs `competitor`, `alternative`, `platform`, `failure`.
+- **every other region** needs `competitor`, `alternative`, `workaround`, `marketplace`, `funding`, `regulatory`.
+
+On top of that, every region/language cell needs `min_queries_per_language` successful searches (default 3). Use the pack's own words for product types: in Arabic, for example, برنامج / نظام / منصة / تطبيق.
+
+| Layer (`searches.csv` layer) | Query patterns (adapt to the buyer's words, 2-6 words each) |
+|---|---|
+| `competitor` | `<job> software`, `<job> app`, `<job> tool for <buyer>`, `best <job> software <country>`, `AI <job> <buyer>` |
+| `alternative` | `<top competitor> alternative`, `<top competitor> vs`, `<top competitor> pricing` |
+| `workaround` | `<job> excel template`, `<job> manually`, `how do <buyer> <job>`, `<job> freelancer`, `<job> agency` |
+| `platform` | `<platform> <job> feature` for each platform in `global.md` and the pack's local platforms that the buyer uses |
+| `marketplace` | the pack's app marketplaces and app stores, searched by job keyword |
+| `funding` | `<job> startup raises`, `<job> startup funding <year>`, plus the pack's funding and news sources |
+| `failure` | `<job> startup shut down`, `<idea> startup failed`, `why <category> startups fail` |
+| `regulatory` | `<job> license required <country>`, `<job> regulation <country>`, data-residency or sector rules |
+| `demand` | the pack's tender, job-ad and paid-freelance sources (optional, feeds wedges and dissent) |
+| `discovery` | region discovery only; never counts toward coverage |
+
+Before you declare a gap, rephrase at least 3 times (synonym, buyer's words, workaround words). A competitor known by a brand name is often invisible to category searches, so follow "alternative" and "vs" pages from each competitor you find.
+
+Watch for keyword collisions (for example GEO the marketing term vs GeoAI the mapping field). Add a disambiguating word instead of logging noise as evidence.
+
+### Early exit
+If the first competitor queries already show at least 2× `saturation_threshold` live, same-buyer rivals with adoption evidence, you may stop adding competitor queries. Still finish every required layer once (platform, failure, regulatory and so on) and the minimum per language. Those layers can reveal a wedge or a second kill flag.
+
+## `evidence.csv` kinds
+| kind | Use for |
+|---|---|
+| `direct` | Sells the same job to the same buyer. Set `same_buyer` per `evidence-rules.md`. A half-agency, half-software vendor counts as `direct` if the buyer can sign up and pay for the software. |
+| `indirect` | People doing the job by hand: agencies, freelancers, BPO. |
+| `adjacent` | Serves the same buyer with a different job and could add this one. |
+| `diy` | ChatGPT, a spreadsheet, a template, a group chat, an in-house employee. |
+| `platform_native` | A feature inside a platform the buyer already uses. `source_type=official` if the URL is the platform's own page. |
+| `failure` | A startup that tried this and shut down or pivoted. |
+| `regulatory` | A law, licence or mandate that blocks or forces demand. |
+| `demand` | Behavioural demand: tenders, job ads for the manual role, paid freelance requests, complaints after paying. |
+| `funding` | A funding round, acquisition or valuation. |
+| `other` | Anything else worth keeping. |
+
+## Flags
+Set every flag to `confirmed`, `not_found` or `unknown`. Confirmed flags must cite evidence ids (`E…`), or `IDEA` where noted. `not_found` may cite ids or be left empty; add a one-line `note`.
+
+### Hard flags (any confirmed = KILL)
+| Flag | Confirm when |
+|---|---|
+| `platform_native` | A platform the target buyer already uses ships this job as a feature, free or bundled in the plan most of these buyers are on, and it is generally available. Needs one official row with `kind=platform_native` and `same_buyer=yes`. See partial cases below. |
+| `saturated` | **Computed by the script. Leave it as it is.** Confirmed when there are at least `saturation_threshold` live, same-buyer direct rivals (one per company) and at least `min_traction_rivals` of them show adoption in `scale`. Lots of rivals with no adoption evidence gives UNKNOWN, not KILL. |
+| `dominant_incumbent` | One player owns the job for this buyer: a clear leader with large visible adoption (10k+ customers, top of the local marketplace by reviews, most-cited by the buyer). Needs 2 sources on different domains. Funding alone, with no adoption among this buyer, is `not_found` with a note. |
+| `done_for_you_labour` | The value is delivered by the founder's own hours per client, not by software, so revenue scales with headcount. Cite `IDEA` if the idea text itself shows it. |
+| `regulatory_blocker` | A licence, ban or certification the founder cannot realistically obtain stands in the way. |
+
+#### Partial platform coverage
+- Ships only part of the job, only for one channel, or only in a top tier most buyers aren't on: `not_found`, explain in `note`, keep the row as `platform_native` evidence. The leaderboard shows it as a partial overlap.
+- Sold as a paid add-on: `not_found` with a note, but treat the platform as a `direct` rival too (`company` = the platform).
+- Ships in a smaller platform the buyer could switch to, but not in the buyer's current platform: `not_found`; record that platform as `direct` with `same_buyer=unclear`.
+- Missing the idea's key angle (language, region) or still beta: `unknown` until you find the platform's own docs on it.
+- Available only in "select countries" or to "select businesses", and the official pages don't name the idea's regions: `unknown`, with a note quoting the restriction. Search once for a regional launch announcement before you settle on it.
+- A platform that is also the category leader may confirm both `platform_native` and `dominant_incumbent`. Cite the feature page for the first and adoption sources for the second.
+
+### Soft flags (warnings, shown on the leaderboard)
+Soft flags never kill, so they need no minimum number of sources. Still cite at least one id (or `IDEA`) for each confirmed soft flag.
+
+| Flag | Confirm when |
+|---|---|
+| `tarpit` | The idea matches the tarpit list below and has no evidenced "why now". Cite `IDEA` plus one or two rival rows that show the pattern. |
+| `precedent_failure` | Startups tried this and died for a reason that still applies. |
+| `platform_dependency` | The whole product depends on one platform's API or policy (WhatsApp, Instagram, an app store) and there is no fallback. |
+| `ai_commodity` | A **general** AI assistant (ChatGPT, Claude, Gemini, Copilot) does the job well enough with a prompt, and the product adds no data, workflow or distribution advantage. AI inside a tool the buyer already uses (Canva, HubSpot) belongs under `platform_native`. |
+| `unreachable_buyer` | You can't name a channel that reaches 50 of these buyers without paid ads. Use the founder's assets in `config.json` here. |
+
+### Tarpit list (match before anything else)
+- A generic AI wrapper for a vertical ("ChatGPT for X") with no proprietary data or workflow.
+- Social-media post/caption generators, generic AI writing assistants, AI logo makers.
+- To-do apps, habit trackers, note-taking apps, personal finance trackers.
+- "Uber for X" two-sided marketplaces with no supply advantage.
+- Restaurant/event discovery apps; "LinkedIn for X" social networks.
+- A cheaper, nicer-looking version of a well-funded incumbent with no new mechanism.
+- A vertical CRM or inbox that is a landing-page variant of a horizontal tool, with no new mechanism.
+
+Weak differentiation does not count as a wedge: "cheaper", "cleaner UI", "uses AI", "more features", "all-in-one".
+
+## Wedge rules
+A wedge is valid only if all of these hold:
+- It names a specific segment (language, region, buyer size, vertical, compliance need, channel).
+- It cites at least one **gap signal**. The script accepts:
+  - an `empty_verified` search id (`S…`) for that segment, after at least 3 rephrasings;
+  - a `demand` row (paid requests, job ads, tenders for that segment);
+  - a `review` row (incumbents' users complaining about that gap). The row's `claim` must quote the specific complaint. A rating summary or a theme count such as "Expensive (39)" is not a gap signal.
+  Citing only a competitor row does not count.
+- Incumbents can't close the gap by flipping a setting.
+
+No wedge: leave `segment` empty and write one line in `why_unserved` explaining why every segment you tried is already served. It appears on the leaderboard.
+
+## Reverse premortem and dissent (both required for KILL or PIVOT)
+- `premortem`: 3 strong reasons in past tense: "We skipped this idea. A year later someone else won with it. Why?" Then one line on why the kill still stands, or change the evidence and run again.
+- `dissent`: the strongest case for the opposite verdict, using the founder's assets from `config.json` where relevant.

@@ -1,0 +1,246 @@
+# Usage guide
+
+- [Quick start](#quick-start)
+- [What happens during a check](#what-happens-during-a-check)
+- [Things you can ask](#things-you-can-ask)
+- [Reading the result](#reading-the-result)
+- [The leaderboard](#the-leaderboard)
+- [Configuration](#configuration)
+- [Regions](#regions)
+- [Running the script yourself](#running-the-script-yourself)
+- [File formats](#file-formats)
+- [Habits that keep verdicts honest](#habits-that-keep-verdicts-honest)
+- [FAQ](#faq)
+
+## Quick start
+
+Once the skill is [installed](INSTALL.md), open your agent in the folder where you want to keep your ideas and type:
+
+```text
+kill-or-build: invoice chasing for UK freelancers
+```
+
+On the first run the agent creates a workspace called `./ideas-lab` with a `config.json`. If it doesn't know your default region yet, it asks once. After that, each idea goes through intake, search, verdict and leaderboard.
+
+Plain language works too:
+
+```text
+Is anyone already doing a shift scheduling app for independent cafés in the US?
+Should I build a Spanish-language booking tool for dental clinics in Mexico?
+```
+
+## What happens during a check
+
+| Step | What the agent does | What you see |
+|---|---|---|
+| 1. Intake | Works out the buyer (who pays), the job, the regions and, for combo ideas, which part is the core. If any of these is unclear, it asks up to 4 multiple-choice questions in one message | Questions, or a one-line reading: "Checking: chasing unpaid invoices for UK freelancers in global, uk-eu" |
+| 2. Region packs | Loads `global` plus a pack for each region. For a region with no pack, it drafts one first | Nothing, or a note that a draft pack was created |
+| 3. Probe | Runs one test search. If search is broken, it stops and tells you instead of guessing | Nothing, unless search fails |
+| 4. Sweep | Runs the query matrix: every required layer, in every language of every region. It logs each search and records each relevant rival, platform feature, failure, regulation and funding round with its URL | Progress messages |
+| 5. Judge | Sets each kill flag to confirmed, not found or unknown, citing evidence ids. Looks for an unserved segment (the wedge). Writes a reverse premortem and a dissent | Nothing |
+| 6. Compute | Runs `kob.py verdict`. If it returns INCOMPLETE, the agent fixes the files and runs it again | The report |
+| 7. Rank | Runs `kob.py board` to rebuild `LEADERBOARD.md` | Leaderboard updated |
+
+**Answer the intake questions properly.** A wrong reading wastes the whole run. "AI agents" can mean chatbots, human support staff or sales reps, and each of those has a completely different set of competitors. If you don't care, say "just run it" and the agent goes with its best guesses. Either way, they get written under `## Assumptions` in `idea.md`.
+
+**Your angle is optional.** The agent may ask "what's your unfair advantage?" Your answer only steers the search for a wedge. It never changes the verdict.
+
+## Things you can ask
+
+| You want to | Say |
+|---|---|
+| Check one idea | `kill-or-build: <idea>` |
+| Check several ideas | `kill-or-build these: 1) ... 2) ... 3) ...`. Intake questions for all of them come in one message, then they all run without stopping |
+| Pick regions | `... in Brazil and Mexico`, `... US only`, `... global` |
+| Skip the questions | `... just run it` |
+| See the ranking | `show the idea leaderboard` |
+| Re-check old results | `re-check stale ideas`, or `re-check <idea>` |
+| Follow up a PIVOT | `kill-or-build the wedge from <idea>`. The narrower idea gets its own folder, with `pivot_of: <original slug>` |
+| Understand a verdict | `why did <idea> get KILL? show the evidence` |
+
+## Reading the result
+
+The chat report is a short table:
+
+| Field | What it tells you |
+|---|---|
+| Verdict | KILL, PIVOT, UNKNOWN, SURVIVES or INCOMPLETE, computed by the script |
+| Strongest evidence | The 3 pieces of evidence that drove the verdict: named rivals with links, prices and adoption |
+| Wedge | The unserved segment, if one is evidenced. Otherwise, why there isn't one |
+| What would change it | For example "a paying segment the rivals ignore" or "the platform drops the feature" |
+
+Below the table are the coverage line (regions, languages, number of searches, failures) and, for kills, the reverse premortem.
+
+### Verdicts and what to do next
+
+| Verdict | It means | Do this |
+|---|---|---|
+| **KILL** | A hard flag is confirmed with sources: it's already in a platform the buyer uses, the market is saturated, there's a dominant incumbent, it's done-for-you labour, or there's a regulatory blocker | Archive it. Write down what would make you look again, such as a platform dropping the feature or a new regulation |
+| **PIVOT** | It's crowded only because of saturation or a dominant incumbent, and one segment is evidenced as unserved | Check the narrower idea. Crowded can still be a real market, and the generic version is what died |
+| **UNKNOWN** | A flag couldn't be confirmed or ruled out, or search coverage has gaps | `verdict.json` lists what's missing. Fill those gaps before deciding anything. UNKNOWN is not a pass |
+| **SURVIVES** | Every required search ran and nothing killed it | Move on to deeper validation: talk to buyers, look for proof they pay for the job today. SURVIVES is not a "go" |
+| **INCOMPLETE** | The files have errors (a bad value, a redirect URL, a missing premortem, missing coverage data) | The agent should fix these itself. If it hands you an INCOMPLETE, ask it to finish |
+
+When two rules collide, the stronger verdict wins, in this order: KILL > UNKNOWN > PIVOT > SURVIVES.
+
+### Why saturation is strict
+
+`saturated` is never typed by the agent. The script counts it from `evidence.csv`:
+
+- Only rows with `kind=direct`, `same_buyer=yes` and `stage=live` count.
+- Each company counts once, so one vendor on three marketplaces is one rival.
+- Prelaunch pages (waitlists, "coming soon") don't count.
+- You need at least `saturation_threshold` rivals (default 5), and at least `min_traction_rivals` of them (default 1) must show real adoption in `scale`, such as reviews, funding or customer counts.
+
+Twenty landing pages with no customers give UNKNOWN, not KILL.
+
+## The leaderboard
+
+`LEADERBOARD.md` is rebuilt from the files every time, so it can't drift from the evidence.
+
+| Column | Meaning |
+|---|---|
+| Verdict | The computed verdict |
+| Regions | Where it was checked |
+| Direct rivals (same buyer) | Count, plus the first few names |
+| Already in a platform | Platforms shipping it natively. `partial:` means a platform covers part of the job, or only in some countries |
+| Warnings | Confirmed soft flags (`tarpit`, `platform_dependency`, ...), plus a note when a draft region pack was used |
+| Why / wedge | The kill flags and wedge, the gaps for UNKNOWN, or the errors for INCOMPLETE |
+| Checked | Date of the latest evidence, marked `⚠ stale` after `stale_days` |
+
+Ideas are sorted SURVIVES first, then PIVOT, UNKNOWN, KILL and INCOMPLETE. Within each group, fewer direct rivals come first, then fewer warnings. Your best candidates are always at the top.
+
+## Configuration
+
+`ideas-lab/config.json`, created on the first run:
+
+```json
+{
+  "default_regions": ["global"],
+  "saturation_threshold": 5,
+  "min_traction_rivals": 1,
+  "min_queries_per_language": 3,
+  "stale_days": 30,
+  "timezone": "",
+  "founder": {
+    "skills": [],
+    "assets": [],
+    "rules": ["Products, not done-for-you client labour"]
+  }
+}
+```
+
+| Key | What it does |
+|---|---|
+| `default_regions` | Regions used when you don't name any, for example `["us"]` or `["mena", "uk-eu"]`. `global` is always added |
+| `saturation_threshold` | Live, same-buyer direct rivals needed to confirm `saturated` |
+| `min_traction_rivals` | How many of those must show adoption |
+| `min_queries_per_language` | Minimum searches per region and language before coverage counts |
+| `stale_days` | Evidence older than this is flagged stale on the leaderboard |
+| `timezone` | Your IANA zone, such as `Europe/Berlin`, so dates match your calendar. Needs Python 3.9+ |
+| `founder.skills` | What you can build or sell yourself |
+| `founder.assets` | Audience, existing products, client base. Used only in the dissent and to judge `unreachable_buyer`. It never softens a verdict |
+| `founder.rules` | Your own hard lines. The default rule drives the `done_for_you_labour` flag |
+
+Raising `saturation_threshold` makes kills rarer, and lowering it makes them more common. Change it before a batch, not halfway through, so the ideas stay comparable.
+
+## Regions
+
+Name regions in plain words ("in Germany and France") or by pack code. Shipped packs:
+
+| Code | Covers | Languages |
+|---|---|---|
+| `global` | Always on | en |
+| `us` | United States | en |
+| `uk-eu` | UK, Germany, France, Spain, Italy, Netherlands, Ireland, Sweden, Poland | en, de, fr, es |
+| `mena` | UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, Egypt, Jordan | en, ar |
+
+**A region with no pack.** The agent follows `references/regions/discovery.md`. It finds the languages buyers search in, including romanised scripts such as `ur-latn` or `ar-latn`. It finds one working local source for each evidence type: tenders, job boards, freelance sites, marketplaces, funding news, reviews and registries. It checks that each URL loads, then saves a draft to `ideas-lab/regions/<code>.md`. This takes about 10 minutes the first time and nothing after that. Verdicts that use a draft pack carry a "draft region pack" warning until you mark the pack `status: verified`.
+
+**Writing your own pack.** Copy `references/regions/_template.md` into `ideas-lab/regions/<code>.md` and fill it in. A workspace pack takes priority over a shipped pack with the same code. That lets you tailor a shipped region without editing the skill, for example adding Spanish searches to `us`.
+
+## Running the script yourself
+
+`kob.py` needs only the standard library. The agent normally runs it, but you can run it too, for example to recompute after editing evidence by hand.
+
+```bash
+SKILL=~/.agents/skills/kill-or-build          # wherever you installed it
+
+python3 $SKILL/scripts/kob.py init ./ideas-lab
+python3 $SKILL/scripts/kob.py new ./ideas-lab --title "Invoice chasing for UK freelancers" \
+        --regions uk-eu --buyer "UK freelancers"
+python3 $SKILL/scripts/kob.py verdict ./ideas-lab/ideas/invoice-chasing-for-uk-freelancers
+python3 $SKILL/scripts/kob.py board ./ideas-lab
+```
+
+| Command | Does |
+|---|---|
+| `init <workspace>` | Creates `ideas/`, `regions/` and a default `config.json`. Safe to run again |
+| `new <workspace> --title T [--regions a,b] [--buyer B] [--slug S]` | Creates an idea folder from the templates. `global` is always included |
+| `verdict <idea_dir> [--workspace W]` | Computes the verdict, writes `verdict.json`, sets `status:` in `idea.md` and prints a summary. Exits with code 2 on INCOMPLETE |
+| `board <workspace>` | Recomputes every idea and writes `LEADERBOARD.md` |
+
+A freshly created idea with no research gives `UNKNOWN`, with every missing layer listed in `coverage_missing`:
+
+```text
+"verdict": "UNKNOWN",
+"unknown_kill_flags": ["platform_native", "dominant_incumbent", "done_for_you_labour", "regulatory_blocker"],
+"coverage_missing": ["global/en (0/3 queries)", "global layer 'competitor'", ...]
+```
+
+That's the script working as intended: no evidence, no verdict.
+
+## File formats
+
+Full rules are in `skills/kill-or-build/references/evidence-rules.md` and `kill-check.md`. In short:
+
+**`searches.csv`**: `id, region, language, layer, query, tool, status, results_kept`
+
+- `layer` is one of `competitor`, `alternative`, `workaround`, `platform`, `marketplace`, `funding`, `failure`, `regulatory`, `demand` or `discovery`.
+- `tool` is `search` or `fetch`. Only searches count toward coverage.
+- `status` is `ok`, `empty_verified`, `failed` or `blocked`. Failed and blocked searches count as nothing.
+
+Required layers:
+
+| Region | Layers |
+|---|---|
+| `global` | competitor, alternative, platform, failure |
+| every other region | competitor, alternative, workaround, marketplace, funding, regulatory |
+
+**`evidence.csv`**: `id, kind, company, name, url, region, same_buyer, stage, source_type, claim, price, scale, checked_on, query_id`
+
+- `kind` is one of `direct`, `indirect`, `adjacent`, `diy`, `platform_native`, `failure`, `regulatory`, `demand`, `funding` or `other`.
+- `same_buyer` is `yes`, `no` or `unclear`. `stage` is `live`, `prelaunch`, `dead` or `unknown`.
+- `url` must be the real page, never a search engine redirect.
+
+**`check.json`** holds the ten flags (`status` + `evidence` ids + `note`), the `wedge` (segment, evidence, why_unserved), `classification_rule`, `premortem` and `dissent`. A wedge only counts if it cites a gap signal: a search marked `empty_verified`, a `demand` row, or a `review` row that quotes the specific complaint.
+
+**`verdict.json`** is the script's output. Don't edit it, because the next run overwrites it.
+
+## Habits that keep verdicts honest
+
+- **Keep tests out of your real workspace.** To try the skill, use `./ideas-lab-tests`. Test verdicts mixed into your real leaderboard get read as real decisions later.
+- **Don't argue the verdict in chat.** If you think it's wrong, add the evidence (a rival that's actually dead, a buyer that's actually different) and run `verdict` again. A verdict in chat that differs from `verdict.json` is a bug.
+- **Spot-check three URLs** on any verdict you're about to act on. Agents occasionally misread a page.
+- **Re-check before acting** on anything marked stale. Markets move.
+- **Keep the workspace private.** It holds your ideas. Don't commit it to a public repo.
+
+## FAQ
+
+**Why didn't it give my idea a score?**
+Scores invite arguing over the number. The question here is narrower: is this already taken for this buyer, in this region? That question has a checkable answer.
+
+**Most of my ideas got KILL. Is it broken?**
+Probably not. Most obvious ideas are already being built by someone. Look at the evidence: if the rivals are real, live and selling to your buyer, the verdict is doing its job. If a rival is wrong (dead, different buyer, a waitlist), correct the row and run it again.
+
+**Can a KILL be overturned?**
+Yes, with evidence. Change the rows, then run `verdict` again. The dissent field in `check.json` already holds the strongest case against the kill, so start there.
+
+**What's the difference between UNKNOWN and SURVIVES?**
+SURVIVES means every required search ran and nothing killed the idea. UNKNOWN means the search wasn't complete, or a flag couldn't be decided. Treat UNKNOWN as unfinished work.
+
+**Does it use my data or send it anywhere?**
+The skill sends nothing anywhere itself. Your agent's search tool sees the queries, the same as any search you'd run. Everything else stays in your workspace folder.
+
+**Can I use it in another language?**
+Yes. The agent can talk to you in your language. Region packs define which languages it searches in, and those come from the market, not from you.

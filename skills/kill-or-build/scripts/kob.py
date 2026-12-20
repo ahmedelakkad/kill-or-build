@@ -1,0 +1,483 @@
+#!/usr/bin/env python3
+"""kill-or-build helper: create idea folders, compute verdicts from evidence, build the leaderboard.
+
+Verdicts are computed from files, never typed by the model:
+  KILL > UNKNOWN > PIVOT > SURVIVES  (INCOMPLETE when required inputs are missing)
+
+Usage:
+  python3 kob.py init    <workspace>
+  python3 kob.py new     <workspace> --title "..." --regions global,us [--buyer "..."]
+  python3 kob.py verdict <workspace>/ideas/<slug>
+  python3 kob.py board   <workspace>
+
+Stdlib only. Python 3.8+ (3.9+ for the config "timezone" setting).
+"""
+import argparse
+import csv
+import datetime as dt
+import json
+import re
+import sys
+from pathlib import Path
+from urllib.parse import urlparse
+
+SKILL_DIR = Path(__file__).resolve().parent.parent
+HARD_FLAGS = ["platform_native", "saturated", "dominant_incumbent", "done_for_you_labour", "regulatory_blocker"]
+SOFT_FLAGS = ["tarpit", "precedent_failure", "platform_dependency", "ai_commodity", "unreachable_buyer"]
+PIVOTABLE = {"saturated", "dominant_incumbent"}
+FLAG_STATUSES = {"confirmed", "not_found", "unknown"}
+OK_SEARCH = {"ok", "empty_verified"}
+SEARCH_STATUSES = OK_SEARCH | {"failed", "blocked"}
+KINDS = {"direct", "indirect", "adjacent", "diy", "platform_native", "failure", "regulatory", "demand", "funding", "other"}
+SAME_BUYER = {"yes", "no", "unclear"}
+STAGES = {"live", "prelaunch", "dead", "unknown"}
+TOOLS = {"search", "fetch"}
+LAYERS = {"competitor", "alternative", "workaround", "platform", "marketplace", "funding", "failure",
+          "regulatory", "demand", "discovery"}
+GLOBAL_LAYERS = ["competitor", "alternative", "platform", "failure"]
+REGION_LAYERS = ["competitor", "alternative", "workaround", "marketplace", "funding", "regulatory"]
+REDIRECT_HOSTS = ("google.com/goto", "google.com/url", "bing.com/ck", "duckduckgo.com/l/", "//t.co/", "lnkd.in/")
+TIER = {"SURVIVES": 1, "PIVOT": 2, "UNKNOWN": 3, "KILL": 4, "INCOMPLETE": 5}
+DEFAULT_CONFIG = {
+    "default_regions": ["global"],
+    "saturation_threshold": 5,
+    "min_traction_rivals": 1,
+    "min_queries_per_language": 3,
+    "stale_days": 30,
+    "timezone": "",
+}
+EVIDENCE_COLS = ["id", "kind", "company", "name", "url", "region", "same_buyer", "stage", "source_type",
+                 "claim", "price", "scale", "checked_on", "query_id"]
+SEARCH_COLS = ["id", "region", "language", "layer", "query", "tool", "status", "results_kept"]
+
+
+def slugify(text):
+    s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    return s[:60] or "idea"
+
+
+def domain_of(url):
+    try:
+        host = urlparse(url.strip()).netloc.lower()
+    except ValueError:
+        return ""
+    host = host.split("@")[-1].split(":")[0]
+    return host[4:] if host.startswith("www.") else host
+
+
+def norm(text):
+    return re.sub(r"[^a-z0-9\u0600-\u06ff]+", "", (text or "").lower())
+
+
+def read_frontmatter(path):
+    """Minimal YAML-ish frontmatter reader: key: value, lists as [a, b]."""
+    text = Path(path).read_text(encoding="utf-8")
+    if not text.startswith("---"):
+        return {}, text
+    end = text.find("\n---", 3)
+    if end == -1:
+        return {}, text
+    meta = {}
+    for line in text[3:end].strip().splitlines():
+        if ":" not in line or line.lstrip().startswith("#"):
+            continue
+        k, v = line.split(":", 1)
+        v = v.strip()
+        if v.startswith("[") and v.endswith("]"):
+            meta[k.strip()] = [x.strip().strip("'\"") for x in v[1:-1].split(",") if x.strip()]
+        else:
+            meta[k.strip()] = v.strip("'\"")
+    return meta, text[end + 4:]
+
+
+def load_config(ws):
+    cfg = dict(DEFAULT_CONFIG)
+    p = Path(ws) / "config.json"
+    if p.exists():
+        cfg.update(json.loads(p.read_text(encoding="utf-8")))
+    return cfg
+
+
+def local_today(cfg):
+    tz = cfg.get("timezone")
+    if tz:
+        try:
+            from zoneinfo import ZoneInfo
+            return dt.datetime.now(ZoneInfo(tz)).date()
+        except Exception:  # unknown zone or Python < 3.9: fall back to the host clock
+            pass
+    return dt.date.today()
+
+
+def read_csv(path):
+    p = Path(path)
+    if not p.exists():
+        return []
+    with p.open(encoding="utf-8", newline="") as f:
+        return [{k.strip(): (v or "").strip() for k, v in row.items() if k} for row in csv.DictReader(f)]
+
+
+def region_languages(ws, region):
+    """Languages for a region pack: workspace draft first, then shipped pack."""
+    for base in (Path(ws) / "regions", SKILL_DIR / "references" / "regions"):
+        p = base / f"{region}.md"
+        if p.exists():
+            meta, _ = read_frontmatter(p)
+            langs = meta.get("languages") or ["en"]
+            return (langs if isinstance(langs, list) else [langs]), meta.get("status", "verified"), str(p)
+    return None, None, None
+
+
+def compute(idea_dir, ws=None, today=None):
+    idea_dir = Path(idea_dir).resolve()
+    ws = Path(ws).resolve() if ws else idea_dir.parent.parent
+    cfg = load_config(ws)
+    today = today or local_today(cfg)
+    errors, notes = [], []
+
+    if not (idea_dir / "idea.md").exists():
+        return {"slug": idea_dir.name, "title": idea_dir.name, "verdict": "INCOMPLETE",
+                "errors": ["idea.md missing"], "notes": []}
+    meta, _ = read_frontmatter(idea_dir / "idea.md")
+    if not (meta.get("buyer") or "").strip():
+        errors.append("idea.md has no buyer: run intake (ask who pays) and set 'buyer:' in the frontmatter")
+    regions = meta.get("regions") or cfg["default_regions"]
+    if isinstance(regions, str):
+        regions = [regions]
+    regions = list(dict.fromkeys(["global"] + [r for r in regions if r]))
+
+    evidence = read_csv(idea_dir / "evidence.csv")
+    searches = read_csv(idea_dir / "searches.csv")
+    check_p = idea_dir / "check.json"
+    check = json.loads(check_p.read_text(encoding="utf-8")) if check_p.exists() else {}
+    if not check:
+        errors.append("check.json missing or empty")
+
+    # ---- validate evidence rows
+    ev_by_id = {}
+    for row in evidence:
+        rid = row.get("id", "")
+        if not rid:
+            errors.append("evidence row without id")
+            continue
+        if rid in ev_by_id:
+            errors.append(f"duplicate evidence id {rid}")
+        if row.get("kind") not in KINDS:
+            errors.append(f"evidence {rid}: kind '{row.get('kind')}' not in {sorted(KINDS)}")
+        url = row.get("url", "")
+        if not url.startswith("http"):
+            errors.append(f"evidence {rid}: url missing")
+        elif any(h in url for h in REDIRECT_HOSTS):
+            errors.append(f"evidence {rid}: redirect URL ({domain_of(url)}); open it and record the real page")
+        sb = row.get("same_buyer", "")
+        if sb not in SAME_BUYER:
+            errors.append(f"evidence {rid}: same_buyer '{sb}' not in {sorted(SAME_BUYER)}")
+        if row.get("stage", "") and row["stage"] not in STAGES:
+            errors.append(f"evidence {rid}: stage '{row['stage']}' not in {sorted(STAGES)}")
+        ev_by_id[rid] = row
+
+    # ---- validate searches
+    s_by_id = {}
+    for s in searches:
+        sid = s.get("id", "")
+        s_by_id[sid] = s
+        if s.get("status") not in SEARCH_STATUSES:
+            errors.append(f"search {sid}: status '{s.get('status')}' not in {sorted(SEARCH_STATUSES)}")
+        if s.get("layer") not in LAYERS:
+            errors.append(f"search {sid}: layer '{s.get('layer')}' not in {sorted(LAYERS)}")
+        if s.get("tool") not in TOOLS:
+            errors.append(f"search {sid}: tool '{s.get('tool')}' not in {sorted(TOOLS)}")
+
+    def counts(s):
+        return s.get("tool") == "search" and s.get("status") in OK_SEARCH and s.get("layer") != "discovery"
+
+    # ---- coverage: per region/language query counts + required layers per region
+    coverage, missing_cells = {}, []
+    for region in regions:
+        langs, status, _ = region_languages(ws, region)
+        if langs is None:
+            errors.append(f"no region pack for '{region}' (run discovery, save regions/{region}.md in the workspace)")
+            continue
+        if status == "draft":
+            notes.append(f"region pack '{region}' is an unverified draft")
+        for lang in langs:
+            n = sum(1 for s in searches if s.get("region") == region and s.get("language") == lang and counts(s))
+            coverage[f"{region}/{lang}"] = n
+            if n < cfg["min_queries_per_language"]:
+                missing_cells.append(f"{region}/{lang} ({n}/{cfg['min_queries_per_language']} queries)")
+        need = GLOBAL_LAYERS if region == "global" else REGION_LAYERS
+        for layer in need:
+            if not any(s.get("region") == region and s.get("layer") == layer and counts(s) for s in searches):
+                missing_cells.append(f"{region} layer '{layer}'")
+    failed = [s.get("id") for s in searches if s.get("status") in {"failed", "blocked"}]
+
+    # ---- direct rivals: same buyer, not prelaunch/dead, one per company
+    def label(r):
+        return r.get("company") or r.get("name", "")
+
+    direct = {}
+    for row in evidence:
+        if (row.get("kind") == "direct" and row.get("same_buyer") == "yes"
+                and row.get("stage", "unknown") not in ("prelaunch", "dead") and row.get("url", "").startswith("http")):
+            key = norm(row.get("company")) or domain_of(row["url"])
+            prev = direct.get(key)
+            if prev is None or (row.get("scale") and not prev.get("scale")):
+                direct[key] = row
+    traction = [r for r in direct.values() if r.get("scale")]
+    prelaunch = sorted({label(r) for r in evidence if r.get("kind") == "direct" and r.get("stage") == "prelaunch"})
+
+    # ---- flags
+    flags_in = check.get("flags", {})
+    flags = {}
+    for name in HARD_FLAGS + SOFT_FLAGS:
+        f = flags_in.get(name, {})
+        st = f.get("status", "unknown")
+        if st not in FLAG_STATUSES:
+            errors.append(f"flag {name}: status '{st}' not in {sorted(FLAG_STATUSES)}")
+            st = "unknown"
+        ids = f.get("evidence", []) or []
+        bad = [i for i in ids if i != "IDEA" and i not in ev_by_id]
+        if bad:
+            errors.append(f"flag {name}: unknown evidence ids {bad}")
+        flags[name] = {"status": st, "evidence": ids, "note": f.get("note", "")}
+
+    # Saturation is computed, never claimed.
+    thr, min_tr = cfg["saturation_threshold"], cfg["min_traction_rivals"]
+    claimed = flags["saturated"]["status"] == "confirmed"
+    rival_ids = [r["id"] for r in direct.values()]
+    if len(direct) >= thr and len(traction) >= min_tr:
+        flags["saturated"] = {"status": "confirmed", "evidence": rival_ids,
+                              "note": f"{len(direct)} live same-buyer rivals, {len(traction)} with adoption evidence (threshold {thr})"}
+    elif len(direct) >= thr:
+        flags["saturated"] = {"status": "unsupported", "evidence": rival_ids,
+                              "note": f"{len(direct)} rivals but none with adoption evidence in 'scale'"}
+        notes.append("saturation unsupported: rivals found but none shows adoption (reviews, customers, funding)")
+    else:
+        if claimed:
+            notes.append(f"saturated was set by hand but only {len(direct)} live same-buyer rivals are on file (threshold {thr})")
+        flags["saturated"] = {"status": "not_found", "evidence": rival_ids,
+                              "note": f"{len(direct)} live same-buyer rivals (threshold {thr})"}
+
+    def supported(name):
+        f = flags[name]
+        ids = [i for i in f["evidence"] if i in ev_by_id]
+        if name == "done_for_you_labour":
+            return "IDEA" in f["evidence"] or bool(ids)
+        if name == "platform_native":
+            return any(ev_by_id[i].get("source_type") == "official" and ev_by_id[i].get("kind") == "platform_native"
+                       and ev_by_id[i].get("same_buyer") == "yes" for i in ids)
+        if name == "saturated":
+            return True
+        return len({domain_of(ev_by_id[i]["url"]) for i in ids}) >= 2
+
+    confirmed_hard, unsupported_hard = [], []
+    for name in HARD_FLAGS:
+        st = flags[name]["status"]
+        if st == "confirmed" and supported(name):
+            confirmed_hard.append(name)
+        elif st in ("confirmed", "unsupported"):
+            flags[name]["status"] = "unsupported"
+            unsupported_hard.append(name)
+    unknown_hard = [n for n in HARD_FLAGS if flags[n]["status"] == "unknown"]
+    soft = [n for n in SOFT_FLAGS if flags[n]["status"] == "confirmed"]
+
+    # Platform features: the ones behind a confirmed kill vs partial overlaps.
+    plat_ids = set(flags["platform_native"]["evidence"]) if "platform_native" in confirmed_hard else set()
+    platform_native = sorted({label(ev_by_id[i]) for i in plat_ids
+                              if i in ev_by_id and ev_by_id[i].get("kind") == "platform_native"})
+    platform_overlap = sorted({label(r) for r in evidence if r.get("kind") == "platform_native"} - set(platform_native))
+
+    # ---- wedge: needs a gap signal, not just any row
+    wedge = check.get("wedge", {}) or {}
+    w_ids = wedge.get("evidence", []) or []
+    bad_w = [i for i in w_ids if i not in ev_by_id and i not in s_by_id]
+    if bad_w:
+        errors.append(f"wedge: unknown ids {bad_w}")
+    gap_signal = any(
+        (i in s_by_id and s_by_id[i].get("status") == "empty_verified")
+        or (i in ev_by_id and (ev_by_id[i].get("kind") == "demand" or ev_by_id[i].get("source_type") == "review"))
+        for i in w_ids)
+    wedge_ok = bool(wedge.get("segment")) and gap_signal
+    if wedge.get("segment") and not gap_signal:
+        notes.append("wedge named but not evidenced: cite an empty_verified search, a demand row or a review row")
+    premortem = (check.get("premortem") or "").strip()
+    dissent = (check.get("dissent") or "").strip()
+
+    # ---- verdict
+    if errors:
+        verdict = "INCOMPLETE"
+    elif confirmed_hard:
+        if not premortem or not dissent:
+            verdict = "INCOMPLETE"
+            errors.append("a kill flag is confirmed: fill check.json 'premortem' (reverse premortem) and 'dissent'")
+        elif set(confirmed_hard) <= PIVOTABLE and wedge_ok:
+            verdict = "PIVOT"
+        else:
+            verdict = "KILL"
+    elif unsupported_hard or unknown_hard or missing_cells:
+        verdict = "UNKNOWN"
+    else:
+        verdict = "SURVIVES"
+
+    dates = [r.get("checked_on") for r in evidence if r.get("checked_on")]
+    checked = check.get("checked_on") or (max(dates) if dates else "")
+    stale = False
+    try:
+        stale = (today - dt.date.fromisoformat(checked)).days > cfg["stale_days"]
+    except ValueError:
+        pass
+
+    return {
+        "slug": idea_dir.name,
+        "title": meta.get("title", idea_dir.name),
+        "regions": regions,
+        "verdict": verdict,
+        "confirmed_kill_flags": confirmed_hard,
+        "unsupported_kill_flags": unsupported_hard,
+        "unknown_kill_flags": unknown_hard,
+        "warnings": soft,
+        "direct_same_buyer": len(direct),
+        "direct_with_traction": len(traction),
+        "direct_names": [label(r) for r in direct.values()],
+        "prelaunch_rivals": prelaunch,
+        "platform_native": platform_native,
+        "platform_overlap": platform_overlap,
+        "coverage": coverage,
+        "coverage_missing": missing_cells,
+        "failed_searches": failed,
+        "wedge": wedge.get("segment", "") if wedge_ok else "",
+        "no_wedge_reason": "" if wedge_ok else (wedge.get("why_unserved") or ""),
+        "classification_rule": check.get("classification_rule", ""),
+        "checked_on": checked,
+        "stale": stale,
+        "errors": errors,
+        "notes": notes,
+        "flags": flags,
+    }
+
+
+def cmd_init(a):
+    ws = Path(a.workspace)
+    (ws / "ideas").mkdir(parents=True, exist_ok=True)
+    (ws / "regions").mkdir(exist_ok=True)
+    cfg = ws / "config.json"
+    if not cfg.exists():
+        data = dict(DEFAULT_CONFIG)
+        data["founder"] = {"skills": [], "assets": [], "rules": ["Products, not done-for-you client labour"]}
+        cfg.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({"workspace": str(ws), "config": str(cfg)}))
+
+
+def cmd_new(a):
+    ws = Path(a.workspace)
+    slug = a.slug or slugify(a.title)
+    d = ws / "ideas" / slug
+    if d.exists():
+        print(json.dumps({"exists": str(d)}))
+        return
+    d.mkdir(parents=True)
+    regions = [r.strip() for r in a.regions.split(",") if r.strip()]
+    tpl = (SKILL_DIR / "templates" / "idea.md").read_text(encoding="utf-8")
+    tpl = (tpl.replace("{{title}}", a.title).replace("{{slug}}", slug)
+              .replace("{{regions}}", ", ".join(regions)).replace("{{buyer}}", a.buyer or "")
+              .replace("{{created}}", local_today(load_config(ws)).isoformat()))
+    (d / "idea.md").write_text(tpl, encoding="utf-8")
+    for name, cols in (("evidence.csv", EVIDENCE_COLS), ("searches.csv", SEARCH_COLS)):
+        with (d / name).open("w", encoding="utf-8", newline="") as f:
+            csv.writer(f).writerow(cols)
+    (d / "check.json").write_text((SKILL_DIR / "templates" / "check.json").read_text(encoding="utf-8"), encoding="utf-8")
+    print(json.dumps({"created": str(d)}))
+
+
+def set_status(idea_dir, verdict):
+    """Mirror the computed verdict into idea.md frontmatter (status: kill/pivot/...)."""
+    p = Path(idea_dir) / "idea.md"
+    if not p.exists():
+        return
+    text = p.read_text(encoding="utf-8")
+    end = text.find("\n---", 3) if text.startswith("---") else -1
+    if end == -1:
+        return
+    head, rest = text[:end], text[end:]
+    new_head, n = re.subn(r"(?m)^status:.*$", f"status: {verdict.lower()}", head)
+    if n:
+        p.write_text(new_head + rest, encoding="utf-8")
+
+
+def cmd_verdict(a):
+    d = Path(a.idea_dir).resolve()
+    res = compute(d, a.workspace)
+    (d / "verdict.json").write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    set_status(d, res["verdict"])
+    print(json.dumps({k: v for k, v in res.items() if k != "flags"}, indent=2, ensure_ascii=False))
+    return 0 if res["verdict"] != "INCOMPLETE" else 2
+
+
+def cmd_board(a):
+    ws = Path(a.workspace).resolve()
+    rows = []
+    for d in sorted((ws / "ideas").glob("*/")):
+        if (d / "idea.md").exists():
+            r = compute(d, ws)
+            (d / "verdict.json").write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            set_status(d, r["verdict"])
+            rows.append(r)
+    rows.sort(key=lambda r: (TIER[r["verdict"]], r.get("direct_same_buyer", 0), len(r.get("warnings", [])), r["title"].lower()))
+    today = local_today(load_config(ws)).isoformat()
+    out = ["# Idea leaderboard", "",
+           f"Generated {today} by kill-or-build. Verdicts are computed from each idea's evidence files.", "",
+           "| # | Idea | Verdict | Regions | Direct rivals (same buyer) | Already in a platform | Warnings | Why / wedge | Checked |",
+           "|---|---|---|---|---|---|---|---|---|"]
+    for i, r in enumerate(rows, 1):
+        v = r["verdict"]
+        if v in ("KILL", "PIVOT"):
+            why = ", ".join(r["confirmed_kill_flags"])
+            if r["wedge"]:
+                why += f"; wedge: {r['wedge']}"
+            elif r.get("no_wedge_reason"):
+                why += f"; no wedge: {r['no_wedge_reason']}"
+        elif v == "UNKNOWN":
+            why = "; ".join(filter(None, [
+                "unsupported: " + ", ".join(r["unsupported_kill_flags"]) if r["unsupported_kill_flags"] else "",
+                "unknown: " + ", ".join(r["unknown_kill_flags"]) if r["unknown_kill_flags"] else "",
+                "coverage: " + ", ".join(r["coverage_missing"]) if r["coverage_missing"] else ""]))
+        elif v == "INCOMPLETE":
+            why = "; ".join(r["errors"][:2])
+        else:
+            why = "no kill flag confirmed"
+        names = r.get("direct_names", [])
+        rivals = f"{len(names)}" + (f" ({', '.join(names[:3])}{'…' if len(names) > 3 else ''})" if names else "")
+        plat = ", ".join(r.get("platform_native", [])[:2]) or "-"
+        if r.get("platform_overlap"):
+            plat += f" · partial: {', '.join(r['platform_overlap'][:2])}"
+        warn = ", ".join(r.get("warnings", [])) or "-"
+        if any("draft" in n for n in r.get("notes", [])):
+            warn += " · draft region pack"
+        checked = r.get("checked_on", "") + (" ⚠ stale" if r.get("stale") else "")
+        why = why.replace("|", "/")
+        if len(why) > 220:
+            why = why[:217] + "..."
+        out.append(f"| {i} | [{r['title']}](ideas/{r['slug']}/idea.md) | **{v}** | {', '.join(r.get('regions', []))} | "
+                   f"{rivals} | {plat} | {warn} | {why} | {checked} |")
+    out += ["", "Order: SURVIVES, PIVOT, UNKNOWN, KILL, INCOMPLETE; then fewer direct rivals, then fewer warnings.",
+            "SURVIVES means no kill flag was confirmed. It is not a GO: it earns deep validation and customer conversations."]
+    (ws / "LEADERBOARD.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+    print("\n".join(out))
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("init"); s.add_argument("workspace"); s.set_defaults(fn=cmd_init)
+    s = sub.add_parser("new"); s.add_argument("workspace"); s.add_argument("--title", required=True)
+    s.add_argument("--regions", default="global"); s.add_argument("--buyer", default=""); s.add_argument("--slug", default="")
+    s.set_defaults(fn=cmd_new)
+    s = sub.add_parser("verdict"); s.add_argument("idea_dir"); s.add_argument("--workspace", default=None)
+    s.set_defaults(fn=cmd_verdict)
+    s = sub.add_parser("board"); s.add_argument("workspace"); s.set_defaults(fn=cmd_board)
+    a = p.parse_args(argv)
+    return a.fn(a) or 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

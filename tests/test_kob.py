@@ -1,0 +1,367 @@
+import csv
+import io
+import json
+import os
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parents[1] / "skills" / "kill-or-build" / "scripts"
+sys.path.insert(0, str(SCRIPTS))
+import kob  # noqa: E402
+
+
+def run(argv):
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        code = kob.main(argv)
+    return code, buf.getvalue()
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.ws = Path(self.tmp.name) / "lab"
+        run(["init", str(self.ws)])
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def idea(self, title="Test idea", regions="global", buyer="small UK accountancy firms"):
+        run(["new", str(self.ws), "--title", title, "--regions", regions, "--buyer", buyer])
+        return self.ws / "ideas" / kob.slugify(title)
+
+    def add_evidence(self, d, rows):
+        with (d / "evidence.csv").open("a", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=kob.EVIDENCE_COLS)
+            for r in rows:
+                base = {c: "" for c in kob.EVIDENCE_COLS}
+                base.update({"checked_on": "2026-12-19", "same_buyer": "yes", "stage": "live"})
+                base.update(r)
+                w.writerow(base)
+
+    def add_searches(self, d, region, lang, layer="competitor", n=1, status="ok", tool="search", prefix="S"):
+        with (d / "searches.csv").open("a", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=kob.SEARCH_COLS)
+            for i in range(n):
+                w.writerow({"id": f"{prefix}-{region}-{lang}-{layer}-{status}-{tool}-{i}", "region": region,
+                            "language": lang, "layer": layer, "query": "q", "tool": tool, "status": status,
+                            "results_kept": "1"})
+
+    def cover_global(self, d):
+        for layer in kob.GLOBAL_LAYERS:
+            self.add_searches(d, "global", "en", layer)
+
+    def cover_region(self, d, region, langs):
+        for layer in kob.REGION_LAYERS:
+            self.add_searches(d, region, langs[0], layer)
+        for lang in langs:
+            self.add_searches(d, region, lang, "competitor", n=3, prefix="X")
+
+    def set_check(self, d, flags=None, wedge=None, premortem="", dissent="", keep_unknown=()):
+        c = json.loads((d / "check.json").read_text())
+        for k in c["flags"]:
+            if k not in keep_unknown:
+                c["flags"][k]["status"] = "not_found"
+        for k, v in (flags or {}).items():
+            c["flags"][k] = v
+        if wedge:
+            c["wedge"] = wedge
+        c["premortem"] = premortem
+        c["dissent"] = dissent
+        (d / "check.json").write_text(json.dumps(c))
+
+    def direct_rows(self, n, scale=True):
+        return [{"id": f"E{i}", "kind": "direct", "company": f"Rival {i}", "name": f"Rival {i}",
+                 "url": f"https://rival{i}.com/pricing", "source_type": "vendor_claim",
+                 "scale": "120 reviews 4.5" if scale else ""} for i in range(n)]
+
+
+class VerdictTests(Base):
+    def test_survives_without_touching_saturated(self):
+        """Regression: saturation left 'unknown' by the agent must not force UNKNOWN."""
+        d = self.idea()
+        self.add_evidence(d, self.direct_rows(2))
+        self.cover_global(d)
+        self.set_check(d, keep_unknown=("saturated",))
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "SURVIVES")
+        self.assertEqual(r["flags"]["saturated"]["status"], "not_found")
+
+    def test_saturation_is_computed_and_kill_needs_premortem_and_dissent(self):
+        d = self.idea()
+        self.add_evidence(d, self.direct_rows(5))
+        self.cover_global(d)
+        self.set_check(d)
+        self.assertEqual(kob.compute(d, self.ws)["verdict"], "INCOMPLETE")
+        self.set_check(d, premortem="Rivals could be weak in our segment.")
+        self.assertEqual(kob.compute(d, self.ws)["verdict"], "INCOMPLETE")
+        self.set_check(d, premortem="p", dissent="d")
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "KILL")
+        self.assertEqual(r["confirmed_kill_flags"], ["saturated"])
+
+    def test_one_company_counted_once_across_domains(self):
+        d = self.idea()
+        rows = self.direct_rows(4)
+        rows.append({"id": "E9", "kind": "direct", "company": "Rival 0", "name": "Rival 0 on Salla",
+                     "url": "https://apps.salla.sa/app/1", "scale": "3 reviews"})
+        rows.append({"id": "E10", "kind": "direct", "company": "Other", "name": "Other",
+                     "url": "https://apps.salla.sa/app/2", "same_buyer": "unclear"})
+        self.add_evidence(d, rows)
+        self.cover_global(d)
+        self.set_check(d)
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["direct_same_buyer"], 4)
+        self.assertEqual(r["verdict"], "SURVIVES")
+
+    def test_same_marketplace_domain_different_companies_all_count(self):
+        d = self.idea()
+        rows = [{"id": f"E{i}", "kind": "direct", "company": f"App {i}", "name": f"App {i}",
+                 "url": f"https://apps.salla.sa/app/{i}", "scale": "10 reviews"} for i in range(5)]
+        self.add_evidence(d, rows)
+        self.cover_global(d)
+        self.set_check(d, premortem="p", dissent="d")
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["direct_same_buyer"], 5)
+        self.assertEqual(r["verdict"], "KILL")
+
+    def test_prelaunch_rivals_do_not_count(self):
+        d = self.idea()
+        self.add_evidence(d, self.direct_rows(3) + [
+            {"id": f"P{i}", "kind": "direct", "company": f"Wait {i}", "url": f"https://wait{i}.io",
+             "stage": "prelaunch"} for i in range(4)])
+        self.cover_global(d)
+        self.set_check(d)
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["direct_same_buyer"], 3)
+        self.assertEqual(len(r["prelaunch_rivals"]), 4)
+        self.assertEqual(r["verdict"], "SURVIVES")
+
+    def test_crowd_without_any_traction_is_unsupported(self):
+        d = self.idea()
+        self.add_evidence(d, self.direct_rows(6, scale=False))
+        self.cover_global(d)
+        self.set_check(d, premortem="p", dissent="d")
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "UNKNOWN")
+        self.assertIn("saturated", r["unsupported_kill_flags"])
+
+    def test_claimed_saturation_below_threshold_is_overridden(self):
+        d = self.idea()
+        self.add_evidence(d, self.direct_rows(2))
+        self.cover_global(d)
+        self.set_check(d, flags={"saturated": {"status": "confirmed", "evidence": ["E0", "E1"]}},
+                       premortem="p", dissent="d")
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "SURVIVES")
+        self.assertTrue(any("set by hand" in n for n in r["notes"]))
+
+    def test_wedge_turns_saturation_kill_into_pivot(self):
+        d = self.idea()
+        self.add_evidence(d, self.direct_rows(6) + [{"id": "W1", "kind": "demand", "name": "gap",
+                                                     "url": "https://reviews.example/gap"}])
+        self.cover_global(d)
+        self.set_check(d, wedge={"segment": "Arabic-first clinics", "evidence": ["W1"], "why_unserved": "x"},
+                       premortem="p", dissent="d")
+        self.assertEqual(kob.compute(d, self.ws)["verdict"], "PIVOT")
+
+    def test_wedge_can_cite_verified_empty_search(self):
+        d = self.idea()
+        self.add_evidence(d, self.direct_rows(6))
+        self.cover_global(d)
+        self.add_searches(d, "global", "en", "competitor", status="empty_verified", prefix="EMPTY")
+        sid = "EMPTY-global-en-competitor-empty_verified-search-0"
+        self.set_check(d, wedge={"segment": "s", "evidence": [sid]}, premortem="p", dissent="d")
+        self.assertEqual(kob.compute(d, self.ws)["verdict"], "PIVOT")
+
+    def test_wedge_citing_a_competitor_row_is_not_enough(self):
+        d = self.idea()
+        self.add_evidence(d, self.direct_rows(6))
+        self.cover_global(d)
+        self.set_check(d, wedge={"segment": "s", "evidence": ["E0"], "why_unserved": "rivals all serve it"},
+                       premortem="p", dissent="d")
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "KILL")
+        self.assertEqual(r["no_wedge_reason"], "rivals all serve it")
+
+    def test_wedge_does_not_rescue_platform_native(self):
+        d = self.idea()
+        rows = self.direct_rows(6) + [
+            {"id": "P1", "kind": "platform_native", "company": "Canva", "name": "Canva Magic",
+             "url": "https://canva.com/magic", "source_type": "official"},
+            {"id": "P2", "kind": "platform_native", "company": "Canva", "name": "Canva pricing",
+             "url": "https://canva.com/pricing", "source_type": "official"},
+            {"id": "W1", "kind": "demand", "name": "gap", "url": "https://reviews.example/gap"}]
+        self.add_evidence(d, rows)
+        self.cover_global(d)
+        self.set_check(d, flags={"platform_native": {"status": "confirmed", "evidence": ["P1", "P2"]}},
+                       wedge={"segment": "s", "evidence": ["W1"]}, premortem="p", dissent="d")
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "KILL")
+        self.assertEqual(set(r["confirmed_kill_flags"]), {"platform_native", "saturated"})
+        self.assertEqual(r["platform_native"], ["Canva"])
+
+    def test_platform_rows_without_confirmed_flag_show_as_overlap(self):
+        d = self.idea()
+        self.add_evidence(d, [{"id": "P1", "kind": "platform_native", "company": "Meta", "name": "Meta lead nurture",
+                               "url": "https://facebook.com/business/help/1", "source_type": "official"}])
+        self.cover_global(d)
+        self.set_check(d)
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "SURVIVES")
+        self.assertEqual(r["platform_native"], [])
+        self.assertEqual(r["platform_overlap"], ["Meta"])
+
+    def test_single_non_official_source_cannot_kill(self):
+        d = self.idea()
+        self.add_evidence(d, [{"id": "D1", "kind": "direct", "company": "Big Co", "url": "https://blog.example/bigco",
+                               "source_type": "news"}])
+        self.cover_global(d)
+        self.set_check(d, flags={"dominant_incumbent": {"status": "confirmed", "evidence": ["D1"]}},
+                       premortem="p", dissent="d")
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "UNKNOWN")
+        self.assertIn("dominant_incumbent", r["unsupported_kill_flags"])
+
+    def test_two_domains_confirm_a_kill(self):
+        d = self.idea()
+        self.add_evidence(d, [
+            {"id": "D1", "kind": "direct", "company": "Big Co", "url": "https://bigco.com"},
+            {"id": "D2", "kind": "other", "company": "Big Co", "url": "https://g2.com/bigco"}])
+        self.cover_global(d)
+        self.set_check(d, flags={"dominant_incumbent": {"status": "confirmed", "evidence": ["D1", "D2"]}},
+                       premortem="p", dissent="d")
+        self.assertEqual(kob.compute(d, self.ws)["verdict"], "KILL")
+
+    def test_labour_flag_can_cite_the_idea(self):
+        d = self.idea()
+        self.cover_global(d)
+        self.set_check(d, flags={"done_for_you_labour": {"status": "confirmed", "evidence": ["IDEA"]}},
+                       premortem="p", dissent="d")
+        self.assertEqual(kob.compute(d, self.ws)["verdict"], "KILL")
+
+    def test_failed_searches_and_fetches_do_not_count_as_coverage(self):
+        d = self.idea()
+        self.add_searches(d, "global", "en", "competitor", n=3, status="failed")
+        self.add_searches(d, "global", "en", "competitor", n=3, tool="fetch")
+        for layer in ("alternative", "platform", "failure"):
+            self.add_searches(d, "global", "en", layer)
+        self.set_check(d)
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "UNKNOWN")
+        self.assertIn("global layer 'competitor'", r["coverage_missing"])
+        self.assertEqual(len(r["failed_searches"]), 3)
+
+    def test_every_required_layer_must_run(self):
+        d = self.idea()
+        self.add_searches(d, "global", "en", "competitor", n=5)
+        self.set_check(d)
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "UNKNOWN")
+        for layer in ("alternative", "platform", "failure"):
+            self.assertIn(f"global layer '{layer}'", r["coverage_missing"])
+
+    def test_region_languages_and_layers_must_all_be_covered(self):
+        d = self.idea(regions="mena")
+        self.cover_global(d)
+        self.cover_region(d, "mena", ["en"])
+        self.set_check(d)
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "UNKNOWN")
+        self.assertTrue(any("mena/ar" in m for m in r["coverage_missing"]))
+        self.add_searches(d, "mena", "ar", "competitor", n=3, prefix="AR")
+        self.assertEqual(kob.compute(d, self.ws)["verdict"], "SURVIVES")
+
+    def test_unknown_region_needs_a_pack_and_draft_is_noted(self):
+        d = self.idea(regions="br")
+        self.cover_global(d)
+        self.set_check(d)
+        self.assertEqual(kob.compute(d, self.ws)["verdict"], "INCOMPLETE")
+        (self.ws / "regions" / "br.md").write_text("---\nregion: br\nlanguages: [pt]\nstatus: draft\n---\n# Brazil\n")
+        self.cover_region(d, "br", ["pt"])
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "SURVIVES")
+        self.assertTrue(any("draft" in n for n in r["notes"]))
+
+    def test_discovery_queries_do_not_count(self):
+        d = self.idea()
+        for layer in kob.GLOBAL_LAYERS:
+            self.add_searches(d, "global", "en", "discovery" if layer == "competitor" else layer)
+        self.set_check(d)
+        self.assertIn("global layer 'competitor'", kob.compute(d, self.ws)["coverage_missing"])
+
+    def test_validation_errors(self):
+        d = self.idea()
+        self.add_evidence(d, [{"id": "R1", "kind": "direct", "url": "https://www.google.com/goto?url=abc"},
+                              {"id": "R2", "kind": "direct", "url": "https://x.com", "same_buyer": "maybe"}])
+        self.add_searches(d, "global", "en", "sideways")
+        self.cover_global(d)
+        self.set_check(d, flags={"tarpit": {"status": "confirmed", "evidence": ["NOPE"]}})
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "INCOMPLETE")
+        joined = " ".join(r["errors"])
+        for needle in ("redirect URL", "same_buyer 'maybe'", "layer 'sideways'", "NOPE"):
+            self.assertIn(needle, joined)
+
+    def test_missing_buyer_is_incomplete(self):
+        d = self.idea(title="No buyer idea", buyer="")
+        self.cover_global(d)
+        self.set_check(d)
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "INCOMPLETE")
+        self.assertIn("no buyer", " ".join(r["errors"]))
+
+    def test_unknown_hard_flag_is_not_a_pass(self):
+        d = self.idea()
+        self.cover_global(d)
+        self.set_check(d, flags={"regulatory_blocker": {"status": "unknown", "evidence": []}})
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "UNKNOWN")
+        self.assertEqual(r["unknown_kill_flags"], ["regulatory_blocker"])
+
+    def test_relative_path_reads_workspace_config(self):
+        d = self.idea()
+        cfg = json.loads((self.ws / "config.json").read_text())
+        cfg["timezone"] = "Asia/Dubai"
+        cfg["saturation_threshold"] = 2
+        (self.ws / "config.json").write_text(json.dumps(cfg))
+        self.add_evidence(d, self.direct_rows(2))
+        self.cover_global(d)
+        self.set_check(d, premortem="p", dissent="d")
+        cwd = os.getcwd()
+        try:
+            os.chdir(d)
+            r = kob.compute(".")
+        finally:
+            os.chdir(cwd)
+        self.assertEqual(r["slug"], kob.slugify("Test idea"))
+        self.assertEqual(r["verdict"], "KILL")  # threshold 2 came from config.json
+
+
+class BoardTests(Base):
+    def test_board_orders_by_tier_then_rivals(self):
+        a = self.idea("Alpha")
+        self.add_evidence(a, self.direct_rows(5))
+        self.cover_global(a)
+        self.set_check(a, premortem="p", dissent="d")
+        b = self.idea("Beta")
+        self.add_evidence(b, self.direct_rows(2))
+        self.cover_global(b)
+        self.set_check(b)
+        c = self.idea("Gamma")
+        self.cover_global(c)
+        self.set_check(c)
+        code, out = run(["board", str(self.ws)])
+        lines = [line for line in out.splitlines() if line.startswith("| ") and "ideas/" in line]
+        self.assertEqual([line.split("](")[0].split("[")[1] for line in lines], ["Gamma", "Beta", "Alpha"])
+        self.assertTrue((self.ws / "LEADERBOARD.md").exists())
+        self.assertTrue((a / "verdict.json").exists())
+        self.assertIn("status: kill", (a / "idea.md").read_text())
+        self.assertIn("status: survives", (c / "idea.md").read_text())
+
+
+if __name__ == "__main__":
+    unittest.main()

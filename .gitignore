@@ -1,0 +1,13 @@
+# Idea workspaces hold private ideas and research. Never commit them.
+ideas-lab/
+ideas/
+**/verdict.json
+**/evidence.csv
+**/searches.csv
+**/check.json
+!skills/kill-or-build/templates/check.json
+config.json
+LEADERBOARD.md
+__pycache__/
+*.pyc
+.DS_Store
