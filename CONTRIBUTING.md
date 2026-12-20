@@ -69,13 +69,14 @@ python3 -m unittest discover -s tests
 
 ## Releasing (maintainers)
 
-Every version bump ships the same five things. `tests/test_release.py` fails until the first three agree.
+Every version bump ships the same things. `tests/test_release.py` fails if the version, the changelog, the Status lines or the region-pack lists disagree. The rest is on the maintainer, and none of it is optional.
 
 1. Bump `version` in `skills/kill-or-build/SKILL.md`.
 2. Add a `## x.y.z` entry at the top of `CHANGELOG.md`.
 3. Rewrite the Status line in `README.md` and every translation in `docs/readme/` so it says what this version does and what comes next. Change the words, not just the number.
-4. Push to `main` and wait for the tests to pass.
-5. Tag `vx.y.z` and publish a GitHub release with short notes.
+4. Update every description the release makes stale, in English and all translations: the README header and intro, the regions tables and file tree, `docs/USAGE.md`, the `SKILL.md` description and triggers, `examples/README.md`, and the GitHub About text and topics.
+5. Push to `main` and wait for the tests to pass.
+6. Tag `vx.y.z` and publish a GitHub release with short notes.
 
 ## Ground rules
 

@@ -37,6 +37,26 @@ class ReleaseTests(unittest.TestCase):
                                  f"{p.name}: the Status line must name **v{skill_version()}** once. "
                                  "Update what it says, not just the number")
 
+    def test_every_shipped_region_pack_is_described_everywhere(self):
+        """A new pack must show up in the regions table and file tree of every README, and in USAGE."""
+        packs = sorted(p.stem for p in (ROOT / "skills" / "kill-or-build" / "references" / "regions").glob("*.md")
+                       if not p.stem.startswith("_") and p.stem != "discovery")
+        self.assertIn("global", packs)
+        readmes = [ROOT / "README.md"] + sorted((ROOT / "docs" / "readme").glob("README_*.md"))
+        for p in readmes + [ROOT / "docs" / "USAGE.md"]:
+            text = p.read_text(encoding="utf-8")
+            for code in packs:
+                with self.subTest(file=p.name, pack=code):
+                    self.assertRegex(text, rf"(?m)^\| `{re.escape(code)}` \|",
+                                     f"{p.name}: add a row for the `{code}` pack to the regions table")
+        for p in readmes:
+            tree = re.search(r"(?m)^\s+regions/\s+(.+)$", p.read_text(encoding="utf-8"))
+            with self.subTest(file=p.name, part="file tree"):
+                if tree is None:
+                    self.fail(f"{p.name}: no regions/ line in the file tree")
+                listed = {x.strip() for x in tree.group(1).split(",")}
+                self.assertTrue(set(packs) <= listed, f"{p.name}: file tree is missing {set(packs) - listed}")
+
 
 if __name__ == "__main__":
     unittest.main()
