@@ -92,7 +92,8 @@ When two rules collide, the stronger verdict wins, in this order: KILL > UNKNOWN
 - Only rows with `kind=direct`, `same_buyer=yes` and `stage=live` count.
 - Each company counts once, so one vendor on three marketplaces is one rival.
 - Prelaunch pages (waitlists, "coming soon") don't count.
-- You need at least `saturation_threshold` rivals (default 5), and at least `min_traction_rivals` of them (default 1) must show real adoption in `scale`, such as reviews, funding or customer counts.
+- You need at least `saturation_threshold` rivals (default 5), and at least `min_traction_rivals` of them (default 1) must show real adoption in `scale`, such as reviews, funding or customer counts. That proof has to come from someone other than the vendor: a customer count on the vendor's own site doesn't count, and neither does "0 ratings".
+- If rivals marked `same_buyer=unclear` could tip the count over the threshold, the verdict notes call it a close call. Settle those rivals before you trust it.
 
 Twenty landing pages with no customers give UNKNOWN, not KILL.
 

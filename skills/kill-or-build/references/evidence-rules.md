@@ -26,7 +26,7 @@ Only things that exist and things people did:
 | `source_type` | `official`, `vendor_claim`, `third_party`, `review`, `news`, `directory`, `job`, `tender`, `marketplace`. |
 | `claim` | At most 25 words, quoted or closely paraphrased. Add `(snippet)` if you only saw it in a search result. |
 | `price` | As shown, local currency: `SAR 149/mo`, `$29/mo`, `free tier`. If the price is on another page, put that URL in a second row. |
-| `scale` | Adoption you can see: `136 reviews 5.0`, `Series A $8M 2026`, `"10,000+ businesses" (vendor claim)`. Leave empty if none. **Saturation needs at least one rival with something here.** The script only reads `scale` on the `direct` row itself, so if a rival's funding or customer count is on a separate `funding` row, copy it into the direct row's `scale` and cite that row's id. |
+| `scale` | Adoption you can see: `136 reviews 5.0`, `Series A $8M 2026`, `300+ customers (trade press)`. Leave empty if none, and never write `0 ratings` (zero, none and n/a are ignored). **Saturation needs at least one rival with adoption from an independent source.** The script ignores `scale` on `vendor_claim` rows, because a vendor's own customer count proves nothing. If the only proof is the vendor's site, add a second row for that company with the independent source (store listing, review site, funding news) and put the number there. The script reads `scale` from any `direct` row of the same company. |
 | `checked_on` | The date you checked, ISO format, in the workspace timezone (`config.json` `timezone`). |
 | `query_id` | The `searches.csv` id that found it, if any. |
 

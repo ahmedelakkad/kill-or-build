@@ -4,7 +4,7 @@ description: "Use when deciding whether a business or product idea is worth purs
 license: MIT
 compatibility: Needs a web search tool and Python 3.8+ (standard library only). Works on Linux, macOS and Windows.
 metadata:
-  version: "0.3.2"
+  version: "0.3.3"
   author: kill-or-build contributors
   tags: startups, idea-validation, market-research, competitor-analysis, market-gaps
 ---
@@ -47,7 +47,7 @@ Run `python3 <skill_dir>/scripts/kob.py init <workspace>`, then fill in `config.
 - `founder`: skills, assets (audience, existing products, client base) and rules, such as "products, not done-for-you labour". These are used for `done_for_you_labour`, `unreachable_buyer` and the dissent.
 - Thresholds: `saturation_threshold` (default 5), `min_traction_rivals` (1), `min_queries_per_language` (3), `stale_days` (30).
 
-If you don't know the user's default region, ask once. Otherwise use `global`.
+If you don't know the user's default region, ask once. Otherwise use `global`. If `config.json` is already filled in, leave it alone: other runs may share it. When `timezone` is empty, date evidence with your local date.
 Done when: `config.json` exists.
 
 ### 2. Intake each idea (ask before you search)
@@ -86,7 +86,7 @@ Done when: every region on the idea resolves to a pack file.
 
 ### 4. Probe, then sweep
 1. Run one test query to confirm search works (skip this if discovery just ran). If it fails, stop and report that the check can't run. Don't guess.
-2. Run the query matrix in `references/kill-check.md`: every required layer for every region, in each of the pack's languages. Log every search and page fetch in `searches.csv`, failures included.
+2. Run the query matrix in `references/kill-check.md`: every required layer for every region, in each of the pack's languages. Log every search and page fetch in `searches.csv`, failures included. Append each row as you go, not in one batch at the end, so a crash doesn't lose the log.
 3. Record every relevant product, platform feature, failed startup, regulation, funding round and demand signal in `evidence.csv`. Fill in `company`, `same_buyer`, `stage` and `scale` carefully, because the script counts rivals from them.
 
 You may stop adding competitor queries early once saturation is obvious (see "Early exit" in `kill-check.md`). The required layers still have to run.

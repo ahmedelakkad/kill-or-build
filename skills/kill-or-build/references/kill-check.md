@@ -48,7 +48,7 @@ Set every flag to `confirmed`, `not_found` or `unknown`. Confirmed flags must ci
 | Flag | Confirm when |
 |---|---|
 | `platform_native` | A platform the target buyer already uses ships this job as a feature, free or bundled in the plan most of these buyers are on, and it is generally available. Needs one official row with `kind=platform_native` and `same_buyer=yes`. "Most of these buyers" means the platform covers a clear majority of the buyer group. In a split vertical market (the top system holds well under half), a feature in one system is a partial case, not a kill. See partial cases below. |
-| `saturated` | **Computed by the script. Leave it as it is.** Confirmed when there are at least `saturation_threshold` live, same-buyer direct rivals (one per company) and at least `min_traction_rivals` of them show adoption in `scale`. Lots of rivals with no adoption evidence gives UNKNOWN, not KILL. |
+| `saturated` | **Computed by the script. Leave it as it is.** Confirmed when there are at least `saturation_threshold` live, same-buyer direct rivals (one per company) and at least `min_traction_rivals` of them show adoption in `scale` from a source other than the vendor itself. Lots of rivals with no independent adoption evidence gives UNKNOWN, not KILL. When `same_buyer=unclear` rivals could push the count over the threshold, the script adds a "close call" note: settle them before trusting the verdict. |
 | `dominant_incumbent` | One player owns the job for this buyer: a clear leader with large visible adoption (10k+ customers, top of the local marketplace by reviews, most-cited by the buyer). Needs 2 sources on different domains. Funding alone, with no adoption among this buyer, is `not_found` with a note. |
 | `done_for_you_labour` | The value is delivered by the founder's own hours per client, not by software, so revenue scales with headcount. Cite `IDEA` if the idea text itself shows it. |
 | `regulatory_blocker` | A licence, ban or certification the founder cannot realistically obtain stands in the way. |
@@ -94,7 +94,7 @@ A wedge is valid only if all of these hold:
   Citing only a competitor row does not count.
 - Incumbents can't close the gap by flipping a setting.
 
-No wedge: leave `segment` empty and write one line in `why_unserved` explaining why every segment you tried is already served. It appears on the leaderboard.
+No wedge: leave `segment` empty and write one line in `why_unserved` explaining why every segment you tried is already served. It appears on the leaderboard. If no pivotable flag is confirmed (the idea survives), leave the whole wedge block empty.
 
 ## Reverse premortem and dissent (both required for KILL or PIVOT)
 - `premortem`: 3 strong reasons in past tense: "We skipped this idea. A year later someone else won with it. Why?" Then one line on why the kill still stands, or change the evidence and run again.

@@ -53,6 +53,15 @@ EVIDENCE_COLS = ["id", "kind", "company", "name", "url", "region", "same_buyer",
 SEARCH_COLS = ["id", "region", "language", "layer", "query", "tool", "status", "results_kept"]
 
 
+ZERO_SCALE = re.compile(r"^\s*(0+(?:[.,]0+)?(?![\d.,])|(?:zero|none|no|n/?a)\b)", re.I)
+
+
+def real_scale(row):
+    """Adoption evidence that is actually there: non-empty and not '0 ratings', 'none', 'n/a'."""
+    s = (row.get("scale") or "").strip()
+    return bool(s) and not ZERO_SCALE.match(s)
+
+
 def slugify(text):
     s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
     if len(s) > 60:
@@ -235,9 +244,31 @@ def compute(idea_dir, ws=None, today=None):
                 and row.get("stage", "unknown") not in ("prelaunch", "dead") and row.get("url", "").startswith("http")):
             key = norm(row.get("company")) or domain_of(row["url"])
             prev = direct.get(key)
-            if prev is None or (row.get("scale") and not prev.get("scale")):
+            if prev is None or (real_scale(row) and not real_scale(prev)):
                 direct[key] = row
-    traction = [r for r in direct.values() if r.get("scale")]
+    traction_ids = {}
+    vendor_only = set()
+    for row in evidence:
+        key = norm(row.get("company")) or domain_of(row.get("url", ""))
+        if key not in direct or not real_scale(row):
+            continue
+        if row.get("source_type") == "vendor_claim":
+            vendor_only.add(key)
+        else:
+            traction_ids.setdefault(key, row.get("id"))
+    vendor_only -= set(traction_ids)
+    traction = [direct[k] for k in traction_ids]
+    if vendor_only:
+        notes.append(f"{len(vendor_only)} rival(s) show adoption only in their own marketing, which does not count: "
+                     f"{', '.join(sorted(label(direct[k]) for k in vendor_only))}. "
+                     "Find an independent source (reviews, store ratings, funding news) to count them")
+    unclear = {norm(r.get("company")) or domain_of(r["url"]) for r in evidence
+               if r.get("kind") == "direct" and r.get("same_buyer") == "unclear"
+               and r.get("stage", "unknown") not in ("prelaunch", "dead") and r.get("url", "").startswith("http")}
+    unclear -= set(direct)
+    if unclear and len(direct) < cfg["saturation_threshold"] <= len(direct) + len(unclear):
+        notes.append(f"close call: {len(direct)} same-buyer rivals (threshold {cfg['saturation_threshold']}) plus "
+                     f"{len(unclear)} with same_buyer=unclear. Settling those could flip the verdict")
     unverified = sorted(label(r) for r in direct.values() if r.get("stage", "unknown") in ("", "unknown"))
     if unverified:
         notes.append(f"{len(unverified)} counted rival(s) have stage=unknown and count as live: {', '.join(unverified)}. "
@@ -399,7 +430,7 @@ def cmd_new(a):
     d.mkdir(parents=True)
     regions = [r.strip() for r in a.regions.split(",") if r.strip()]
     tpl = (SKILL_DIR / "templates" / "idea.md").read_text(encoding="utf-8")
-    tpl = (tpl.replace("{{title}}", a.title).replace("{{slug}}", slug)
+    tpl = (tpl.replace("{{title}}", a.title.replace('"', "'")).replace("{{slug}}", slug)
               .replace("{{regions}}", ", ".join(regions)).replace("{{buyer}}", a.buyer or "")
               .replace("{{created}}", local_today(load_config(ws)).isoformat()))
     (d / "idea.md").write_text(tpl, encoding="utf-8")

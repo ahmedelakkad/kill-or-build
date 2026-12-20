@@ -1,5 +1,5 @@
 ---
-title: {{title}}
+title: "{{title}}"
 slug: {{slug}}
 regions: [{{regions}}]
 languages: []

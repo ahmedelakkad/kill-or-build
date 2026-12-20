@@ -73,9 +73,9 @@ class Base(unittest.TestCase):
         c["dissent"] = dissent
         (d / "check.json").write_text(json.dumps(c))
 
-    def direct_rows(self, n, scale=True):
+    def direct_rows(self, n, scale=True, source_type="third_party"):
         return [{"id": f"E{i}", "kind": "direct", "company": f"Rival {i}", "name": f"Rival {i}",
-                 "url": f"https://rival{i}.com/pricing", "source_type": "vendor_claim",
+                 "url": f"https://rival{i}.com/pricing", "source_type": source_type,
                  "scale": "120 reviews 4.5" if scale else ""} for i in range(n)]
 
 
@@ -158,6 +158,45 @@ class VerdictTests(Base):
         r = kob.compute(d, self.ws)
         self.assertEqual(r["verdict"], "SURVIVES")
         self.assertTrue(any("set by hand" in n for n in r["notes"]))
+
+    def test_vendor_claimed_adoption_does_not_confirm_saturation(self):
+        """Calibration: rivals whose only adoption proof is their own marketing don't make a market saturated."""
+        d = self.idea()
+        self.add_evidence(d, self.direct_rows(6, source_type="vendor_claim"))
+        self.cover_global(d)
+        self.set_check(d, premortem="p", dissent="d")
+        r = kob.compute(d, self.ws)
+        self.assertNotEqual(r["flags"]["saturated"]["status"], "confirmed")
+        self.assertTrue(any("own marketing" in n for n in r["notes"]))
+
+    def test_independent_row_restores_traction_for_a_vendor_claimed_rival(self):
+        d = self.idea()
+        rows = self.direct_rows(6, source_type="vendor_claim")
+        rows.append({"id": "R1", "kind": "direct", "company": "Rival 0", "name": "Rival 0 app",
+                     "url": "https://apps.example/rival0", "source_type": "review", "scale": "300 ratings"})
+        self.add_evidence(d, rows)
+        self.cover_global(d)
+        self.set_check(d, premortem="p", dissent="d")
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["flags"]["saturated"]["status"], "confirmed")
+
+    def test_zero_scale_is_not_adoption(self):
+        for s in ("0 ratings", "0", "none", "N/A", "zero downloads"):
+            self.assertFalse(kob.real_scale({"scale": s}), s)
+        for s in ("0.5M users", "136 reviews", "$8M Series A", "10,000+ businesses"):
+            self.assertTrue(kob.real_scale({"scale": s}), s)
+
+    def test_close_call_note_when_unclear_rivals_could_flip_it(self):
+        d = self.idea()
+        rows = self.direct_rows(4)
+        rows += [{"id": f"U{i}", "kind": "direct", "company": f"Maybe {i}", "name": f"Maybe {i}",
+                  "url": f"https://maybe{i}.com", "same_buyer": "unclear"} for i in range(2)]
+        self.add_evidence(d, rows)
+        self.cover_global(d)
+        self.set_check(d, premortem="p", dissent="d")
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "SURVIVES")
+        self.assertTrue(any("close call" in n for n in r["notes"]))
 
     def test_wedge_turns_saturation_kill_into_pivot(self):
         d = self.idea()
