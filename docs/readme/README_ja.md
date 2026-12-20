@@ -7,14 +7,14 @@
 
 **そのビジネスアイデアに時間をかける価値はありますか。作る前に確かめましょう。**
 
-競合がいるだけでは、アイデアは却下されません。却下の理由になるのは飽和した市場です。AI エージェントが買い手自身の言語で市場を調べ、<br />
-競合ごとにリンクを記録します。そして AI ではなくスクリプトが、さらに深掘りするか、隙間に方向転換するか、見送るかを決めます。
+AI エージェントが現地の人のように市場を調べます。競合ごとのリンクと価格、すでに同じことをしているプラットフォーム、<br />
+妨げになりうるルール、誰も応えていない隙間まで。そして AI ではなくスクリプトが判断します。進めるか、隙間に方向転換するか、さらに深掘りするか、見送るかです。
 
 [![GitHub stars](https://img.shields.io/github/stars/ahmedelakkad/kill-or-build?style=flat-square&logo=github)](https://github.com/ahmedelakkad/kill-or-build/stargazers)
 [![Tests](https://img.shields.io/github/actions/workflow/status/ahmedelakkad/kill-or-build/tests.yml?branch=main&style=flat-square&label=tests)](https://github.com/ahmedelakkad/kill-or-build/actions/workflows/tests.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776ab?style=flat-square&logo=python&logoColor=white)](../../docs/INSTALL.md#before-you-start)
-[![skills.sh](https://skills.sh/b/ahmedelakkad/kill-or-build?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
+[![skills.sh](https://img.shields.io/badge/skills.sh-listed-111111?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-30a46c?style=flat-square)](../../CONTRIBUTING.md)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · **日本語** · [한국어](README_ko.md) · [Español](README_es.md) · [Português (Brasil)](README_pt-BR.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Русский](README_ru.md) · [Türkçe](README_tr.md) · [العربية](README_ar.md) · [Bahasa Indonesia](README_id.md) · [हिन्दी](README_hi.md)</sub>
@@ -23,7 +23,11 @@
 
 </div>
 
-kill-or-build は、ビジネスアイデアに時間をかける価値があるかを、証拠だけを使って判断するエージェントスキルです。競合がいるだけでは、アイデアは却下されません。却下されるのは、決定的な障害が確認されたときだけです。市場が飽和している、買い手がすでに使っているプラットフォームが同じ機能を出している、1 社が市場を握っている、実態はサービス業である、規制で阻まれている、のいずれかです。混んでいる市場でも、満たされていない隙間の証拠があれば、判定は PIVOT になります。現地の人と同じやり方で市場を検索し、競合ごとにリンクを記録します。そのうえで、小さな Python スクリプトが判定を計算します。ほとんどのアイデアはここで却下されます。それが狙いです。生き残った少数のアイデアはリーダーボードの上位に並び、時間をかける価値があるものになります。
+kill-or-build は、アイデアに本腰を入れる前に市場調査をしてくれるエージェントスキルです。エージェントは現地の買い手と同じやり方で、その人たちの言語で検索し、競合ごとにリンク、価格、使われている兆しを記録します。買い手がすでに使っているプラットフォームにその機能があるか、1 社が市場を握っていないか、ルールで阻まれないか、満たされていない隙間がどこにあるかを確かめます。そのうえで、小さな Python スクリプトがその証拠から判定を出します。だから答えが AI の気分に左右されません。すべてのアイデアが 1 つのリーダーボードに並ぶので、複数をまとめて比べられます。
+
+新しいアイデアの見極め、アイデアのリストの比較、すでに運営しているプロダクトの競合調査、混んでいる市場での隙間探し、進出前の国のチェックに使えます。ほかの使い方は、下の「ほかの使い道」にあります。
+
+アイデアが却下されるのは、確かな証拠があるときだけです。競合がいるだけでは足りません。混んでいる市場でも、隙間の証拠があれば PIVOT になります。
 
 Hermes Agent、Claude Code、Codex、OpenCode、Gemini CLI、Cursor、GitHub Copilot のほか、`SKILL.md` を読み、Web を検索し、Python を実行できるエージェントならどれでも動きます。
 
@@ -198,7 +202,7 @@ docs/USAGE.md               使い方ガイド
 
 ## ステータス
 
-v0.3 ではキルチェックとリーダーボードを提供しています。次は、需要の証拠と支払い意欲を扱う深い検証のステージです。その後に、実地テストのステージを予定しています。合格ラインはテストの前に書いておきます。
+v0.3 では市場チェック、判定、リーダーボードを提供しています。次は、需要の証拠と支払い意欲を扱う深い検証のステージです。その後に、実地テストのステージを予定しています。合格ラインはテストの前に書いておきます。
 
 ## クレジット
 

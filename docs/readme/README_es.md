@@ -7,14 +7,14 @@
 
 **¿Tu idea de negocio merece tu tiempo? Descúbrelo antes de construirla.**
 
-Tener competidores no mata una idea. Un mercado saturado, sí. Tu agente de IA analiza el mercado en el idioma del comprador,<br />
-registra cada rival con un enlace y un script, no la IA, decide: investigar más, pivotar hacia el hueco o abandonar.
+Tu agente de IA investiga el mercado como alguien local: cada competidor con enlace y precio, las plataformas que ya lo hacen,<br />
+las normas que podrían bloquearlo y los huecos que nadie cubre. Luego un script, no la IA, decide: seguir adelante, pivotar hacia un hueco, investigar más o abandonar.
 
 [![Estrellas en GitHub](https://img.shields.io/github/stars/ahmedelakkad/kill-or-build?style=flat-square&logo=github)](https://github.com/ahmedelakkad/kill-or-build/stargazers)
 [![Tests](https://img.shields.io/github/actions/workflow/status/ahmedelakkad/kill-or-build/tests.yml?branch=main&style=flat-square&label=tests)](https://github.com/ahmedelakkad/kill-or-build/actions/workflows/tests.yml)
 [![Licencia MIT](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776ab?style=flat-square&logo=python&logoColor=white)](../../docs/INSTALL.md#before-you-start)
-[![skills.sh](https://skills.sh/b/ahmedelakkad/kill-or-build?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
+[![skills.sh](https://img.shields.io/badge/skills.sh-listed-111111?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-30a46c?style=flat-square)](../../CONTRIBUTING.md)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · **Español** · [Português (Brasil)](README_pt-BR.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Русский](README_ru.md) · [Türkçe](README_tr.md) · [العربية](README_ar.md) · [Bahasa Indonesia](README_id.md) · [हिन्दी](README_hi.md)</sub>
@@ -23,7 +23,11 @@ registra cada rival con un enlace y un script, no la IA, decide: investigar más
 
 </div>
 
-kill-or-build es un skill para agentes que te dice si una idea de negocio merece tu tiempo, usando solo evidencias. Tener competidores no basta para matar una idea. Solo muere cuando se confirma un obstáculo decisivo: el mercado está saturado, una plataforma que el comprador ya usa lo ofrece, un solo actor lo domina, en realidad es un negocio de servicios o la regulación lo impide. En cambio, un mercado concurrido con un hueco sin cubrir, respaldado por evidencias, recibe PIVOT. Busca en el mercado como lo haría alguien local y registra cada rival con un enlace. Después, un pequeño script de Python calcula el veredicto. La mayoría de las ideas mueren aquí, y de eso se trata. Las pocas que sobreviven suben a lo alto de una clasificación y se ganan tu tiempo.
+kill-or-build es un skill para agentes que hace el estudio de mercado antes de que te comprometas con una idea. Tu agente busca como lo hacen los compradores locales, en sus idiomas, y registra cada competidor con un enlace, un precio y señales de adopción. Comprueba si una plataforma que el comprador ya usa tiene la función, si un solo actor domina el mercado, si alguna norma lo impide y dónde están los huecos sin cubrir. Después, un pequeño script de Python convierte esas evidencias en un veredicto, así que la respuesta no depende del humor de la IA. Todas las ideas acaban en una misma clasificación, para que puedas comparar varias a la vez.
+
+Úsalo para evaluar una idea nueva, comparar una lista de ideas, mapear la competencia de un producto que ya tienes, encontrar un hueco en un mercado concurrido o estudiar un país antes de expandirte a él. Hay más usos en "También sirve para", más abajo.
+
+Las ideas solo se descartan con evidencias sólidas. Tener competidores no basta, y un mercado concurrido con un hueco respaldado por evidencias recibe PIVOT.
 
 Funciona con Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot y cualquier otro agente que pueda leer un `SKILL.md`, buscar en la web y ejecutar Python.
 
@@ -198,7 +202,7 @@ docs/USAGE.md               guía de uso
 
 ## Estado
 
-La v0.3 hace la comprobación de KILL y la clasificación. Lo siguiente: una fase de validación profunda que cubra evidencias de demanda y disposición a pagar. Después, una fase de prueba en el mundo real, con criterios de aprobado escritos antes de la prueba.
+La v0.3 hace la comprobación del mercado, el veredicto y la clasificación. Lo siguiente: una fase de validación profunda que cubra evidencias de demanda y disposición a pagar. Después, una fase de prueba en el mundo real, con criterios de aprobado escritos antes de la prueba.
 
 ## Créditos
 

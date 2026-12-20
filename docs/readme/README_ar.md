@@ -7,14 +7,14 @@
 
 **هل تستحق فكرة مشروعك وقتك؟ اعرف ذلك قبل أن تبدأ في بنائها.**
 
-وجود منافسين وحده لا يقتل الفكرة. السوق المشبعة هي التي تقتلها. يرسم وكيل الذكاء الاصطناعي خريطة السوق بلغة المشتري نفسه،<br />
-ويسجّل كل منافس مع رابط، ثم يقرر سكربت، لا الذكاء الاصطناعي: تعمّق أكثر، أو انتقل إلى الفجوة، أو انسحب.
+يبحث وكيل الذكاء الاصطناعي في السوق كما يبحث فيها أحد أهلها: كل منافس مع رابطه وسعره، والمنصات التي تقدّم الفكرة بالفعل،<br />
+والقواعد التي قد تمنعها، والفجوات التي لا يخدمها أحد. ثم يتخذ القرار سكربت، لا الذكاء الاصطناعي: واصل، أو انتقل إلى فجوة، أو تعمّق أكثر، أو انسحب.
 
 [![GitHub stars](https://img.shields.io/github/stars/ahmedelakkad/kill-or-build?style=flat-square&logo=github)](https://github.com/ahmedelakkad/kill-or-build/stargazers)
 [![Tests](https://img.shields.io/github/actions/workflow/status/ahmedelakkad/kill-or-build/tests.yml?branch=main&style=flat-square&label=tests)](https://github.com/ahmedelakkad/kill-or-build/actions/workflows/tests.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776ab?style=flat-square&logo=python&logoColor=white)](../../docs/INSTALL.md#before-you-start)
-[![skills.sh](https://skills.sh/b/ahmedelakkad/kill-or-build?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
+[![skills.sh](https://img.shields.io/badge/skills.sh-listed-111111?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-30a46c?style=flat-square)](../../CONTRIBUTING.md)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Português (Brasil)](README_pt-BR.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Русский](README_ru.md) · [Türkçe](README_tr.md) · **العربية** · [Bahasa Indonesia](README_id.md) · [हिन्दी](README_hi.md)</sub>
@@ -23,7 +23,11 @@
 
 </div>
 
-kill-or-build مهارة (skill) لوكلاء الذكاء الاصطناعي تخبرك ما إذا كانت فكرة المشروع تستحق وقتك، بالاعتماد على الأدلة فقط. وجود منافسين لا يكفي لاستبعاد الفكرة. لا تموت الفكرة إلا إذا تأكد عائق حاسم: السوق مشبعة، أو منصة يستخدمها المشتري بالفعل توفّر الشيء نفسه، أو لاعب واحد يسيطر على السوق، أو المشروع في حقيقته نشاط خدمات، أو التنظيمات تمنعه. أما السوق المزدحمة التي فيها فجوة غير مخدومة تثبتها الأدلة فتحصل على PIVOT بدلًا من ذلك. تبحث في السوق كما يبحث فيها أحد أهلها، وتسجّل كل منافس مع رابط. ثم يحسب سكربت Python صغير الحكم. معظم الأفكار تموت هنا، وهذا هو المقصود. والقليل الذي ينجو يصعد إلى أعلى لوحة الترتيب ويستحق وقتك.
+kill-or-build مهارة (skill) لوكلاء الذكاء الاصطناعي تجري بحث السوق قبل أن تلتزم بأي فكرة. يبحث وكيلك كما يبحث المشترون المحليون، وبلغاتهم، ويسجّل كل منافس مع رابطه وسعره ومؤشرات الإقبال عليه. ويتحقق مما إذا كانت منصة يستخدمها المشتري بالفعل توفّر الميزة نفسها، وما إذا كان لاعب واحد يسيطر على السوق، وما إذا كانت القواعد تمنع الفكرة، وأين توجد الفجوات غير المخدومة. ثم يحوّل سكربت Python صغير هذه الأدلة إلى حكم، فلا تتوقف الإجابة على مزاج الذكاء الاصطناعي. وتظهر كل فكرة في لوحة ترتيب واحدة، فتستطيع مقارنة عدة أفكار معًا.
+
+استخدمها لفحص فكرة جديدة، أو مقارنة قائمة من الأفكار، أو رسم خريطة المنافسين لمنتج تديره بالفعل، أو العثور على فجوة في سوق مزدحمة، أو دراسة بلد قبل التوسع فيه. ستجد استخدامات أخرى في قسم "مفيد أيضًا في" أدناه.
+
+لا تُستبعد الأفكار إلا بأدلة قاطعة. وجود منافسين لا يكفي، والسوق المزدحمة التي فيها فجوة تثبتها الأدلة تحصل على PIVOT.
 
 تعمل مع Hermes Agent، وClaude Code، وCodex، وOpenCode، وGemini CLI، وCursor، وGitHub Copilot، ومع أي وكيل آخر يستطيع قراءة ملف `SKILL.md` والبحث في الويب وتشغيل Python.
 
@@ -198,7 +202,7 @@ docs/USAGE.md               دليل الاستخدام
 
 ## الحالة
 
-الإصدار v0.3 يجري فحص الاستبعاد ويبني لوحة الترتيب. التالي: مرحلة تحقق معمّق تغطي أدلة الطلب والاستعداد للدفع. وبعدها، مرحلة اختبار في العالم الحقيقي، مع معايير نجاح تُكتب قبل الاختبار.
+الإصدار v0.3 يجري فحص السوق ويصدر الحكم ويبني لوحة الترتيب. التالي: مرحلة تحقق معمّق تغطي أدلة الطلب والاستعداد للدفع. وبعدها، مرحلة اختبار في العالم الحقيقي، مع معايير نجاح تُكتب قبل الاختبار.
 
 ## شكر وتقدير
 

@@ -7,14 +7,14 @@
 
 **İş fikriniz zamanınıza değer mi? Geliştirmeden önce öğrenin.**
 
-Rakiplerin olması tek başına bir fikri öldürmez. Doymuş bir pazar öldürür. Yapay zeka ajanınız pazarı alıcının kendi dilinde haritalar,<br />
-her rakibi bir bağlantıyla kaydeder ve kararı yapay zeka değil, bir betik verir: daha derine inin, boşluğa yönelin ya da vazgeçin.
+Yapay zeka ajanınız pazarı yerel biri gibi araştırır: bağlantısı ve fiyatıyla her rakip, bunu zaten yapan platformlar,<br />
+önünü kesebilecek kurallar ve kimsenin karşılamadığı boşluklar. Ardından kararı yapay zeka değil, bir betik verir: devam edin, bir boşluğa yönelin, daha derine inin ya da vazgeçin.
 
 [![GitHub yıldızları](https://img.shields.io/github/stars/ahmedelakkad/kill-or-build?style=flat-square&logo=github)](https://github.com/ahmedelakkad/kill-or-build/stargazers)
 [![Testler](https://img.shields.io/github/actions/workflow/status/ahmedelakkad/kill-or-build/tests.yml?branch=main&style=flat-square&label=tests)](https://github.com/ahmedelakkad/kill-or-build/actions/workflows/tests.yml)
 [![MIT lisansı](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776ab?style=flat-square&logo=python&logoColor=white)](../../docs/INSTALL.md#before-you-start)
-[![skills.sh](https://skills.sh/b/ahmedelakkad/kill-or-build?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
+[![skills.sh](https://img.shields.io/badge/skills.sh-listed-111111?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-30a46c?style=flat-square)](../../CONTRIBUTING.md)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Português (Brasil)](README_pt-BR.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Русский](README_ru.md) · **Türkçe** · [العربية](README_ar.md) · [Bahasa Indonesia](README_id.md) · [हिन्दी](README_hi.md)</sub>
@@ -23,7 +23,11 @@ her rakibi bir bağlantıyla kaydeder ve kararı yapay zeka değil, bir betik ve
 
 </div>
 
-kill-or-build, bir iş fikrinin zamanınıza değip değmediğini yalnızca kanıta dayanarak söyleyen bir ajan becerisidir (skill). Rakiplerin olması bir fikri elemek için yeterli değildir. Fikir yalnızca kesin bir engel doğrulandığında elenir: pazar doymuştur, alıcının zaten kullandığı bir platform bunu sunar, pazara tek bir oyuncu hâkimdir, iş aslında bir hizmet işidir ya da düzenlemeler buna engel olur. Kanıtlanmış ve karşılanmamış bir boşluğu olan kalabalık bir pazar ise bunun yerine PIVOT alır. Pazarı yerel biri gibi arar ve her rakibi bir bağlantıyla kaydeder. Ardından kararı küçük bir Python betiği hesaplar. Çoğu fikir burada elenir ve amaç da budur. Hayatta kalan az sayıdaki fikir bir sıralama tablosunun en üstüne çıkar ve zamanınızı hak eder.
+kill-or-build, bir fikre bağlanmadan önce pazar araştırmasını yapan bir ajan becerisidir (skill). Ajanınız yerel alıcılar nasıl arıyorsa öyle, onların dillerinde arar ve her rakibi bağlantısı, fiyatı ve kullanıldığına dair işaretlerle kaydeder. Alıcının zaten kullandığı bir platformda bu özelliğin olup olmadığını, pazara tek bir oyuncunun hâkim olup olmadığını, kuralların buna engel olup olmadığını ve karşılanmamış boşlukların nerede olduğunu kontrol eder. Ardından küçük bir Python betiği bu kanıtları bir karara dönüştürür, böylece cevap yapay zekanın keyfine bağlı olmaz. Her fikir aynı sıralama tablosuna girer, böylece birkaç fikri aynı anda karşılaştırabilirsiniz.
+
+Yeni bir fikri sınamak, bir fikir listesini karşılaştırmak, zaten yürüttüğünüz bir ürünün rakiplerini haritalamak, kalabalık bir pazarda boşluk bulmak ya da genişlemeden önce bir ülkeyi incelemek için kullanın. Diğer kullanım alanları aşağıda "Şunlar için de faydalı" bölümünde.
+
+Fikirler yalnızca sağlam kanıtla elenir. Rakiplerin olması yeterli değildir ve kanıtlanmış bir boşluğu olan kalabalık bir pazar PIVOT alır.
 
 Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot ve bir `SKILL.md` dosyasını okuyabilen, web'de arama yapabilen ve Python çalıştırabilen diğer tüm ajanlarla çalışır.
 
@@ -198,7 +202,7 @@ docs/USAGE.md               kullanım kılavuzu
 
 ## Durum
 
-v0.3, kill kontrolünü ve sıralama tablosunu yapar. Sırada, talep kanıtını ve ödeme isteğini kapsayan bir derin doğrulama aşaması var. Ondan sonra, geçme kriterlerinin testten önce yazıldığı bir gerçek dünya testi aşaması gelecek.
+v0.3, pazar kontrolünü, kararı ve sıralama tablosunu yapar. Sırada, talep kanıtını ve ödeme isteğini kapsayan bir derin doğrulama aşaması var. Ondan sonra, geçme kriterlerinin testten önce yazıldığı bir gerçek dünya testi aşaması gelecek.
 
 ## Teşekkürler
 

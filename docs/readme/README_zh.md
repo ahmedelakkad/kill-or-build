@@ -7,14 +7,14 @@
 
 **你的商业想法值得你投入时间吗？动手做之前先弄清楚。**
 
-光有竞争对手不会让一个想法出局，市场饱和才会。你的 AI 智能体会用买家自己的语言摸清市场，<br />
-为每个竞争对手记录链接，然后由脚本而不是 AI 来决定：继续深挖、转向空白点，还是放弃。
+你的 AI 智能体像当地人一样调研市场：每个竞争对手都附上链接和价格，还有已经在做这件事的平台、<br />
+可能挡路的规则，以及没人服务的空白点。然后由脚本而不是 AI 做出判断：放手去做、转向空白点、再深挖一下，还是放弃。
 
 [![GitHub stars](https://img.shields.io/github/stars/ahmedelakkad/kill-or-build?style=flat-square&logo=github)](https://github.com/ahmedelakkad/kill-or-build/stargazers)
 [![Tests](https://img.shields.io/github/actions/workflow/status/ahmedelakkad/kill-or-build/tests.yml?branch=main&style=flat-square&label=tests)](https://github.com/ahmedelakkad/kill-or-build/actions/workflows/tests.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776ab?style=flat-square&logo=python&logoColor=white)](../../docs/INSTALL.md#before-you-start)
-[![skills.sh](https://skills.sh/b/ahmedelakkad/kill-or-build?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
+[![skills.sh](https://img.shields.io/badge/skills.sh-listed-111111?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-30a46c?style=flat-square)](../../CONTRIBUTING.md)
 
 <sub>[English](../../README.md) · **简体中文** · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Português (Brasil)](README_pt-BR.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Русский](README_ru.md) · [Türkçe](README_tr.md) · [العربية](README_ar.md) · [Bahasa Indonesia](README_id.md) · [हिन्दी](README_hi.md)</sub>
@@ -23,7 +23,11 @@
 
 </div>
 
-kill-or-build 是一个智能体技能（agent skill），只凭证据告诉你一个商业想法是否值得你投入时间。有竞争对手并不足以淘汰一个想法。只有确认存在硬性障碍时，它才会被淘汰：市场已经饱和，买家已经在用的平台推出了同样的功能，一家公司独占了市场，它本质上是服务型生意，或者法规不允许。如果市场拥挤，但有证据表明存在未被满足的空白，结论就是 PIVOT。它像当地人一样搜索市场，并为每个竞争对手记录链接。然后由一个小小的 Python 脚本算出结论。大多数想法会在这一步被淘汰，这正是它的用意。少数幸存下来的想法会排到排行榜前列，值得你投入时间。
+kill-or-build 是一个智能体技能（agent skill），在你投入一个想法之前先帮你做市场调研。你的智能体会像当地买家那样，用他们的语言去搜索，并为每个竞争对手记录链接、价格和有人在用的迹象。它会检查买家已经在用的平台是否已有这个功能，是否有一家公司独占市场，是否有规则挡路，以及哪里存在未被满足的空白。然后由一个小小的 Python 脚本把这些证据变成结论，所以答案不取决于 AI 的心情。每个想法都会进入同一个排行榜，你可以同时比较好几个想法。
+
+你可以用它来审查一个新想法、比较一组想法、为你已经在运营的产品梳理竞争对手、在拥挤的市场里找空白，或者在进入一个国家之前先摸底。更多用途见下方的“其他用途”。
+
+只有确凿的证据才会淘汰一个想法。有竞争对手并不够，如果市场拥挤但有证据表明存在空白，结论就是 PIVOT。
 
 它支持 Hermes Agent、Claude Code、Codex、OpenCode、Gemini CLI、Cursor、GitHub Copilot，以及任何能读取 `SKILL.md`、搜索网页并运行 Python 的智能体。
 
@@ -198,7 +202,7 @@ docs/USAGE.md               使用指南
 
 ## 状态
 
-v0.3 提供淘汰检查和排行榜。下一步是深度验证阶段，涵盖需求证据和付费意愿。之后是真实世界测试阶段，通过标准会在测试前写好。
+v0.3 提供市场检查、结论和排行榜。下一步是深度验证阶段，涵盖需求证据和付费意愿。之后是真实世界测试阶段，通过标准会在测试前写好。
 
 ## 致谢
 

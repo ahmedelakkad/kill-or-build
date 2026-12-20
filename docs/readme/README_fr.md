@@ -7,14 +7,14 @@
 
 **Votre idée de business vaut-elle votre temps ? Sachez-le avant de la construire.**
 
-Avoir des concurrents ne tue pas une idée. Un marché saturé, si. Votre agent IA analyse le marché dans la langue de l'acheteur,<br />
-note chaque concurrent avec un lien, et un script, pas l'IA, décide : creuser, pivoter vers le créneau libre ou abandonner.
+Votre agent IA étudie le marché comme quelqu'un du pays : chaque concurrent avec un lien et un prix, les plateformes qui le font déjà,<br />
+les règles qui pourraient le bloquer et les créneaux que personne ne sert. Puis un script, pas l'IA, tranche : continuer, pivoter vers un créneau, creuser ou abandonner.
 
 [![Étoiles GitHub](https://img.shields.io/github/stars/ahmedelakkad/kill-or-build?style=flat-square&logo=github)](https://github.com/ahmedelakkad/kill-or-build/stargazers)
 [![Tests](https://img.shields.io/github/actions/workflow/status/ahmedelakkad/kill-or-build/tests.yml?branch=main&style=flat-square&label=tests)](https://github.com/ahmedelakkad/kill-or-build/actions/workflows/tests.yml)
 [![Licence MIT](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776ab?style=flat-square&logo=python&logoColor=white)](../../docs/INSTALL.md#before-you-start)
-[![skills.sh](https://skills.sh/b/ahmedelakkad/kill-or-build?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
+[![skills.sh](https://img.shields.io/badge/skills.sh-listed-111111?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-30a46c?style=flat-square)](../../CONTRIBUTING.md)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Português (Brasil)](README_pt-BR.md) · **Français** · [Deutsch](README_de.md) · [Русский](README_ru.md) · [Türkçe](README_tr.md) · [العربية](README_ar.md) · [Bahasa Indonesia](README_id.md) · [हिन्दी](README_hi.md)</sub>
@@ -23,7 +23,11 @@ note chaque concurrent avec un lien, et un script, pas l'IA, décide : creuser, 
 
 </div>
 
-kill-or-build est un skill pour agents qui vous dit si une idée de business vaut votre temps, en s'appuyant uniquement sur des preuves. Avoir des concurrents ne suffit pas à tuer une idée. Elle ne meurt que si un obstacle bloquant est confirmé : le marché est saturé, une plateforme que l'acheteur utilise déjà propose la même chose, un seul acteur le domine, c'est en réalité une activité de services, ou la réglementation l'interdit. Un marché encombré avec un créneau non servi, preuves à l'appui, obtient PIVOT à la place. Il cherche sur le marché comme le ferait quelqu'un du pays et note chaque concurrent avec un lien. Ensuite, un petit script Python calcule le verdict. La plupart des idées meurent ici, et c'est le but. Les rares qui survivent montent en tête d'un classement et méritent votre temps.
+kill-or-build est un skill pour agents qui fait l'étude de marché avant que vous vous lanciez sur une idée. Votre agent cherche comme le font les acheteurs locaux, dans leurs langues, et note chaque concurrent avec un lien, un prix et des signes d'adoption. Il vérifie si une plateforme que l'acheteur utilise déjà propose la fonction, si un seul acteur domine le marché, si des règles l'empêchent et où se trouvent les créneaux non servis. Ensuite, un petit script Python transforme ces preuves en verdict, pour que la réponse ne dépende pas de l'humeur de l'IA. Chaque idée arrive dans un même classement, ce qui permet d'en comparer plusieurs à la fois.
+
+Servez-vous-en pour évaluer une nouvelle idée, comparer une liste d'idées, cartographier les concurrents d'un produit que vous gérez déjà, trouver un créneau dans un marché encombré ou étudier un pays avant de vous y développer. D'autres usages sont dans « Utile aussi pour » plus bas.
+
+Une idée n'est éliminée que sur des preuves solides. Avoir des concurrents ne suffit pas, et un marché encombré avec un créneau prouvé obtient PIVOT.
 
 Il fonctionne avec Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot et tout autre agent capable de lire un `SKILL.md`, de chercher sur le web et d'exécuter du Python.
 
@@ -198,7 +202,7 @@ docs/USAGE.md               guide d'utilisation
 
 ## Statut
 
-La v0.3 fait la vérification KILL et le classement. Prochaine étape : une phase de validation approfondie couvrant les preuves de demande et la disposition à payer. Ensuite, une phase de test en conditions réelles, avec des critères de réussite écrits avant le test.
+La v0.3 fait la vérification du marché, le verdict et le classement. Prochaine étape : une phase de validation approfondie couvrant les preuves de demande et la disposition à payer. Ensuite, une phase de test en conditions réelles, avec des critères de réussite écrits avant le test.
 
 ## Crédits
 

@@ -7,14 +7,14 @@
 
 **Ist deine Geschäftsidee deine Zeit wert? Finde es heraus, bevor du sie baust.**
 
-Konkurrenz allein tötet keine Idee. Ein gesättigter Markt schon. Dein KI-Agent erfasst den Markt in der Sprache der Käufer,<br />
-hält jeden Konkurrenten mit Link fest, und ein Skript entscheidet, nicht die KI: tiefer graben, auf die Lücke umschwenken oder aufhören.
+Dein KI-Agent recherchiert den Markt wie jemand vor Ort: jeder Konkurrent mit Link und Preis, Plattformen, die es schon anbieten,<br />
+Regeln, die es blockieren könnten, und die Lücken, die niemand bedient. Dann trifft ein Skript die Entscheidung, nicht die KI: weitermachen, auf eine Lücke umschwenken, tiefer graben oder aufhören.
 
 [![GitHub-Sterne](https://img.shields.io/github/stars/ahmedelakkad/kill-or-build?style=flat-square&logo=github)](https://github.com/ahmedelakkad/kill-or-build/stargazers)
 [![Tests](https://img.shields.io/github/actions/workflow/status/ahmedelakkad/kill-or-build/tests.yml?branch=main&style=flat-square&label=tests)](https://github.com/ahmedelakkad/kill-or-build/actions/workflows/tests.yml)
 [![MIT-Lizenz](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776ab?style=flat-square&logo=python&logoColor=white)](../../docs/INSTALL.md#before-you-start)
-[![skills.sh](https://skills.sh/b/ahmedelakkad/kill-or-build?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
+[![skills.sh](https://img.shields.io/badge/skills.sh-listed-111111?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-30a46c?style=flat-square)](../../CONTRIBUTING.md)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Português (Brasil)](README_pt-BR.md) · [Français](README_fr.md) · **Deutsch** · [Русский](README_ru.md) · [Türkçe](README_tr.md) · [العربية](README_ar.md) · [Bahasa Indonesia](README_id.md) · [हिन्दी](README_hi.md)</sub>
@@ -23,7 +23,11 @@ hält jeden Konkurrenten mit Link fest, und ein Skript entscheidet, nicht die KI
 
 </div>
 
-kill-or-build ist ein Agent-Skill, der dir sagt, ob eine Geschäftsidee deine Zeit wert ist, und sich dabei nur auf Belege stützt. Konkurrenz allein reicht nicht, um eine Idee zu töten. Sie stirbt nur, wenn ein harter Blocker bestätigt ist: Der Markt ist gesättigt, eine Plattform, die der Käufer schon nutzt, bietet es selbst an, ein einzelner Anbieter beherrscht den Markt, es ist eigentlich ein Dienstleistungsgeschäft, oder Regulierung verhindert es. Ein überfüllter Markt mit einer belegten, unbedienten Lücke bekommt stattdessen PIVOT. Er durchsucht den Markt so, wie es jemand vor Ort tun würde, und hält jeden Konkurrenten mit Link fest. Danach berechnet ein kleines Python-Skript das Urteil. Die meisten Ideen sterben hier, und genau darum geht es. Die wenigen, die überleben, landen oben auf einem Leaderboard und verdienen deine Zeit.
+kill-or-build ist ein Agent-Skill, der die Marktrecherche erledigt, bevor du dich auf eine Idee festlegst. Dein Agent sucht so, wie Käufer vor Ort suchen, in ihren Sprachen, und hält jeden Konkurrenten mit Link, Preis und Anzeichen für echte Nutzung fest. Er prüft, ob eine Plattform, die der Käufer schon nutzt, die Funktion bereits hat, ob ein einzelner Anbieter den Markt beherrscht, ob Regeln es verhindern und wo die unbedienten Lücken liegen. Danach macht ein kleines Python-Skript aus diesen Belegen ein Urteil, damit die Antwort nicht von der Laune der KI abhängt. Jede Idee landet auf demselben Leaderboard, so kannst du mehrere auf einmal vergleichen.
+
+Nutze es, um eine neue Idee zu prüfen, eine Liste von Ideen zu vergleichen, die Konkurrenz für ein Produkt zu erfassen, das du schon betreibst, eine Lücke in einem überfüllten Markt zu finden oder ein Land zu prüfen, bevor du dorthin expandierst. Weitere Einsatzmöglichkeiten findest du unten unter „Auch nützlich für“.
+
+Ideen werden nur bei harten Belegen getötet. Konkurrenz allein reicht nicht, und ein überfüllter Markt mit einer belegten Lücke bekommt PIVOT.
 
 Es funktioniert mit Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot und jedem anderen Agenten, der eine `SKILL.md` lesen, im Web suchen und Python ausführen kann.
 
@@ -198,7 +202,7 @@ docs/USAGE.md               Nutzungsanleitung
 
 ## Status
 
-v0.3 macht die Kill-Prüfung und das Leaderboard. Als Nächstes kommt eine Phase zur tieferen Validierung, die Belege für Nachfrage und Zahlungsbereitschaft abdeckt. Danach eine Phase mit Tests in der echten Welt, bei der die Kriterien zum Bestehen vor dem Test festgelegt werden.
+v0.3 macht die Marktprüfung, das Urteil und das Leaderboard. Als Nächstes kommt eine Phase zur tieferen Validierung, die Belege für Nachfrage und Zahlungsbereitschaft abdeckt. Danach eine Phase mit Tests in der echten Welt, bei der die Kriterien zum Bestehen vor dem Test festgelegt werden.
 
 ## Danksagung
 

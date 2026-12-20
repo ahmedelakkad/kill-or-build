@@ -7,14 +7,14 @@
 
 **Apakah ide bisnis Anda layak mendapat waktu Anda? Cari tahu sebelum Anda membangunnya.**
 
-Adanya pesaing saja tidak membuat sebuah ide gugur. Yang membuatnya gugur adalah pasar yang jenuh. Agen AI Anda memetakan pasar dalam bahasa pembelinya sendiri,<br />
-mencatat setiap pesaing beserta tautannya, lalu sebuah skrip, bukan AI, yang memutuskan: gali lebih dalam, beralih ke celah pasar, atau mundur.
+Agen AI Anda meriset pasar seperti orang lokal: setiap pesaing beserta tautan dan harganya, platform yang sudah menyediakannya,<br />
+aturan yang bisa menghalanginya, dan celah yang belum dilayani siapa pun. Lalu sebuah skrip, bukan AI, yang memutuskan: lanjutkan, beralih ke celah pasar, gali lebih dalam, atau mundur.
 
 [![GitHub stars](https://img.shields.io/github/stars/ahmedelakkad/kill-or-build?style=flat-square&logo=github)](https://github.com/ahmedelakkad/kill-or-build/stargazers)
 [![Tests](https://img.shields.io/github/actions/workflow/status/ahmedelakkad/kill-or-build/tests.yml?branch=main&style=flat-square&label=tests)](https://github.com/ahmedelakkad/kill-or-build/actions/workflows/tests.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776ab?style=flat-square&logo=python&logoColor=white)](../../docs/INSTALL.md#before-you-start)
-[![skills.sh](https://skills.sh/b/ahmedelakkad/kill-or-build?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
+[![skills.sh](https://img.shields.io/badge/skills.sh-listed-111111?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-30a46c?style=flat-square)](../../CONTRIBUTING.md)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Português (Brasil)](README_pt-BR.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Русский](README_ru.md) · [Türkçe](README_tr.md) · [العربية](README_ar.md) · **Bahasa Indonesia** · [हिन्दी](README_hi.md)</sub>
@@ -23,7 +23,11 @@ mencatat setiap pesaing beserta tautannya, lalu sebuah skrip, bukan AI, yang mem
 
 </div>
 
-kill-or-build adalah skill untuk agen AI yang memberi tahu Anda apakah sebuah ide bisnis layak mendapat waktu Anda, hanya berdasarkan bukti. Adanya pesaing saja tidak cukup untuk menggugurkan sebuah ide. Ide hanya gugur jika ada penghalang berat yang terkonfirmasi: pasarnya jenuh, platform yang sudah dipakai pembeli menyediakannya, satu pemain menguasainya, sebenarnya ini bisnis jasa, atau regulasi menghalanginya. Pasar yang ramai tetapi punya celah yang belum terlayani dan didukung bukti mendapat PIVOT sebagai gantinya. Skill ini mencari di pasar seperti cara orang lokal mencari, dan mencatat setiap pesaing beserta tautannya. Setelah itu, sebuah skrip Python kecil menghitung putusannya. Sebagian besar ide gugur di sini, dan memang itu tujuannya. Segelintir ide yang bertahan naik ke puncak papan peringkat dan layak mendapat waktu Anda.
+kill-or-build adalah skill untuk agen AI yang melakukan riset pasar sebelum Anda berkomitmen pada sebuah ide. Agen Anda mencari seperti cara pembeli lokal mencari, dalam bahasa mereka, dan mencatat setiap pesaing beserta tautan, harga, dan tanda-tanda bahwa produknya benar-benar dipakai. Agen memeriksa apakah platform yang sudah dipakai pembeli punya fitur tersebut, apakah satu pemain menguasai pasar, apakah ada aturan yang menghalanginya, dan di mana celah yang belum terlayani. Setelah itu, sebuah skrip Python kecil mengubah bukti tersebut menjadi putusan, sehingga jawabannya tidak bergantung pada suasana hati AI. Setiap ide masuk ke satu papan peringkat, jadi Anda bisa membandingkan beberapa ide sekaligus.
+
+Gunakan untuk menguji ide baru, membandingkan daftar ide, memetakan pesaing untuk produk yang sudah Anda jalankan, menemukan celah di pasar yang ramai, atau memeriksa sebuah negara sebelum Anda berekspansi ke sana. Kegunaan lainnya ada di bagian "Juga berguna untuk" di bawah.
+
+Ide hanya digugurkan berdasarkan bukti kuat. Adanya pesaing saja tidak cukup, dan pasar yang ramai dengan celah yang didukung bukti mendapat PIVOT.
 
 Skill ini bekerja dengan Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot, dan agen lain apa pun yang bisa membaca `SKILL.md`, mencari di web, dan menjalankan Python.
 
@@ -198,7 +202,7 @@ docs/USAGE.md               panduan penggunaan
 
 ## Status
 
-v0.3 menjalankan pemeriksaan kill dan papan peringkat. Berikutnya: tahap validasi mendalam yang mencakup bukti permintaan dan kesediaan membayar. Setelah itu, tahap uji di dunia nyata, dengan batas lulus yang ditulis sebelum pengujian.
+v0.3 menjalankan pemeriksaan pasar, putusan, dan papan peringkat. Berikutnya: tahap validasi mendalam yang mencakup bukti permintaan dan kesediaan membayar. Setelah itu, tahap uji di dunia nyata, dengan batas lulus yang ditulis sebelum pengujian.
 
 ## Kredit
 

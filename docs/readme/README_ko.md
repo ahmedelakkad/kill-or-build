@@ -7,14 +7,14 @@
 
 **그 비즈니스 아이디어, 시간을 쓸 가치가 있을까요? 만들기 전에 확인하세요.**
 
-경쟁자가 있다는 것만으로 아이디어가 죽지는 않습니다. 시장이 포화되어야 죽습니다. AI 에이전트가 구매자의 언어로 시장을 조사하고,<br />
-경쟁자마다 링크를 기록합니다. 그리고 AI가 아니라 스크립트가 정합니다. 더 파고들지, 빈틈으로 방향을 틀지, 접을지를요.
+AI 에이전트가 현지인처럼 시장을 조사합니다. 경쟁자마다 링크와 가격, 이미 같은 일을 하는 플랫폼,<br />
+발목을 잡을 수 있는 규제, 아무도 채우지 않은 빈틈까지요. 그리고 AI가 아니라 스크립트가 결정합니다. 계속 갈지, 빈틈으로 방향을 틀지, 더 파고들지, 접을지를요.
 
 [![GitHub stars](https://img.shields.io/github/stars/ahmedelakkad/kill-or-build?style=flat-square&logo=github)](https://github.com/ahmedelakkad/kill-or-build/stargazers)
 [![Tests](https://img.shields.io/github/actions/workflow/status/ahmedelakkad/kill-or-build/tests.yml?branch=main&style=flat-square&label=tests)](https://github.com/ahmedelakkad/kill-or-build/actions/workflows/tests.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776ab?style=flat-square&logo=python&logoColor=white)](../../docs/INSTALL.md#before-you-start)
-[![skills.sh](https://skills.sh/b/ahmedelakkad/kill-or-build?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
+[![skills.sh](https://img.shields.io/badge/skills.sh-listed-111111?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-30a46c?style=flat-square)](../../CONTRIBUTING.md)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · **한국어** · [Español](README_es.md) · [Português (Brasil)](README_pt-BR.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Русский](README_ru.md) · [Türkçe](README_tr.md) · [العربية](README_ar.md) · [Bahasa Indonesia](README_id.md) · [हिन्दी](README_hi.md)</sub>
@@ -23,7 +23,11 @@
 
 </div>
 
-kill-or-build는 비즈니스 아이디어가 시간을 쓸 가치가 있는지 증거만으로 알려 주는 에이전트 스킬입니다. 경쟁자가 있다는 것만으로는 아이디어를 걸러내지 않습니다. 결정적인 장애물이 확인될 때만 걸러냅니다. 시장이 포화되었거나, 구매자가 이미 쓰는 플랫폼이 같은 기능을 내놓았거나, 한 업체가 시장을 장악했거나, 사실상 서비스 사업이거나, 규제가 막는 경우입니다. 붐비는 시장이라도 채워지지 않은 빈틈에 대한 증거가 있으면 PIVOT 판정을 받습니다. 현지인이 검색하듯 시장을 검색하고, 경쟁자마다 링크를 기록합니다. 그다음 작은 Python 스크립트가 판정을 계산합니다. 대부분의 아이디어는 여기서 걸러지는데, 바로 그게 목적입니다. 살아남은 몇 안 되는 아이디어는 리더보드 상위에 올라가고, 시간을 쓸 가치가 있다는 걸 증명합니다.
+kill-or-build는 아이디어에 뛰어들기 전에 시장 조사를 해 주는 에이전트 스킬입니다. 에이전트는 현지 구매자처럼 그들의 언어로 검색하고, 경쟁자마다 링크, 가격, 실제로 쓰이고 있다는 신호를 기록합니다. 구매자가 이미 쓰는 플랫폼에 그 기능이 있는지, 한 업체가 시장을 장악했는지, 규제가 막는지, 채워지지 않은 빈틈이 어디인지 확인합니다. 그다음 작은 Python 스크립트가 그 증거로 판정을 내립니다. 그래서 답이 AI의 기분에 좌우되지 않습니다. 모든 아이디어가 하나의 리더보드에 올라가므로 여러 아이디어를 한 번에 비교할 수 있습니다.
+
+새 아이디어 검토, 여러 아이디어 비교, 이미 운영 중인 제품의 경쟁자 파악, 붐비는 시장에서 빈틈 찾기, 진출 전 국가 점검에 쓸 수 있습니다. 더 많은 용도는 아래 "이런 용도로도 유용합니다"에 있습니다.
+
+아이디어는 확실한 증거가 있을 때만 걸러집니다. 경쟁자가 있다는 것만으로는 부족하고, 붐비는 시장이라도 빈틈에 대한 증거가 있으면 PIVOT 판정을 받습니다.
 
 Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot, 그리고 `SKILL.md`를 읽고 웹을 검색하고 Python을 실행할 수 있는 다른 모든 에이전트에서 동작합니다.
 
@@ -198,7 +202,7 @@ docs/USAGE.md               사용 가이드
 
 ## 상태
 
-v0.3는 킬 체크와 리더보드를 제공합니다. 다음은 수요 증거와 지불 의사를 다루는 심층 검증 단계입니다. 그다음은 실제 환경 테스트 단계로, 통과 기준은 테스트 전에 미리 적어 둡니다.
+v0.3는 시장 점검, 판정, 리더보드를 제공합니다. 다음은 수요 증거와 지불 의사를 다루는 심층 검증 단계입니다. 그다음은 실제 환경 테스트 단계로, 통과 기준은 테스트 전에 미리 적어 둡니다.
 
 ## 크레딧
 
