@@ -4,7 +4,7 @@ description: "Use when deciding whether a business or product idea is worth purs
 license: MIT
 compatibility: Needs a web search tool and Python 3.8+ (standard library only). Works on Linux, macOS and Windows.
 metadata:
-  version: "0.3.5"
+  version: "0.4.0"
   author: kill-or-build contributors
   tags: startups, idea-validation, market-research, competitor-analysis, market-gaps
 ---
@@ -86,7 +86,7 @@ Done when: every region on the idea resolves to a pack file.
 
 ### 4. Probe, then sweep
 1. Run one test query to confirm search works (skip this if discovery just ran). If it fails, stop and report that the check can't run. Don't guess.
-2. Run the query matrix in `references/kill-check.md`: every required layer for every region, in each of the pack's languages. Log every search and page fetch in `searches.csv`, failures included. Append each row as you go, not in one batch at the end, so a crash doesn't lose the log. The easiest way is `kob.py log-search <idea_dir> --region mena --language ar --layer competitors --query "..." --tool web_search --status ok --results-kept 3` and `kob.py log-evidence <idea_dir> --kind direct --company ... --url ...`: they assign the id, fill `checked_on` and quote the CSV correctly.
+2. Run the query matrix in `references/kill-check.md`: every required layer for every region, in each of the pack's languages. Log every search and page fetch in `searches.csv`, failures included. Append each row as you go, not in one batch at the end, so a crash doesn't lose the log. The easiest way is `kob.py log-search <idea_dir> --region mena --language ar --layer competitor --query "..." --tool search --status ok --results-kept 3` and `kob.py log-evidence <idea_dir> --kind direct --company ... --url ...`: they assign the id, fill `checked_on`, quote the CSV correctly and refuse values the verdict would reject. To fix a row later (a `results_kept` count, a status, a reclassified rival), use `kob.py edit <idea_dir> S4 results_kept=3` or `kob.py edit <idea_dir> E6 kind=adjacent same_buyer=no` instead of editing the CSV by hand.
 3. Record every relevant product, platform feature, failed startup, regulation, funding round and demand signal in `evidence.csv`. Fill in `company`, `same_buyer`, `stage` and `scale` carefully, because the script counts rivals from them.
 
 You may stop adding competitor queries early once saturation is obvious (see "Early exit" in `kill-check.md`). The required layers still have to run.
@@ -99,7 +99,7 @@ Classify every competitor by `kind` (`direct`, `indirect`, `adjacent`, `diy`, `p
 Done when: every flag except `saturated` has a status, and every confirmed flag cites ids.
 
 ### 6. Attack and look for a wedge
-- **Wedge:** if the idea looks crowded, name the one segment incumbents ignore. Cite a gap signal: an `empty_verified` search id, a `demand` row or a `review` row. If there is none, leave `segment` empty and explain in `why_unserved`.
+- **Wedge:** if the idea looks crowded, name the one segment incumbents ignore. Cite a gap signal: an `empty_verified` search id, a `demand` row or a review row (`source_type` `review`). If there is none, leave `segment` empty and explain in `why_unserved`.
 - **Reverse premortem:** write it in `premortem`.
 - **Dissent:** write the strongest case for the opposite verdict in `dissent`.
 

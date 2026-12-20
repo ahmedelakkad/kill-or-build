@@ -121,8 +121,12 @@ Une base globale tourne toujours. Les packs régionaux ajoutent les langues loca
 | `us` | États-Unis | en |
 | `uk-eu` | Royaume-Uni, Allemagne, France, Espagne, Italie, Pays-Bas, Irlande, Suède, Pologne | en, de, fr, es |
 | `mena` | Pays du Golfe (CCG), Égypte, Jordanie | en, ar |
+| `latam` | Brésil, Mexique, Argentine, Colombie, Chili, Pérou | pt, es, en |
+| `india` | Inde | en, hi, hi-latn |
+| `sea` | Indonésie, Philippines, Vietnam, Thaïlande, Malaisie | en, id, vi, th, ms, tl |
+| `africa` | Nigeria, Kenya, Afrique du Sud | en, sw |
 
-Besoin d'une autre région ? Il suffit de demander, par exemple « vérifie ça au Brésil » ou `--regions br`. L'agent suit `references/regions/discovery.md` pour rédiger un brouillon de pack pour cette région dans votre espace de travail. Vous pouvez relire le brouillon et le réutiliser. Les bons packs sont les bienvenus en pull request.
+Besoin d'une autre région ? Il suffit de demander, par exemple « vérifie ça au Japon » ou `--regions jp`. L'agent suit `references/regions/discovery.md` pour rédiger un brouillon de pack pour cette région dans votre espace de travail. Vous pouvez relire le brouillon et le réutiliser. Les bons packs sont les bienvenus en pull request.
 
 ## Ce que vous obtenez
 
@@ -187,7 +191,7 @@ skills/kill-or-build/
   references/
     kill-check.md           couches de requêtes, définitions des signaux, règles d'angle d'attaque
     evidence-rules.md       ce qui compte comme preuve et comment l'enregistrer
-    regions/                global, us, uk-eu, mena, _template, discovery
+    regions/                global, us, uk-eu, mena, latam, india, sea, africa, _template, discovery
 tests/test_kob.py           tests de la logique du verdict
 examples/                   trois vrais passages avec tous leurs fichiers
 docs/INSTALL.md             guide d'installation pour chaque agent
@@ -205,7 +209,7 @@ docs/USAGE.md               guide d'utilisation
 
 ## Statut
 
-La **v0.3.5** ([journal des modifications](../../CHANGELOG.md)) fait la vérification du marché dans les langues de l'acheteur, le verdict et le classement. Chaque verdict liste les concurrents comptés avec lien, prix et adoption. Packs de région : global, États-Unis, Royaume-Uni et UE, MENA. En cours : des packs pour l'Amérique latine, l'Inde, l'Asie du Sud-Est et l'Afrique. Ensuite : une étape de validation approfondie, qui couvre les preuves de demande et la volonté de payer. Puis une étape de test en conditions réelles, avec des critères de réussite écrits avant le test.
+La **v0.4.0** ([journal des modifications](../../CHANGELOG.md)) fait la vérification du marché dans les langues de l'acheteur, le verdict et le classement. Chaque verdict liste les concurrents comptés avec lien, prix et adoption. Huit packs de région : global, États-Unis, Royaume-Uni et UE, MENA, Amérique latine, Inde, Asie du Sud-Est et Afrique. Ensuite : une étape de validation approfondie, qui couvre les preuves de demande et la volonté de payer. Puis une étape de test en conditions réelles, avec des critères de réussite écrits avant le test.
 
 ## Crédits
 

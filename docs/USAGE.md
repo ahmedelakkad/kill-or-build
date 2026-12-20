@@ -158,12 +158,16 @@ Name regions in plain words ("in Germany and France") or by pack code. Shipped p
 | `us` | United States | en |
 | `uk-eu` | UK, Germany, France, Spain, Italy, Netherlands, Ireland, Sweden, Poland | en, de, fr, es |
 | `mena` | UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, Egypt, Jordan | en, ar |
+| `latam` | Brazil, Mexico, Argentina, Colombia, Chile, Peru | pt, es, en |
+| `india` | India | en, hi, hi-latn (Hinglish); add regional languages per idea |
+| `sea` | Indonesia, Philippines, Vietnam, Thailand, Malaysia | en, id, vi, th, ms, tl |
+| `africa` | Nigeria, Kenya, South Africa (Ghana as notes; Egypt is in `mena`) | en, sw |
 
 **A region with no pack.** The agent follows `references/regions/discovery.md`. It finds the languages buyers search in, including romanised scripts such as `ur-latn` or `ar-latn`. It finds one working local source for each evidence type: tenders, job boards, freelance sites, marketplaces, funding news, reviews and registries. It checks that each URL loads, then saves a draft to `ideas-lab/regions/<code>.md`. This takes about 10 minutes the first time and nothing after that. Verdicts that use a draft pack carry a "draft region pack" warning until you mark the pack `status: verified`.
 
 **Writing your own pack.** Copy `references/regions/_template.md` into `ideas-lab/regions/<code>.md` and fill it in. A workspace pack takes priority over a shipped pack with the same code. That lets you tailor a shipped region without editing the skill, for example adding Spanish searches to `us`.
 
-**One country inside a multi-country pack.** For an idea that only targets Germany, you don't need French and Spanish searches from `uk-eu`. Add `languages: [de, en]` to the idea's `idea.md` frontmatter and the script checks coverage for just those languages. The verdict notes the override so a reviewer can see it.
+**One country inside a multi-country pack.** For an idea that only targets Germany, you don't need French and Spanish searches from `uk-eu`. Add `languages: [de, en]` to the idea's `idea.md` frontmatter and the script checks coverage for just those languages. The list replaces the pack's list, so to add a language (for example Tamil for a Chennai-only idea in `india`) list every language you want: `languages: [en, ta]`. The verdict notes the override so a reviewer can see it.
 
 ## Running the script yourself
 
@@ -185,6 +189,7 @@ python3 $SKILL/scripts/kob.py board ./ideas-lab
 | `new <workspace> --title T [--regions a,b] [--buyer B] [--slug S]` | Creates an idea folder from the templates. `global` is always included |
 | `log-search <idea_dir> --region R --language L --layer X --query Q --tool T --status S [--results-kept N]` | Appends one row to `searches.csv` and assigns the next `S` id |
 | `log-evidence <idea_dir> --kind K --company C --url U [--same-buyer ...] [--scale ...]` | Appends one row to `evidence.csv`, assigns the next `E` id and fills `checked_on` |
+| `edit <idea_dir> <id> field=value [field=value ...]` | Changes an existing row, for example `edit <idea_dir> S4 results_kept=3` or `edit <idea_dir> E6 kind=adjacent same_buyer=no`. The `S`/`E` prefix picks the file |
 | `verdict <idea_dir> [--workspace W] [--check]` | Computes the verdict, writes `verdict.json`, sets `status:` in `idea.md` and prints a summary. Exits with code 2 on INCOMPLETE. With `--check` it only prints, so it's safe to run mid-research |
 | `board <workspace>` | Recomputes every idea and writes `LEADERBOARD.md` |
 

@@ -121,8 +121,12 @@ Küresel temel her zaman çalışır. Bölge paketleri yerel dilleri, arama ifad
 | `us` | Amerika Birleşik Devletleri | en |
 | `uk-eu` | Birleşik Krallık, Almanya, Fransa, İspanya, İtalya, Hollanda, İrlanda, İsveç, Polonya | en, de, fr, es |
 | `mena` | Körfez ülkeleri (GCC), Mısır, Ürdün | en, ar |
+| `latam` | Brezilya, Meksika, Arjantin, Kolombiya, Şili, Peru | pt, es, en |
+| `india` | Hindistan | en, hi, hi-latn |
+| `sea` | Endonezya, Filipinler, Vietnam, Tayland, Malezya | en, id, vi, th, ms, tl |
+| `africa` | Nijerya, Kenya, Güney Afrika | en, sw |
 
-Başka bir bölge mi gerekiyor? Sadece isteyin, örneğin "bunu Brezilya'da kontrol et" ya da `--regions br`. Ajan, o bölge için çalışma alanınızda bir paket taslağı hazırlamak üzere `references/regions/discovery.md` dosyasını izler. Taslağı gözden geçirip yeniden kullanabilirsiniz. İyi paketler pull request olarak memnuniyetle karşılanır.
+Başka bir bölge mi gerekiyor? Sadece isteyin, örneğin "bunu Japonya'da kontrol et" ya da `--regions jp`. Ajan, o bölge için çalışma alanınızda bir paket taslağı hazırlamak üzere `references/regions/discovery.md` dosyasını izler. Taslağı gözden geçirip yeniden kullanabilirsiniz. İyi paketler pull request olarak memnuniyetle karşılanır.
 
 ## Neler elde edersiniz
 
@@ -187,7 +191,7 @@ skills/kill-or-build/
   references/
     kill-check.md           sorgu katmanları, bayrak tanımları, giriş noktası kuralları
     evidence-rules.md       neyin kanıt sayıldığı ve nasıl kaydedileceği
-    regions/                global, us, uk-eu, mena, _template, discovery
+    regions/                global, us, uk-eu, mena, latam, india, sea, africa, _template, discovery
 tests/test_kob.py           karar mantığı testleri
 examples/                   tüm dosyalarıyla üç gerçek çalıştırma
 docs/INSTALL.md             her ajan için kurulum kılavuzu
@@ -205,7 +209,7 @@ docs/USAGE.md               kullanım kılavuzu
 
 ## Durum
 
-**v0.3.5** ([değişiklik günlüğü](../../CHANGELOG.md)), alıcının dillerinde pazar kontrolünü, kararı ve sıralama tablosunu yapar. Her karar, sayılan rakipleri bağlantı, fiyat ve kullanım kanıtıyla listeler. Bölge paketleri: global, ABD, Birleşik Krallık ve AB, MENA. Üzerinde çalışılanlar: Latin Amerika, Hindistan, Güneydoğu Asya ve Afrika paketleri. Sırada, talep kanıtını ve ödeme isteğini kapsayan bir derin doğrulama aşaması var. Ardından, başarı ölçütleri testten önce yazılan gerçek dünya test aşaması gelecek.
+**v0.4.0** ([değişiklik günlüğü](../../CHANGELOG.md)), alıcının dillerinde pazar kontrolünü, kararı ve sıralama tablosunu yapar. Her karar, sayılan rakipleri bağlantı, fiyat ve kullanım kanıtıyla listeler. Sekiz bölge paketi: global, ABD, Birleşik Krallık ve AB, MENA, Latin Amerika, Hindistan, Güneydoğu Asya ve Afrika. Sırada, talep kanıtını ve ödeme isteğini kapsayan bir derin doğrulama aşaması var. Ardından, başarı ölçütleri testten önce yazılan gerçek dünya test aşaması gelecek.
 
 ## Teşekkürler
 

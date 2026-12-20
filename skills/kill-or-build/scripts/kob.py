@@ -7,8 +7,11 @@ Verdicts are computed from files, never typed by the model:
 Usage:
   python3 kob.py init    <workspace>
   python3 kob.py new     <workspace> --title "..." --regions global,us [--buyer "..."]
-  python3 kob.py verdict <workspace>/ideas/<slug> [--check]   (--check = read-only progress check)
+  python3 kob.py verdict <workspace>/ideas/<slug> [--workspace W] [--check]   (--check = read-only progress check)
   python3 kob.py board   <workspace>
+  python3 kob.py log-search   <idea_dir> --region R --language L --layer X --query Q --tool search|fetch --status S
+  python3 kob.py log-evidence <idea_dir> --kind K --company C --url U [--same-buyer yes|no|unclear] ...
+  python3 kob.py edit    <idea_dir> S4 results_kept=3   (change fields of an existing row)
 
 Exit codes: 2 for INCOMPLETE, 0 for every other verdict (including UNKNOWN).
 
@@ -53,13 +56,16 @@ EVIDENCE_COLS = ["id", "kind", "company", "name", "url", "region", "same_buyer",
 SEARCH_COLS = ["id", "region", "language", "layer", "query", "tool", "status", "results_kept"]
 
 
+FILLER = {"a", "an", "and", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "with"}
 ZERO_SCALE = re.compile(r"^\s*(0+(?:[.,]0+)?(?![\d.,])|(?:zero|none|no|n/?a)\b)", re.I)
+# The lowest app-store install buckets (1+, 5+, 10+, 50+) say almost nobody uses the app.
+TINY_SCALE = re.compile(r"^\s*(?:1|5|10|50)\s*\+?\s*(?:downloads?|installs?)\b", re.I)
 
 
 def real_scale(row):
-    """Adoption evidence that is actually there: non-empty and not '0 ratings', 'none', 'n/a'."""
+    """Adoption evidence that is actually there: not empty, not '0 ratings' or 'n/a', not '10+ downloads'."""
     s = (row.get("scale") or "").strip()
-    return bool(s) and not ZERO_SCALE.match(s)
+    return bool(s) and not ZERO_SCALE.match(s) and not TINY_SCALE.match(s)
 
 
 def slugify(text):
@@ -68,6 +74,11 @@ def slugify(text):
         head = s[:61]
         cut = head.rsplit("-", 1)[0] if "-" in head else ""  # cut at a word boundary
         s = cut if len(cut) >= 20 else s[:60]
+        while True:  # don't end a cut slug on a filler word ("...-tracker-for")
+            head, _, last = s.rpartition("-")
+            if last not in FILLER or len(head) < 20:
+                break
+            s = head
     return s.strip("-") or "idea"
 
 
@@ -221,7 +232,9 @@ def compute(idea_dir, ws=None, today=None):
         if status == "draft":
             notes.append(f"region pack '{region}' is an unverified draft")
         if lang_override and region != "global":
-            notes.append(f"languages for '{region}' set by idea.md: {', '.join(lang_override)} (pack lists {', '.join(langs)})")
+            if set(lang_override) != set(langs):
+                notes.append(f"languages for '{region}' set by idea.md: {', '.join(lang_override)} "
+                             f"(pack lists {', '.join(langs)})")
             langs = lang_override
         for lang in langs:
             n = sum(1 for s in searches if s.get("region") == region and s.get("language") == lang and counts(s))
@@ -540,9 +553,11 @@ def cmd_board(a):
             why = "no kill flag confirmed"
         names = r.get("direct_names", [])
         rivals = f"{len(names)}" + (f" ({', '.join(names[:3])}{'…' if len(names) > 3 else ''})" if names else "")
-        plat = ", ".join(r.get("platform_native", [])[:2]) or "-"
+        def first(items, n=2):
+            return ", ".join(items[:n]) + (f" +{len(items) - n} more" if len(items) > n else "")
+        plat = first(r.get("platform_native", [])) or "-"
         if r.get("platform_overlap"):
-            plat += f" · partial: {', '.join(r['platform_overlap'][:2])}"
+            plat += f" · partial: {first(r['platform_overlap'])}"
         warn = ", ".join(r.get("warnings", [])) or "-"
         if any("draft" in n for n in r.get("notes", [])):
             warn += " · draft region pack"
@@ -563,6 +578,61 @@ def next_id(rows, prefix):
     return f"{prefix}{max(nums, default=0) + 1}"
 
 
+ENUMS = {"searches.csv": {"status": SEARCH_STATUSES, "layer": LAYERS, "tool": TOOLS},
+         "evidence.csv": {"kind": KINDS, "same_buyer": SAME_BUYER, "stage": STAGES}}
+REQUIRED_ENUMS = {"status", "layer", "tool", "kind"}
+
+
+def row_problems(name, row):
+    """Bad values in enum columns, caught when the row is written instead of at verdict time."""
+    out = []
+    for col, allowed in ENUMS[name].items():
+        v = row.get(col, "")
+        if (v or col in REQUIRED_ENUMS) and v not in allowed:
+            out.append(f"{col} '{v}' not in {sorted(allowed)}")
+    return out
+
+
+def write_csv(p, cols, rows):
+    tmp = p.with_name(p.name + ".tmp")
+    with tmp.open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(cols)
+        for r in rows:
+            w.writerow([r.get(c, "") for c in cols])
+    tmp.replace(p)
+
+
+def cmd_edit(a):
+    """Change fields of an existing row: kob.py edit <idea_dir> E12 kind=adjacent same_buyer=no"""
+    d = Path(a.idea_dir)
+    name, cols = (("searches.csv", SEARCH_COLS) if a.row_id.upper().startswith("S")
+                  else ("evidence.csv", EVIDENCE_COLS))
+    p = d / name
+    rows = read_csv(p) if p.exists() else []
+    hit = [r for r in rows if r.get("id") == a.row_id]
+    if not hit:
+        print(json.dumps({"error": f"no row {a.row_id} in {name}"}))
+        return 1
+    changes = {}
+    for pair in a.changes:
+        k, sep, v = pair.partition("=")
+        k = k.strip().replace("-", "_")
+        if not sep or k not in cols or k == "id":
+            fields = [c for c in cols if c != "id"]
+            print(json.dumps({"error": f"bad change '{pair}': use field=value, one of {fields}"}))
+            return 1
+        changes[k] = v
+    new = dict(hit[0], **changes)
+    bad = row_problems(name, new)
+    if bad:
+        print(json.dumps({"error": f"{a.row_id}: " + "; ".join(bad) + ". Nothing was written"}))
+        return 1
+    write_csv(p, cols, [new if r is hit[0] else r for r in rows])
+    print(json.dumps({"edited": a.row_id, "file": name, "changes": changes}))
+    return 0
+
+
 def cmd_log(a):
     """Append one row to searches.csv or evidence.csv with the csv module (safe quoting, consistent line endings)."""
     d = Path(a.idea_dir)
@@ -578,6 +648,10 @@ def cmd_log(a):
     row["id"] = row["id"] or next_id(read_csv(p), prefix)
     if row["id"] in {r.get("id") for r in read_csv(p)}:
         print(json.dumps({"error": f"id {row['id']} already exists in {name}"}))
+        return 1
+    bad = row_problems(name, row)
+    if bad:
+        print(json.dumps({"error": "; ".join(bad) + ". Nothing was written"}))
         return 1
     with p.open("a", encoding="utf-8", newline="") as f:
         csv.writer(f).writerow([row[c] for c in cols])
@@ -603,6 +677,9 @@ def main(argv=None):
         for c in cols:
             s.add_argument("--" + c.replace("_", "-"), dest=c, default="")
         s.set_defaults(fn=cmd_log)
+    s = sub.add_parser("edit", help="change fields of an existing row, e.g. edit <idea_dir> S4 results_kept=3")
+    s.add_argument("idea_dir"); s.add_argument("row_id"); s.add_argument("changes", nargs="+")
+    s.set_defaults(fn=cmd_edit)
     a = p.parse_args(argv)
     return a.fn(a) or 0
 

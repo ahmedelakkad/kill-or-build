@@ -120,8 +120,12 @@ A global baseline always runs. Region packs add local languages, search phrasing
 | `us` | United States | en |
 | `uk-eu` | UK, Germany, France, Spain, Italy, Netherlands, Ireland, Sweden, Poland | en, de, fr, es |
 | `mena` | GCC, Egypt, Jordan | en, ar |
+| `latam` | Brazil, Mexico, Argentina, Colombia, Chile, Peru | pt, es, en |
+| `india` | India | en, hi, hi-latn |
+| `sea` | Indonesia, Philippines, Vietnam, Thailand, Malaysia | en, id, vi, th, ms, tl |
+| `africa` | Nigeria, Kenya, South Africa | en, sw |
 
-Need another region? Just ask, for example "check this in Brazil" or `--regions br`. The agent follows `references/regions/discovery.md` to draft a pack for that region in your workspace. You can review the draft and reuse it. Good packs are welcome as pull requests.
+Need another region? Just ask, for example "check this in Japan" or `--regions jp`. The agent follows `references/regions/discovery.md` to draft a pack for that region in your workspace. You can review the draft and reuse it. Good packs are welcome as pull requests.
 
 ## What you get
 
@@ -185,7 +189,7 @@ skills/kill-or-build/
   references/
     kill-check.md           query layers, flag definitions, wedge rules
     evidence-rules.md       what counts as evidence and how to record it
-    regions/                global, us, uk-eu, mena, _template, discovery
+    regions/                global, us, uk-eu, mena, latam, india, sea, africa, _template, discovery
 tests/test_kob.py           verdict logic tests
 examples/                   three real runs with every file
 docs/INSTALL.md             install guide for each agent
@@ -203,7 +207,7 @@ docs/USAGE.md               usage guide
 
 ## Status
 
-**v0.3.5** ([changelog](CHANGELOG.md)) does the market check in the buyer's languages, the verdict and the leaderboard. Each verdict lists the counted rivals with link, price and adoption. Region packs: global, US, UK and EU, MENA. In progress: packs for Latin America, India, Southeast Asia and Africa. Next: a deep-validation stage covering demand evidence and willingness to pay. After that, a real-world test stage, with pass bars written before the test.
+**v0.4.0** ([changelog](CHANGELOG.md)) does the market check in the buyer's languages, the verdict and the leaderboard. Each verdict lists the counted rivals with link, price and adoption. Eight region packs: global, US, UK and EU, MENA, Latin America, India, Southeast Asia and Africa. Next: a deep-validation stage covering demand evidence and willingness to pay. After that, a real-world test stage, with pass bars written before the test.
 
 ## Credits
 

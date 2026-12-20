@@ -90,7 +90,7 @@ A wedge is valid only if all of these hold:
 - It cites at least one **gap signal**. The script accepts:
   - an `empty_verified` search id (`S…`) for that segment, after at least 3 rephrasings;
   - a `demand` row (paid requests, job ads, tenders for that segment);
-  - a `review` row (incumbents' users complaining about that gap). The row's `claim` must quote the specific complaint. A rating summary or a theme count such as "Expensive (39)" is not a gap signal.
+  - a review row: any evidence row with `source_type` `review` (incumbents' users complaining about that gap). Its `kind` stays what the row is about, usually `direct` or `other`; there is no `review` kind. The row's `claim` must quote the specific complaint. A rating summary or a theme count such as "Expensive (39)" is not a gap signal.
   Citing only a competitor row does not count.
 - Incumbents can't close the gap by flipping a setting.
 

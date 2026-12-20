@@ -121,8 +121,12 @@ Baseline global selalu dijalankan. Paket wilayah menambahkan bahasa lokal, cara 
 | `us` | Amerika Serikat | en |
 | `uk-eu` | Inggris, Jerman, Prancis, Spanyol, Italia, Belanda, Irlandia, Swedia, Polandia | en, de, fr, es |
 | `mena` | GCC, Mesir, Yordania | en, ar |
+| `latam` | Brasil, Meksiko, Argentina, Kolombia, Cile, Peru | pt, es, en |
+| `india` | India | en, hi, hi-latn |
+| `sea` | Indonesia, Filipina, Vietnam, Thailand, Malaysia | en, id, vi, th, ms, tl |
+| `africa` | Nigeria, Kenya, Afrika Selatan | en, sw |
 
-Butuh wilayah lain? Minta saja, misalnya "cek ini di Brasil" atau `--regions br`. Agen mengikuti `references/regions/discovery.md` untuk menyusun draf paket wilayah itu di workspace Anda. Anda bisa meninjau draf tersebut dan memakainya lagi. Paket yang bagus kami sambut sebagai pull request.
+Butuh wilayah lain? Minta saja, misalnya "cek ini di Jepang" atau `--regions jp`. Agen mengikuti `references/regions/discovery.md` untuk menyusun draf paket wilayah itu di workspace Anda. Anda bisa meninjau draf tersebut dan memakainya lagi. Paket yang bagus kami sambut sebagai pull request.
 
 ## Yang Anda dapatkan
 
@@ -187,7 +191,7 @@ skills/kill-or-build/
   references/
     kill-check.md           lapisan query, definisi flag, aturan wedge
     evidence-rules.md       apa yang dihitung sebagai bukti dan cara mencatatnya
-    regions/                global, us, uk-eu, mena, _template, discovery
+    regions/                global, us, uk-eu, mena, latam, india, sea, africa, _template, discovery
 tests/test_kob.py           tes logika putusan
 examples/                   tiga run nyata beserta semua filenya
 docs/INSTALL.md             panduan instalasi untuk setiap agen
@@ -205,7 +209,7 @@ docs/USAGE.md               panduan penggunaan
 
 ## Status
 
-**v0.3.5** ([catatan perubahan](../../CHANGELOG.md)) menjalankan pemeriksaan pasar dalam bahasa pembeli, putusan, dan papan peringkat. Setiap putusan mencantumkan pesaing yang dihitung beserta tautan, harga, dan bukti penggunaan. Paket wilayah: global, AS, Inggris dan UE, MENA. Sedang dikerjakan: paket untuk Amerika Latin, India, Asia Tenggara, dan Afrika. Berikutnya: tahap validasi mendalam yang mencakup bukti permintaan dan kesediaan membayar. Setelah itu, tahap uji di dunia nyata, dengan batas lulus yang ditulis sebelum uji.
+**v0.4.0** ([catatan perubahan](../../CHANGELOG.md)) menjalankan pemeriksaan pasar dalam bahasa pembeli, putusan, dan papan peringkat. Setiap putusan mencantumkan pesaing yang dihitung beserta tautan, harga, dan bukti penggunaan. Delapan paket wilayah: global, AS, Inggris dan UE, MENA, Amerika Latin, India, Asia Tenggara, dan Afrika. Berikutnya: tahap validasi mendalam yang mencakup bukti permintaan dan kesediaan membayar. Setelah itu, tahap uji di dunia nyata, dengan batas lulus yang ditulis sebelum uji.
 
 ## Kredit
 

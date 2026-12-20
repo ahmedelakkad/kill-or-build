@@ -13,10 +13,11 @@ Goal: in about 10 minutes, build a draft pack so the kill check can search like 
    - `<country> business registry`, `<country> statistics office`
    - `biggest tech conference <country>`
    - Local super-apps, payment providers and accounting software, for the platform check.
-3. **Prove each source works.** Open each URL once, for example:
-   `curl -sL -o /dev/null -w "%{http_code}\n" -A "Mozilla/5.0" --max-time 15 <url>`
-   Keep sources that return 200. Mark 403, captcha or login walls as `browser only`, or drop them. A keyword URL that returns unrelated recent items instead of an empty result is not a working search; note that too. Done when every kept row has a URL that loaded.
-4. **Buying norms:** record how SMB and enterprise buyers pay (card, invoice, bank transfer, mobile wallet), the dominant sales channel, and data or sector regulation. Use 1-3 sources.
-5. **Save and use.** A draft pack works for verdicts, but the leaderboard notes it as unverified. Change to `status: verified` only after a full kill check has run with it and its sources returned results.
+3. **Prove each source works.** Open each URL once and look at where it landed and what came back, not only the status code:
+   `curl -sL -o page.html -w "%{http_code} %{url_effective} %{size_download}\n" -A "Mozilla/5.0" --max-time 15 <url>`
+   Keep a source only if it returns 200, stays on the right site, and the page has real content. A 200 can still fail: a geo-redirect to another country's site, a redirect to a login or account-verification page, or a tiny JavaScript shell with no listings. For a keyword URL, check that the keyword appears in `page.html`. Mark 403, captcha, login walls and JavaScript-only pages as `browser only`, or drop them. A keyword URL that returns unrelated recent items instead of an empty result is not a working search; note that too. Government sites often block or time out from outside the country, so retry once and say so. Done when every kept row has a URL that loaded real content.
+4. **Access notes:** write what you found in the pack's `## Access notes (tested <date> with a plain HTTP fetch)` section: what loads, what is browser only and why, what was dropped, and which keyword URLs work or don't.
+5. **Buying norms:** record how SMB and enterprise buyers pay (card, invoice, bank transfer, mobile wallet), the dominant sales channel, and data or sector regulation. Use 1-3 sources.
+6. **Save and use.** A draft pack works for verdicts, but the leaderboard notes it as unverified. Change to `status: verified` only after a full kill check has run with it and its sources returned results.
 
 Never copy a pack from another region and rename it. Local sources are the whole point.

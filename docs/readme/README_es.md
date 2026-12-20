@@ -121,8 +121,12 @@ Siempre se ejecuta una base global. Los packs regionales añaden idiomas locales
 | `us` | Estados Unidos | en |
 | `uk-eu` | Reino Unido, Alemania, Francia, España, Italia, Países Bajos, Irlanda, Suecia, Polonia | en, de, fr, es |
 | `mena` | Países del Golfo (CCG), Egipto, Jordania | en, ar |
+| `latam` | Brasil, México, Argentina, Colombia, Chile, Perú | pt, es, en |
+| `india` | India | en, hi, hi-latn |
+| `sea` | Indonesia, Filipinas, Vietnam, Tailandia, Malasia | en, id, vi, th, ms, tl |
+| `africa` | Nigeria, Kenia, Sudáfrica | en, sw |
 
-¿Necesitas otra región? Solo pídelo, por ejemplo "comprueba esto en Brasil" o `--regions br`. El agente sigue `references/regions/discovery.md` para redactar un borrador de pack para esa región en tu espacio de trabajo. Puedes revisar el borrador y reutilizarlo. Los buenos packs son bienvenidos como pull requests.
+¿Necesitas otra región? Solo pídelo, por ejemplo "comprueba esto en Japón" o `--regions jp`. El agente sigue `references/regions/discovery.md` para redactar un borrador de pack para esa región en tu espacio de trabajo. Puedes revisar el borrador y reutilizarlo. Los buenos packs son bienvenidos como pull requests.
 
 ## Qué obtienes
 
@@ -187,7 +191,7 @@ skills/kill-or-build/
   references/
     kill-check.md           capas de consultas, definiciones de señales, reglas de cuña
     evidence-rules.md       qué cuenta como evidencia y cómo registrarla
-    regions/                global, us, uk-eu, mena, _template, discovery
+    regions/                global, us, uk-eu, mena, latam, india, sea, africa, _template, discovery
 tests/test_kob.py           tests de la lógica del veredicto
 examples/                   tres ejecuciones reales con todos sus archivos
 docs/INSTALL.md             guía de instalación para cada agente
@@ -205,7 +209,7 @@ docs/USAGE.md               guía de uso
 
 ## Estado
 
-La **v0.3.5** ([cambios](../../CHANGELOG.md)) hace la comprobación del mercado en los idiomas del comprador, el veredicto y la clasificación. Cada veredicto lista los rivales contados con enlace, precio y adopción. Paquetes de región: global, EE. UU., Reino Unido y UE, MENA. En curso: paquetes para América Latina, India, el Sudeste Asiático y África. Lo siguiente: una fase de validación profunda que cubre la evidencia de demanda y la disposición a pagar. Después, una fase de prueba en el mundo real, con criterios de éxito escritos antes de la prueba.
+La **v0.4.0** ([cambios](../../CHANGELOG.md)) hace la comprobación del mercado en los idiomas del comprador, el veredicto y la clasificación. Cada veredicto lista los rivales contados con enlace, precio y adopción. Ocho paquetes de región: global, EE. UU., Reino Unido y UE, MENA, América Latina, India, el Sudeste Asiático y África. Lo siguiente: una fase de validación profunda que cubre la evidencia de demanda y la disposición a pagar. Después, una fase de prueba en el mundo real, con criterios de éxito escritos antes de la prueba.
 
 ## Créditos
 

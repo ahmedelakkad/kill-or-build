@@ -2,6 +2,23 @@
 
 Each version is tagged and listed on the [Releases page](https://github.com/ahmedelakkad/kill-or-build/releases). The version number lives in `skills/kill-or-build/SKILL.md`.
 
+## 0.4.0 (2026-12-20)
+
+Four new region packs, each tested with a full kill check before shipping.
+
+- `latam`: Brazil, Mexico, Argentina, Colombia, Chile and Peru, in Portuguese, Spanish and English ([#1](https://github.com/ahmedelakkad/kill-or-build/issues/1)).
+- `india`: English, Hindi and Hinglish, with notes on when to add a regional language ([#2](https://github.com/ahmedelakkad/kill-or-build/issues/2)).
+- `sea`: Indonesia, the Philippines, Vietnam, Thailand and Malaysia, in six languages ([#3](https://github.com/ahmedelakkad/kill-or-build/issues/3)).
+- `africa`: Nigeria, Kenya and South Africa, in English and Swahili. Egypt stays in `mena` ([#4](https://github.com/ahmedelakkad/kill-or-build/issues/4)).
+- Every pack lists local tenders, mandates and approved providers, job boards, freelance sites, marketplaces, app stores, payments, funding news, reviews and registries, plus access notes on which sources load and which need a browser.
+- New `kob.py edit` command to change an existing row, for example `edit <idea_dir> S4 results_kept=3`. No more hand-editing CSVs.
+- `log-search`, `log-evidence` and `edit` now refuse values the verdict would reject (such as layer `competitors` or kind `review`), instead of failing later at verdict time. The SKILL.md example had these wrong; it is fixed.
+- The lowest app-store buckets (`1+`, `5+`, `10+`, `50+` downloads or installs) no longer count as adoption.
+- The leaderboard says `+N more` when it shortens a platform list, instead of dropping names.
+- Cut slugs no longer end on a word like "for" or "and".
+- Region discovery now checks where a URL lands and whether the page has real content, not only the status code. The pack template has an Access notes section.
+- A review row as a wedge signal means `source_type` `review`; there is no `review` kind. The docs now say so.
+
 ## 0.3.5 (2026-12-20)
 
 First tagged release.

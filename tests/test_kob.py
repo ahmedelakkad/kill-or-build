@@ -216,8 +216,10 @@ class VerdictTests(Base):
     def test_log_commands_append_rows_with_ids(self):
         d = self.idea()
         self.assertEqual(kob.main(["log-search", str(d), "--region", "global", "--language", "en",
-                                   "--layer", "competitors", "--query", 'say "hi", ok', "--status", "ok"]), 0)
-        self.assertEqual(kob.main(["log-search", str(d), "--region", "global", "--query", "q2"]), 0)
+                                   "--layer", "competitor", "--tool", "search", "--query", 'say "hi", ok',
+                                   "--status", "ok"]), 0)
+        self.assertEqual(kob.main(["log-search", str(d), "--region", "global", "--layer", "platform",
+                                   "--tool", "fetch", "--status", "failed", "--query", "q2"]), 0)
         self.assertEqual(kob.main(["log-evidence", str(d), "--kind", "direct", "--company", "Acme",
                                    "--url", "https://acme.example", "--same-buyer", "yes"]), 0)
         s = kob.read_csv(d / "searches.csv")
@@ -227,7 +229,52 @@ class VerdictTests(Base):
         self.assertEqual(e[-1]["id"], "E1")
         self.assertTrue(e[-1]["checked_on"])
         self.assertEqual(e[-1]["same_buyer"], "yes")
-        self.assertEqual(kob.main(["log-search", str(d), "--id", "S1", "--query", "dup"]), 1)
+        self.assertEqual(kob.main(["log-search", str(d), "--id", "S1", "--layer", "competitor", "--tool", "search",
+                                   "--status", "ok", "--query", "dup"]), 1)
+
+    def test_log_rejects_bad_values_when_writing(self):
+        d = self.idea()
+        before = (d / "searches.csv").read_text(encoding="utf-8")
+        out = run(["log-search", str(d), "--region", "global", "--language", "en", "--layer", "competitors",
+                   "--tool", "web_search", "--status", "ok", "--query", "q"])
+        self.assertEqual(out[0], 1)
+        self.assertIn("layer 'competitors'", out[1])
+        self.assertIn("tool 'web_search'", out[1])
+        self.assertEqual((d / "searches.csv").read_text(encoding="utf-8"), before)
+        self.assertEqual(run(["log-evidence", str(d), "--kind", "review", "--company", "A",
+                              "--url", "https://a.example"])[0], 1)
+        self.assertEqual(run(["log-evidence", str(d), "--kind", "direct", "--company", "A",
+                              "--url", "https://a.example", "--same-buyer", "maybe"])[0], 1)
+
+    def test_edit_changes_a_row_and_validates(self):
+        d = self.idea()
+        kob.main(["log-search", str(d), "--region", "global", "--language", "en", "--layer", "competitor",
+                  "--tool", "search", "--status", "ok", "--query", "a, b", "--results-kept", "0"])
+        kob.main(["log-evidence", str(d), "--kind", "direct", "--company", "Acme", "--url", "https://a.example",
+                  "--same-buyer", "yes", "--claim", 'says "x", y'])
+        self.assertEqual(run(["edit", str(d), "S1", "results_kept=3", "status=empty_verified"])[0], 0)
+        self.assertEqual(run(["edit", str(d), "E1", "kind=adjacent", "same-buyer=no"])[0], 0)
+        s = kob.read_csv(d / "searches.csv")[0]
+        e = kob.read_csv(d / "evidence.csv")[0]
+        self.assertEqual((s["results_kept"], s["status"], s["query"]), ("3", "empty_verified", "a, b"))
+        self.assertEqual((e["kind"], e["same_buyer"], e["claim"]), ("adjacent", "no", 'says "x", y'))
+        self.assertEqual(run(["edit", str(d), "E1", "kind=review"])[0], 1)
+        self.assertEqual(kob.read_csv(d / "evidence.csv")[0]["kind"], "adjacent")
+        self.assertEqual(run(["edit", str(d), "E9", "kind=direct"])[0], 1)
+        self.assertEqual(run(["edit", str(d), "E1", "colour=red"])[0], 1)
+        self.assertEqual(run(["edit", str(d), "E1", "id=E5"])[0], 1)
+
+    def test_lowest_install_buckets_are_not_adoption(self):
+        for scale in ("10+ downloads", "5+ installs (Google Play)", "50+ downloads", "1+ download"):
+            self.assertFalse(kob.real_scale({"scale": scale}), scale)
+        for scale in ("100+ downloads", "10K+ downloads", "10,000+ installs", "500+ downloads", "124 reviews"):
+            self.assertTrue(kob.real_scale({"scale": scale}), scale)
+
+    def test_cut_slug_does_not_end_on_a_filler_word(self):
+        slug = kob.slugify("Halal certification paperwork and renewal tracker for small food producers in Indonesia")
+        self.assertLessEqual(len(slug), 60)
+        self.assertFalse(slug.endswith(("-for", "-and", "-in", "-of", "-the")), slug)
+        self.assertEqual(kob.slugify("Short idea for clinics"), "short-idea-for-clinics")
 
     def test_wedge_turns_saturation_kill_into_pivot(self):
         d = self.idea()

@@ -121,8 +121,12 @@ kill-or-build: 面向英国自由职业者的发票催款工具
 | `us` | 美国 | en |
 | `uk-eu` | 英国、德国、法国、西班牙、意大利、荷兰、爱尔兰、瑞典、波兰 | en, de, fr, es |
 | `mena` | 海湾合作委员会国家、埃及、约旦 | en, ar |
+| `latam` | 巴西、墨西哥、阿根廷、哥伦比亚、智利、秘鲁 | pt, es, en |
+| `india` | 印度 | en, hi, hi-latn |
+| `sea` | 印度尼西亚、菲律宾、越南、泰国、马来西亚 | en, id, vi, th, ms, tl |
+| `africa` | 尼日利亚、肯尼亚、南非 | en, sw |
 
-需要其他地区？直接说就行，比如“在巴西检查一下”或 `--regions br`。智能体会按照 `references/regions/discovery.md` 在你的工作区里为该地区起草一个地区包。你可以审阅这份草稿并重复使用。欢迎把好的地区包以 pull request 的形式提交。
+需要其他地区？直接说就行，比如“在日本检查一下”或 `--regions jp`。智能体会按照 `references/regions/discovery.md` 在你的工作区里为该地区起草一个地区包。你可以审阅这份草稿并重复使用。欢迎把好的地区包以 pull request 的形式提交。
 
 ## 你会得到什么
 
@@ -187,7 +191,7 @@ skills/kill-or-build/
   references/
     kill-check.md           查询层级、标记定义、切入点规则
     evidence-rules.md       什么算证据，以及如何记录
-    regions/                global, us, uk-eu, mena, _template, discovery
+    regions/                global, us, uk-eu, mena, latam, india, sea, africa, _template, discovery
 tests/test_kob.py           结论逻辑测试
 examples/                   三次真实运行及其全部文件
 docs/INSTALL.md             各智能体的安装指南
@@ -205,7 +209,7 @@ docs/USAGE.md               使用指南
 
 ## 状态
 
-**v0.3.5**（[更新日志](../../CHANGELOG.md)）用买家的语言做市场检查，给出结论并生成排行榜。每个结论都会列出计入的竞争对手，附链接、价格和使用情况。地区包：global、美国、英国和欧盟、中东北非。进行中：拉丁美洲、印度、东南亚和非洲的地区包。下一步是深度验证阶段，涵盖需求证据和付费意愿。之后是真实世界测试阶段，通过标准会在测试前写好。
+**v0.4.0**（[更新日志](../../CHANGELOG.md)）用买家的语言做市场检查，给出结论并生成排行榜。每个结论都会列出计入的竞争对手，附链接、价格和使用情况。八个地区包：global、美国、英国和欧盟、中东北非、拉丁美洲、印度、东南亚和非洲。下一步是深度验证阶段，涵盖需求证据和付费意愿。之后是真实世界测试阶段，通过标准会在测试前写好。
 
 ## 致谢
 

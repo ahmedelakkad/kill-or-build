@@ -121,8 +121,12 @@ Eine globale Basis läuft immer. Regionspakete ergänzen lokale Sprachen, Suchfo
 | `us` | Vereinigte Staaten | en |
 | `uk-eu` | Großbritannien, Deutschland, Frankreich, Spanien, Italien, Niederlande, Irland, Schweden, Polen | en, de, fr, es |
 | `mena` | Golfstaaten (GCC), Ägypten, Jordanien | en, ar |
+| `latam` | Brasilien, Mexiko, Argentinien, Kolumbien, Chile, Peru | pt, es, en |
+| `india` | Indien | en, hi, hi-latn |
+| `sea` | Indonesien, Philippinen, Vietnam, Thailand, Malaysia | en, id, vi, th, ms, tl |
+| `africa` | Nigeria, Kenia, Südafrika | en, sw |
 
-Du brauchst eine andere Region? Frag einfach, zum Beispiel „prüf das in Brasilien“ oder `--regions br`. Der Agent folgt `references/regions/discovery.md` und entwirft in deinem Workspace ein Paket für diese Region. Du kannst den Entwurf prüfen und wiederverwenden. Gute Pakete sind als Pull Requests willkommen.
+Du brauchst eine andere Region? Frag einfach, zum Beispiel „prüf das in Japan“ oder `--regions jp`. Der Agent folgt `references/regions/discovery.md` und entwirft in deinem Workspace ein Paket für diese Region. Du kannst den Entwurf prüfen und wiederverwenden. Gute Pakete sind als Pull Requests willkommen.
 
 ## Was du bekommst
 
@@ -187,7 +191,7 @@ skills/kill-or-build/
   references/
     kill-check.md           Suchebenen, Flag-Definitionen, Regeln für die Einstiegsnische
     evidence-rules.md       was als Beleg zählt und wie man ihn erfasst
-    regions/                global, us, uk-eu, mena, _template, discovery
+    regions/                global, us, uk-eu, mena, latam, india, sea, africa, _template, discovery
 tests/test_kob.py           Tests der Urteilslogik
 examples/                   drei echte Durchläufe mit allen Dateien
 docs/INSTALL.md             Installationsanleitung für jeden Agenten
@@ -205,7 +209,7 @@ docs/USAGE.md               Nutzungsanleitung
 
 ## Status
 
-**v0.3.5** ([Changelog](../../CHANGELOG.md)) macht die Marktprüfung in den Sprachen der Käufer, das Urteil und das Leaderboard. Jedes Urteil listet die gezählten Konkurrenten mit Link, Preis und Nutzung. Regionspakete: global, USA, Großbritannien und EU, MENA. In Arbeit: Pakete für Lateinamerika, Indien, Südostasien und Afrika. Als Nächstes: eine Phase zur tieferen Validierung mit Nachfragebelegen und Zahlungsbereitschaft. Danach eine Testphase in der echten Welt, mit Erfolgskriterien, die vor dem Test feststehen.
+**v0.4.0** ([Changelog](../../CHANGELOG.md)) macht die Marktprüfung in den Sprachen der Käufer, das Urteil und das Leaderboard. Jedes Urteil listet die gezählten Konkurrenten mit Link, Preis und Nutzung. Acht Regionspakete: global, USA, Großbritannien und EU, MENA, Lateinamerika, Indien, Südostasien und Afrika. Als Nächstes: eine Phase zur tieferen Validierung mit Nachfragebelegen und Zahlungsbereitschaft. Danach eine Testphase in der echten Welt, mit Erfolgskriterien, die vor dem Test feststehen.
 
 ## Danksagung
 

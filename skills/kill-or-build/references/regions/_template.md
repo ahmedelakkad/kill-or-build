@@ -15,6 +15,9 @@ Per language: the local words for software/app/tool/platform, plus the local "be
 ## Local platforms to check for native features
 Local commerce, payments, accounting/ERP, messaging, HR, super-apps.
 
+## Access notes (tested <date> with a plain HTTP fetch)
+What loads, what is browser only (403, captcha, login, JavaScript-only, geo-blocked) and why, what was dropped, and which keyword search URLs work or return unrelated results. See `discovery.md` step 3.
+
 ## Sources by evidence type
 | Evidence type | Sources | How to query |
 |---|---|---|

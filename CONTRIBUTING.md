@@ -18,11 +18,11 @@ If you're unsure where to start, look at issues labelled [`good first issue`](ht
 
 A region pack tells the agent which languages buyers search in and where to find local evidence: tenders, job boards, marketplaces, funding news, reviews and registries. A good pack is what makes a verdict for that market trustworthy.
 
-1. Copy `skills/kill-or-build/references/regions/_template.md` to `skills/kill-or-build/references/regions/<code>.md`. Use a short lowercase code, for example `latam`, `india` or `sea`.
-2. Fill in every section with sources **you have opened yourself**. Every URL must load.
+1. Copy `skills/kill-or-build/references/regions/_template.md` to `skills/kill-or-build/references/regions/<code>.md`. Use a short lowercase code, for example `japan`, `turkey` or `pk`. Check the shipped packs first: improving `latam`, `india`, `sea` or `africa` for your country is just as useful.
+2. Fill in every section with sources **you have opened yourself**. Every URL must load real content, not a login page, a redirect to another country's site or an empty JavaScript shell. Write what you found in `## Access notes`.
 3. Mark sources that need a login, or that block plain fetches, as `browser only`.
 4. Keep `status: draft` unless you have used the pack on at least one real idea.
-5. Add the pack to the regions table in `README.md` and `docs/USAGE.md`.
+5. Add the pack to the regions table and the `regions/` line of the file tree in `README.md` and every translation in `docs/readme/` (copy the English row if you can't translate it), and to the table in `docs/USAGE.md`. `tests/test_release.py` checks this.
 6. Open a pull request. Say which country you know it from and which sources you checked.
 
 `references/regions/discovery.md` is the procedure an agent follows to draft a pack for a new region. It's a good checklist for humans too.
