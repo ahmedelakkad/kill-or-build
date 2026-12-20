@@ -1,8 +1,27 @@
+<div align="center">
+
+<img src="docs/assets/logo.svg" alt="kill-or-build logo: a red cross for kill and a green tick for build" width="140">
+
 # kill-or-build
 
 **Kill saturated business ideas fast. Rank the survivors.**
 
-kill-or-build is an agent skill that checks whether a business idea is already taken, using evidence only. Give your AI agent one idea or twenty. It searches the market the way a local would and records every rival with a link. Then a small Python script computes the verdict. Most ideas die here, and that's the point. The few that survive go to the top of a leaderboard and earn your time.
+Give your AI agent one idea or twenty. It checks who already sells it, in the buyer's own language,<br />
+records every rival with a link, and lets a script, not the AI, decide what dies.
+
+[![GitHub stars](https://img.shields.io/github/stars/ahmedelakkad/kill-or-build?style=flat-square&logo=github)](https://github.com/ahmedelakkad/kill-or-build/stargazers)
+[![Tests](https://img.shields.io/github/actions/workflow/status/ahmedelakkad/kill-or-build/tests.yml?branch=main&style=flat-square&label=tests)](https://github.com/ahmedelakkad/kill-or-build/actions/workflows/tests.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](LICENSE)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776ab?style=flat-square&logo=python&logoColor=white)](docs/INSTALL.md#before-you-start)
+[![skills.sh](https://skills.sh/b/ahmedelakkad/kill-or-build?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
+
+<sub>**English** · [简体中文](docs/readme/README_zh.md) · [日本語](docs/readme/README_ja.md) · [한국어](docs/readme/README_ko.md) · [Español](docs/readme/README_es.md) · [Português (Brasil)](docs/readme/README_pt-BR.md) · [Français](docs/readme/README_fr.md) · [Deutsch](docs/readme/README_de.md) · [Русский](docs/readme/README_ru.md) · [Türkçe](docs/readme/README_tr.md) · [العربية](docs/readme/README_ar.md) · [Bahasa Indonesia](docs/readme/README_id.md) · [हिन्दी](docs/readme/README_hi.md)</sub>
+
+<a href="docs/INSTALL.md"><img alt="Get started" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="docs/USAGE.md"><img alt="Usage guide" src="https://img.shields.io/badge/Usage%20guide-30A46C?style=for-the-badge" height="40"></a>
+
+</div>
+
+kill-or-build is an agent skill that checks whether a business idea is already taken, using evidence only. It searches the market the way a local would and records every rival with a link. Then a small Python script computes the verdict. Most ideas die here, and that's the point. The few that survive go to the top of a leaderboard and earn your time.
 
 It works with Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot and any other agent that can read a `SKILL.md`, search the web and run Python.
 
@@ -16,8 +35,7 @@ Then ask your agent:
 kill-or-build: invoice chasing for UK freelancers
 ```
 
-- [Install guide](docs/INSTALL.md): every supported agent, manual installs, updating and removing.
-- [Usage guide](docs/USAGE.md): first run, reading verdicts, region packs, the CLI and the file formats.
+New here? The [install guide](docs/INSTALL.md) covers every supported agent, and the [usage guide](docs/USAGE.md) explains how to read the results.
 
 ---
 
@@ -170,6 +188,7 @@ docs/USAGE.md               usage guide
 
 - **Region packs** are the most useful contribution. Copy `references/regions/_template.md` and fill it with local sources you've checked yourself; every URL must load. Mark sources that need a login, or that block plain fetches, as `browser only`. Then open a PR.
 - **Changes to the verdict logic** need a test in `tests/test_kob.py`. Run the suite from the repo root with `python3 -m unittest discover -s tests`.
+- **Translations:** the English README is the source. Translations live in `docs/readme/` and can lag behind it. Fixes and new languages are welcome. Keep commands, code blocks and links unchanged, because `tests/test_readme_translations.py` checks them.
 - **Bug reports** help most when they include the idea folder (`searches.csv`, `evidence.csv`, `check.json`, `verdict.json`). Remove anything private first.
 
 ## Status

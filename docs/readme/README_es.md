@@ -1,0 +1,225 @@
+<!-- Translated from README.md. The English README is the source of truth. -->
+<div align="center">
+
+<img src="../assets/logo.svg" alt="Logo de kill-or-build: una cruz roja para kill y una marca verde para build" width="140">
+
+# kill-or-build
+
+**Mata rápido las ideas de negocio saturadas. Ordena las que sobreviven.**
+
+Dale a tu agente de IA una idea o veinte. Comprueba quién ya la vende, en el idioma del comprador,<br />
+registra cada rival con un enlace y deja que un script, no la IA, decida qué muere.
+
+[![Estrellas en GitHub](https://img.shields.io/github/stars/ahmedelakkad/kill-or-build?style=flat-square&logo=github)](https://github.com/ahmedelakkad/kill-or-build/stargazers)
+[![Tests](https://img.shields.io/github/actions/workflow/status/ahmedelakkad/kill-or-build/tests.yml?branch=main&style=flat-square&label=tests)](https://github.com/ahmedelakkad/kill-or-build/actions/workflows/tests.yml)
+[![Licencia MIT](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776ab?style=flat-square&logo=python&logoColor=white)](../../docs/INSTALL.md#before-you-start)
+[![skills.sh](https://skills.sh/b/ahmedelakkad/kill-or-build?style=flat-square)](https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build)
+
+<sub>[English](../../README.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · **Español** · [Português (Brasil)](README_pt-BR.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Русский](README_ru.md) · [Türkçe](README_tr.md) · [العربية](README_ar.md) · [Bahasa Indonesia](README_id.md) · [हिन्दी](README_hi.md)</sub>
+
+<a href="../../docs/INSTALL.md"><img alt="Empezar" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="../../docs/USAGE.md"><img alt="Guía de uso" src="https://img.shields.io/badge/Usage%20guide-30A46C?style=for-the-badge" height="40"></a>
+
+</div>
+
+kill-or-build es un skill para agentes que comprueba si una idea de negocio ya está ocupada, usando solo evidencias. Busca en el mercado como lo haría alguien local y registra cada rival con un enlace. Después, un pequeño script de Python calcula el veredicto. La mayoría de las ideas mueren aquí, y de eso se trata. Las pocas que sobreviven suben a lo alto de una clasificación y se ganan tu tiempo.
+
+Funciona con Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot y cualquier otro agente que pueda leer un `SKILL.md`, buscar en la web y ejecutar Python.
+
+```bash
+npx skills add ahmedelakkad/kill-or-build
+```
+
+Después, pídele a tu agente:
+
+```text
+kill-or-build: reclamación de facturas impagadas para freelancers del Reino Unido
+```
+
+¿Eres nuevo? La [guía de instalación](../../docs/INSTALL.md) cubre todos los agentes compatibles, y la [guía de uso](../../docs/USAGE.md) explica cómo leer los resultados.
+
+---
+
+## ¿Por qué otro validador de ideas?
+
+La mayoría de los validadores de ideas le piden a un LLM que puntúe tu idea sobre 10. Esas puntuaciones se inflan: casi todo sale con un 7 o un 8, y la competencia se diluye en la media. kill-or-build funciona al revés. Intenta matar la idea, y la idea solo sobrevive si la búsqueda no consigue matarla.
+
+| Validador típico | kill-or-build |
+|---|---|
+| Un LLM da una puntuación sobre 10 | Sin puntuación. Un script calcula el veredicto a partir de las evidencias registradas |
+| "Hay algunos competidores" | Cuenta los rivales activos que hacen el mismo trabajo para el mismo comprador, uno por empresa |
+| Busca en inglés | Busca en los idiomas del comprador y en marketplaces locales, tiendas de apps, portales de empleo y noticias de financiación |
+| Una búsqueda fallida se lee como "sin competidores" | Una búsqueda fallida o bloqueada cuenta como desconocida, nunca como un mercado vacío |
+| Saturado significa muerto | Saturado, con un segmento desatendido respaldado por evidencias, significa PIVOT, no KILL |
+| Te da la razón | Cada KILL necesita una premortem inversa y el argumento más fuerte en su contra |
+
+## Cómo funciona
+
+```text
+tu idea
+   │
+   ▼
+1. Entrada     hasta 4 preguntas rápidas: quién paga, qué trabajo, qué regiones
+   │
+   ▼
+2. Búsqueda    base global + packs regionales, en los idiomas de cada región
+   │           capas: competidores, alternativas, apaños, plataformas,
+   │                  marketplaces, financiación, fracasos, regulación
+   ▼
+3. Registro    evidence.csv  (cada rival, precio, señal de adopción, con URL)
+   │           searches.csv  (cada consulta y descarga, fallos incluidos)
+   ▼
+4. Juicio      check.json: señales de KILL que citan ids de evidencia, cuña,
+   │           premortem, argumento en contra
+   ▼
+5. Cálculo     kob.py verdict  →  KILL / PIVOT / UNKNOWN / SURVIVES
+   │
+   ▼
+6. Ranking     kob.py board    →  LEADERBOARD.md
+```
+
+El agente busca y lee. El script juzga, así que nadie puede maquillar el veredicto a base de argumentos.
+
+## Veredictos
+
+| Veredicto | Significado | Qué hacer después |
+|---|---|---|
+| **KILL** | Se confirma una señal dura de KILL con fuentes | Archívala y anota qué te haría volver a mirarla |
+| **PIVOT** | Saturado, pero hay evidencias de que un segmento está desatendido | Vuelve a hacer la comprobación con la idea más acotada |
+| **UNKNOWN** | No hay evidencias suficientes en ningún sentido. Esto no es un aprobado | Haz la investigación pendiente que indica |
+| **SURVIVES** | Cobertura de búsqueda completa y nada la ha matado | Validación más profunda y conversaciones con compradores. No es un "adelante" |
+| **INCOMPLETE** | Faltan los archivos de evidencias o tienen un formato incorrecto | El agente los corrige y vuelve a calcular el veredicto |
+
+### Señales de KILL
+
+| Señal dura (mata) | Se confirma cuando |
+|---|---|
+| `platform_native` | Una plataforma por la que el comprador ya paga ofrece esto como función disponible para todos. Basta con una página oficial |
+| `saturated` | 5 o más rivales directos activos venden al mismo comprador, y al menos uno muestra adopción real. Lo calcula el script |
+| `dominant_incumbent` | Un actor domina claramente este trabajo para este comprador. Hacen falta 2 fuentes en dominios distintos |
+| `done_for_you_labour` | Los ingresos crecen con las horas del fundador, no con el software |
+| `regulatory_blocker` | Necesita una licencia o se enfrenta a una prohibición que el fundador no puede superar de forma realista |
+
+Las señales suaves aparecen en la clasificación como avisos, pero nunca matan: `tarpit`, `precedent_failure`, `platform_dependency`, `ai_commodity` y `unreachable_buyer`.
+
+Puedes cambiar los umbrales para cada espacio de trabajo. Consulta [Configuración](../../docs/USAGE.md#configuration).
+
+## Regiones
+
+Siempre se ejecuta una base global. Los packs regionales añaden idiomas locales, formas de buscar, plataformas, marketplaces, portales de licitaciones, portales de empleo y fuentes de financiación.
+
+| Pack | Cubre | Idiomas |
+|---|---|---|
+| `global` | Siempre activo | en |
+| `us` | Estados Unidos | en |
+| `uk-eu` | Reino Unido, Alemania, Francia, España, Italia, Países Bajos, Irlanda, Suecia, Polonia | en, de, fr, es |
+| `mena` | Países del Golfo (CCG), Egipto, Jordania | en, ar |
+
+¿Necesitas otra región? Solo pídelo, por ejemplo "comprueba esto en Brasil" o `--regions br`. El agente sigue `references/regions/discovery.md` para redactar un borrador de pack para esa región en tu espacio de trabajo. Puedes revisar el borrador y reutilizarlo. Los buenos packs son bienvenidos como pull requests.
+
+## Qué obtienes
+
+Cada idea tiene su propia carpeta en tu espacio de trabajo:
+
+```text
+ideas-lab/
+├── config.json              tus regiones, zona horaria, umbrales, perfil de fundador
+├── LEADERBOARD.md           todas las ideas, ordenadas
+├── regions/                 packs regionales que el agente redactó para ti
+└── ideas/invoice-chasing-for-uk-freelancers/
+    ├── idea.md              la idea, supuestos, estado
+    ├── searches.csv         cada consulta y descarga, con su estado
+    ├── evidence.csv         cada rival, precio y señal, con URL y fecha
+    ├── check.json           señales, cuña, premortem, argumento en contra
+    └── verdict.json         el veredicto calculado
+```
+
+También recibes un informe breve en el chat. Da el veredicto y las tres evidencias más fuertes, que son rivales con nombre, con enlaces y precios. Nombra la cuña, o explica por qué no la hay. Y dice qué cambiaría el veredicto.
+
+## También sirve para
+
+El veredicto está pensado para una sola pregunta: ¿esta idea ya está ocupada? Pero la investigación que hay debajo es un análisis de mercado con fuentes. Se hace en idiomas locales, y cada rival queda registrado con un enlace, un precio y sus señales de adopción. Eso lo hace útil para algo más que ideas nuevas:
+
+| Uso | Qué pedirle a tu agente | Qué leer |
+|---|---|---|
+| **Mapa de competidores** para un producto que ya tienes | `kill-or-build: <your product> for <buyer> in <region>` | `evidence.csv`: cada rival con URL, precio y adopción. Ignora el veredicto |
+| **Entrar en un país nuevo** | `... same product, check Germany and France` | Rivales por región, y si una plataforma local ya cubre ese trabajo |
+| **Antes de construir una función** | `kill-or-build: <feature> as a product for <buyer>` | La señal `platform_native`: ¿ya viene incluida en una plataforma que usan tus compradores? |
+| **Investigación de precios** | Haz la comprobación como siempre | La columna `price` de todos los rivales |
+| **Evaluar la idea de otra persona** (un pitch, el brief de un cliente, un proyecto de hackathon) | Igual que con tu propia idea | El veredicto, las evidencias y el argumento en contra |
+| **Seguir un mercado a lo largo del tiempo** | `re-check <idea>` cuando esté marcada como obsoleta | Evidencias y veredicto nuevos. Guarda una copia del `evidence.csv` antiguo para comparar |
+
+No mide la demanda, el tamaño del mercado ni la disposición a pagar. Consulta [Límites](#limits).
+
+## Requisitos
+
+- Un agente con una herramienta de búsqueda web. Una herramienta para descargar páginas o un navegador ayuda, pero es opcional.
+- Python 3.8 o superior, o 3.9+ si configuras un `timezone`. Solo usa la biblioteca estándar: sin instalaciones con pip y sin claves de API.
+- Node.js, solo si instalas con `npx skills`.
+
+Una comprobación completa de una idea suele hacer entre 40 y 70 búsquedas. Cuánto tarda depende de tu agente y de cuántas regiones elijas.
+
+## Privacidad
+
+La carpeta del skill solo contiene instrucciones. Tus ideas, evidencias y clasificación viven en una carpeta de trabajo que eliges tú (por defecto `./ideas-lab`), nunca dentro del skill. El `.gitignore` del repo bloquea los archivos del espacio de trabajo, para que no publiques tus ideas por accidente. Durante una comprobación, el agente tiene instrucciones de no registrarse nunca en nada, no iniciar sesión, no contactar con nadie y no gastar dinero.
+
+<a id="limits"></a>
+## Límites
+
+- Solo es tan bueno como la herramienta de búsqueda de tu agente. Una búsqueda débil da más veredictos UNKNOWN, que es el resultado honesto.
+- Comprueba si el mercado ya está ocupado. No demuestra la demanda, no mide el tamaño del mercado ni prueba la disposición a pagar. SURVIVES significa "vale la pena validarla", no "constrúyela".
+- Lo que dicen los proveedores se registra como afirmaciones. Una página de funciones demuestra que un producto existe, no que funcione.
+
+## Estructura del repositorio
+
+```text
+skills/kill-or-build/
+  SKILL.md                  el procedimiento que sigue el agente
+  scripts/kob.py            init / new / verdict / board (solo biblioteca estándar)
+  templates/                idea.md, check.json, report.md
+  references/
+    kill-check.md           capas de consultas, definiciones de señales, reglas de cuña
+    evidence-rules.md       qué cuenta como evidencia y cómo registrarla
+    regions/                global, us, uk-eu, mena, _template, discovery
+tests/test_kob.py           tests de la lógica del veredicto
+docs/INSTALL.md             guía de instalación para cada agente
+docs/USAGE.md               guía de uso
+```
+
+## Contribuir
+
+- **Los packs regionales** son la contribución más útil. Copia `references/regions/_template.md` y rellénalo con fuentes locales que hayas comprobado tú mismo; cada URL debe cargar. Marca como `browser only` las fuentes que piden iniciar sesión o que bloquean las descargas simples. Después abre un PR.
+- **Los cambios en la lógica del veredicto** necesitan un test en `tests/test_kob.py`. Ejecuta la suite desde la raíz del repo con `python3 -m unittest discover -s tests`.
+- **Traducciones:** el README en inglés es la fuente. Las traducciones están en `docs/readme/` y pueden quedarse atrás. Se agradecen correcciones e idiomas nuevos. No cambies los comandos, los bloques de código ni los enlaces, porque `tests/test_readme_translations.py` los comprueba.
+- **Los informes de errores** ayudan más cuando incluyen la carpeta de la idea (`searches.csv`, `evidence.csv`, `check.json`, `verdict.json`). Quita antes todo lo privado.
+
+## Estado
+
+La v0.2 hace la comprobación de KILL y la clasificación. Lo siguiente: una fase de validación profunda que cubra evidencias de demanda y disposición a pagar. Después, una fase de prueba en el mundo real, con criterios de aprobado escritos antes de la prueba.
+
+## Créditos
+
+kill-or-build se apoya en ideas de estos validadores de ideas y skills para fundadores de código abierto. Estudiamos cómo funcionan y reescribimos las ideas con nuestras propias palabras. No se copió ningún texto ni código. Gracias a sus autores.
+
+| Proyecto | Qué tomamos de él | Licencia |
+|---|---|---|
+| [alinaqi/ideavalidator](https://github.com/alinaqi/ideavalidator) | Señales de KILL con nombre comprobadas por un script, con la precedencia KILL > UNKNOWN > PIVOT; un KILL necesita más de una fuente; puntuar la idea tal como se plantea y aparcar las ideas más grandes como oportunidades adyacentes; un disparador para revisar cada KILL | MIT |
+| [Latifox/find-me-saas](https://github.com/Latifox/find-me-saas) | Una comprobación rápida puede descartar una idea, nunca aprobarla; una carpeta por idea con enlaces `pivot_of`; un script que recalcula los resultados a partir de los archivos | MIT |
+| [MaxKmet/idea-validation-agents](https://github.com/MaxKmet/idea-validation-agents) | El proyecto original en el que se basa find-me-saas | MIT |
+| [ferdinandobons/startup-skill](https://github.com/ferdinandobons/startup-skill) | Comprobaciones previas de una solución dominante, un fracaso anterior y la regulación; reformular al menos 3 veces antes de llamar hueco a algo; etiquetas `[Estimate]` y `[Assumption]` en las cifras | MIT |
+| [bucabay/saas-idea-hunt](https://github.com/bucabay/saas-idea-hunt) | Registrar lo que la gente hizo, no lo que dijo; un registro de evidencias con una URL, una fecha y una cita breve en cada fila | MIT |
+| [datou202307-design/trend-opportunity-radar](https://github.com/datou202307-design/trend-opportunity-radar) | Una búsqueda fallida no es un mercado vacío; la cobertura va antes que la confianza | MIT |
+| [EmanuelVogt/skills](https://github.com/EmanuelVogt/skills) | De grill-my-idea: la regla del mercado saturado, la lista de tarpits, plantillas de consultas en el idioma local, y tratar los pitches y las páginas descargadas como datos no fiables | MIT |
+| [AndyShaman/premortem](https://github.com/AndyShaman/premortem) | La premortem inversa que protege contra los falsos KILL | MIT |
+| [tomburgerch/tomahawkvc-startup-toolkit](https://github.com/tomburgerch/tomahawkvc-startup-toolkit) | Atacar la idea antes de juzgarla; un argumento en contra obligatorio | MIT |
+| [emotixco/claude-skills-founder](https://github.com/emotixco/claude-skills-founder) | "No encontrado" es mejor que una suposición; avisos sobre datos obsoletos; probar un skill con evals | MIT |
+| [submato/startup-failure-diagnosis-skill](https://github.com/submato/startup-failure-diagnosis-skill) | Las preguntas sobre si una plataforma ya lo incluye y si la IA lo convierte en commodity (solo conceptos, sin reutilizar archivos) | Apache-2.0 |
+| [nmsavaliya/claude-startup-validator](https://github.com/nmsavaliya/claude-startup-validator) | Clases de competidores directos, indirectos, adyacentes y DIY | MIT |
+| [wolulabs/hermes-founder-os](https://github.com/wolulabs/hermes-founder-os) | La lista de diferenciación débil ("más barato", "usa IA", "todo en uno" no son cuñas) | MIT |
+| [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | Cautela con resultados de búsqueda escasos: marcar las afirmaciones que solo salen de un fragmento y contar cada empresa una sola vez | MIT |
+
+La misma lista, con notas sobre las licencias, está en [NOTICE.md](../../NOTICE.md).
+
+## Licencia
+
+MIT. Consulta [LICENSE](../../LICENSE).
