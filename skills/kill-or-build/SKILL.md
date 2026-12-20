@@ -4,7 +4,7 @@ description: "Use when deciding whether a business or product idea is worth purs
 license: MIT
 compatibility: Needs a web search tool and Python 3.8+ (standard library only). Works on Linux, macOS and Windows.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
   author: kill-or-build contributors
   tags: startups, idea-validation, market-research, competitors, saturation
 ---
@@ -78,7 +78,7 @@ In a batch, collect every idea's questions first, ask once, then run them all wi
 Done when: every idea has a folder with `idea.md` filled in, including `buyer`. The script returns INCOMPLETE without a buyer.
 
 ### 3. Load the region packs
-`references/regions/global.md` is always loaded. Then load the pack for each region code. Shipped packs are in `references/regions/`; the user's own drafts are in `<workspace>/regions/`.
+`references/regions/global.md` is always loaded. Then load the pack for each region code. Shipped packs are the `<code>.md` files next to `global.md` (for example `references/regions/mena.md`); the user's own drafts are in `<workspace>/regions/`.
 
 If a region has no pack, follow `references/regions/discovery.md` and save the draft to `<workspace>/regions/<code>.md`.
 Done when: every region on the idea resolves to a pack file.
