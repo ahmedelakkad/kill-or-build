@@ -4,7 +4,7 @@ description: "Use when deciding whether a business or product idea is worth purs
 license: MIT
 compatibility: Needs a web search tool and Python 3.8+ (standard library only). Works on Linux, macOS and Windows.
 metadata:
-  version: "0.3.4"
+  version: "0.3.5"
   author: kill-or-build contributors
   tags: startups, idea-validation, market-research, competitor-analysis, market-gaps
 ---
@@ -110,7 +110,7 @@ Run the verdict only after `evidence.csv`, `searches.csv` and `check.json` are a
 
 Run `kob.py verdict <workspace>/ideas/<slug>`. If it says `INCOMPLETE` (exit code 2), fix the listed errors and run it again. Every other verdict exits 0, including UNKNOWN. It also writes the verdict into `idea.md` `status`. Read its `notes` too: they flag rivals with an unknown stage, rivals seen only in snippets, adoption that only the vendor claims, close calls and kills decided before full coverage. Then run `kob.py board <workspace>` to rebuild `LEADERBOARD.md`. If several runs share the workspace at once, skip `board` and run it once when they have all finished.
 
-Reply with a short table using `templates/report.md`: idea, verdict, the 3 strongest pieces of evidence (named rivals with links and prices), the wedge or the no-wedge reason, and what would change the verdict.
+Reply with a short table using `templates/report.md`: idea, verdict, the 3 strongest pieces of evidence (named rivals with links and prices), the wedge or the no-wedge reason, and what would change the verdict. Take rival names, links, prices and adoption from `direct_rivals` in `verdict.json`. Prefer rivals with `adoption_counts: true`.
 Done when: every idea has `verdict.json` and the leaderboard is rebuilt.
 
 ## Verdicts (computed by `scripts/kob.py`)

@@ -223,7 +223,7 @@ Required layers:
 
 **`check.json`** holds the ten flags (`status` + `evidence` ids + `note`), the `wedge` (segment, evidence, why_unserved), `classification_rule`, `premortem` and `dissent`. A wedge only counts if it cites a gap signal: a search marked `empty_verified`, a `demand` row, or a `review` row that quotes the specific complaint.
 
-**`verdict.json`** is the script's output. Don't edit it, because the next run overwrites it.
+**`verdict.json`** is the script's output. Don't edit it, because the next run overwrites it. Its `direct_rivals` list has one entry per counted rival: `name`, `url`, `price`, `scale`, `adoption_counts` (whether its adoption came from an independent source) and the `evidence_ids` used. Price and adoption are taken from any row for the same company when the rival's own row leaves them empty.
 
 ## Habits that keep verdicts honest
 

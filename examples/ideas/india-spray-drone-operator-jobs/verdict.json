@@ -18,6 +18,48 @@
     "Drocon Bharat",
     "GullySystem"
   ],
+  "direct_rivals": [
+    {
+      "name": "BhuMeet",
+      "url": "https://bhumeet.app/dsp/",
+      "price": "free up to 3 drones",
+      "scale": "Bhumeet DSP app 500+ downloads (E2); PDRL raised $1.96M over 9 seed rounds (E3)",
+      "adoption_counts": true,
+      "evidence_ids": [
+        "E1"
+      ]
+    },
+    {
+      "name": "MatruOS",
+      "url": "https://matruos.com/industries/farming-and-dairy/drone-service-operator",
+      "price": "From ₹1,999/mo incl GST",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E6"
+      ]
+    },
+    {
+      "name": "Drocon Bharat",
+      "url": "https://droconbharat.com/dcb-os.html",
+      "price": "Custom pricing (Starter for individual operators)",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E7"
+      ]
+    },
+    {
+      "name": "GullySystem",
+      "url": "https://www.gullysystem.com/product/agri-drone-operator-management-software",
+      "price": "Quote-based (no rate card)",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E8"
+      ]
+    }
+  ],
   "prelaunch_rivals": [
     "Skylark Drones"
   ],

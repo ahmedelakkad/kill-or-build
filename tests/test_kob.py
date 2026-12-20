@@ -464,6 +464,41 @@ class VerdictTests(Base):
         self.assertEqual(kob.slugify("Short idea"), "short-idea")
         self.assertEqual(kob.slugify("x" * 80), "x" * 60)
 
+    def test_direct_rivals_pull_price_and_adoption_from_other_rows(self):
+        d = self.idea()
+        self.add_evidence(d, [
+            # A: direct row has no price or scale; both are on other rows for the same company.
+            {"id": "E1", "kind": "direct", "company": "Acme", "name": "Acme homepage",
+             "url": "https://acme.com", "source_type": "official"},
+            {"id": "E2", "kind": "other", "company": "Acme", "name": "Acme pricing",
+             "url": "https://acme.com/pricing", "source_type": "official", "price": "$29/mo"},
+            {"id": "E3", "kind": "funding", "company": "Acme", "name": "Acme raises seed",
+             "url": "https://news.example.com/acme", "source_type": "news", "scale": "$2M seed"},
+            # B: adoption only in its own marketing, so it is shown but does not count.
+            {"id": "E4", "kind": "direct", "company": "Beta", "name": "Beta",
+             "url": "https://beta.io", "source_type": "vendor_claim", "price": "free",
+             "scale": "10,000 users"},
+            # C: zero adoption is not adoption.
+            {"id": "E5", "kind": "direct", "company": "Gamma", "name": "Gamma",
+             "url": "https://gamma.app", "source_type": "marketplace", "scale": "0 ratings"},
+        ])
+        self.cover_global(d)
+        self.set_check(d)
+        r = kob.compute(d, self.ws)
+        rivals = {x["name"]: x for x in r["direct_rivals"]}
+        self.assertEqual(list(rivals), ["Acme", "Beta", "Gamma"])
+        self.assertEqual(rivals["Acme"], {"name": "Acme", "url": "https://acme.com", "price": "$29/mo",
+                                          "scale": "$2M seed", "adoption_counts": True,
+                                          "evidence_ids": ["E1", "E2", "E3"]})
+        self.assertEqual((rivals["Beta"]["price"], rivals["Beta"]["scale"]), ("free", "10,000 users"))
+        self.assertFalse(rivals["Beta"]["adoption_counts"])
+        self.assertEqual(rivals["Beta"]["evidence_ids"], ["E4"])
+        self.assertEqual((rivals["Gamma"]["scale"], rivals["Gamma"]["adoption_counts"]), ("", False))
+        self.assertEqual(r["direct_names"], ["Acme", "Beta", "Gamma"])
+        code, out = run(["verdict", str(d), "--workspace", str(self.ws), "--check"])
+        self.assertIn('"direct_rivals"', out)
+        self.assertIn('"$29/mo"', out)
+
 
 class BoardTests(Base):
     def test_board_orders_by_tier_then_rivals(self):

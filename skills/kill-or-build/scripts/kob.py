@@ -266,6 +266,33 @@ def compute(idea_dir, ws=None, today=None):
             traction_ids.setdefault(key, row.get("id"))
     vendor_only -= set(traction_ids)
     traction = [direct[k] for k in traction_ids]
+    # One entry per counted rival for the report. Price and adoption are often on another row
+    # for the same company (a review, a store listing, a funding row), so fall back to those.
+    by_key = {}
+    for row in evidence:
+        key = norm(row.get("company")) or domain_of(row.get("url", ""))
+        if key in direct:
+            by_key.setdefault(key, []).append(row)
+    direct_rivals = []
+    for key, row in direct.items():
+        same = by_key.get(key, [row])
+        price_row = row if (row.get("price") or "").strip() else next(
+            (r for r in same if (r.get("price") or "").strip()), None)
+        if key in traction_ids:
+            scale_row = next(r for r in same if r.get("id") == traction_ids[key])
+        elif real_scale(row):
+            scale_row = row
+        else:
+            scale_row = next((r for r in same if real_scale(r)), None)
+        used = [r.get("id", "") for r in (row, price_row, scale_row) if r is not None]
+        direct_rivals.append({
+            "name": label(row),
+            "url": row.get("url", ""),
+            "price": price_row["price"].strip() if price_row else "",
+            "scale": scale_row["scale"].strip() if scale_row else "",
+            "adoption_counts": key in traction_ids,
+            "evidence_ids": [i for n, i in enumerate(used) if i and i not in used[:n]],
+        })
     if vendor_only:
         notes.append(f"{len(vendor_only)} rival(s) show adoption only in their own marketing, which does not count: "
                      f"{', '.join(sorted(label(direct[k]) for k in vendor_only))}. "
@@ -403,6 +430,7 @@ def compute(idea_dir, ws=None, today=None):
         "direct_same_buyer": len(direct),
         "direct_with_traction": len(traction),
         "direct_names": [label(r) for r in direct.values()],
+        "direct_rivals": direct_rivals,
         "prelaunch_rivals": prelaunch,
         "platform_native": platform_native,
         "platform_overlap": platform_overlap,

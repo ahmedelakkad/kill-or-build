@@ -28,6 +28,128 @@
     "Landlord Checkmate",
     "LetCompliance"
   ],
+  "direct_rivals": [
+    {
+      "name": "Landlord Studio",
+      "url": "https://www.landlordstudio.com/uk/features/landlord-compliance",
+      "price": "free up to 3 properties",
+      "scale": "181 ratings 4.3 UK App Store; \"80,000+ independent landlords\" (vendor claim)",
+      "adoption_counts": true,
+      "evidence_ids": [
+        "E1"
+      ]
+    },
+    {
+      "name": "August",
+      "url": "https://www.augustapp.com/features/compliance",
+      "price": "free up to 2 tenancies",
+      "scale": "54 ratings 4.4 UK App Store; Seed $2.6M Jul 2023 (E21)",
+      "adoption_counts": true,
+      "evidence_ids": [
+        "E4"
+      ]
+    },
+    {
+      "name": "TenancyVault",
+      "url": "https://tenancy-vault.co.uk/product/renters-rights-act",
+      "price": "Free for one property; Solo paid",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E7"
+      ]
+    },
+    {
+      "name": "ComplyWithMe",
+      "url": "https://complywithme.co/landlord",
+      "price": "£79/yr or £9.99/mo; free to start",
+      "scale": "2 ratings 5.0 UK App Store",
+      "adoption_counts": true,
+      "evidence_ids": [
+        "E8"
+      ]
+    },
+    {
+      "name": "Letavo",
+      "url": "https://letavo.co.uk/",
+      "price": "Free for first property",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E9"
+      ]
+    },
+    {
+      "name": "The Landlord Association (TLA)",
+      "url": "https://landlordassociation.org.uk/renters-rights-compliance-software",
+      "price": "from £149/yr",
+      "scale": "\"86,000+ landlords, agents and tenants\" (vendor claim)",
+      "adoption_counts": true,
+      "evidence_ids": [
+        "E10"
+      ]
+    },
+    {
+      "name": "LetReady",
+      "url": "https://getletready.co.uk/",
+      "price": "Starter £4.99/mo; Portfolio £14.99/mo",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E11"
+      ]
+    },
+    {
+      "name": "HomeDash",
+      "url": "https://www.homedash.co.uk/features/stay-legal",
+      "price": "",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E12"
+      ]
+    },
+    {
+      "name": "Landlord Vision",
+      "url": "https://www.landlordvision.co.uk/compliance-property-management-software.html",
+      "price": "14-day free trial",
+      "scale": "100+ downloads Google Play",
+      "adoption_counts": true,
+      "evidence_ids": [
+        "E13"
+      ]
+    },
+    {
+      "name": "PropReady",
+      "url": "https://propready.co.uk/",
+      "price": "Starter £12.99/mo (1-3 properties)",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E15"
+      ]
+    },
+    {
+      "name": "Landlord Checkmate",
+      "url": "https://landlordcheckmate.co.uk/",
+      "price": "£24.99/yr (1 property); Pro £99.99/yr up to 5",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E16"
+      ]
+    },
+    {
+      "name": "LetCompliance",
+      "url": "https://letcompliance.com/landlord-compliance-software-uk",
+      "price": "from £7.99/mo",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E17"
+      ]
+    }
+  ],
   "prelaunch_rivals": [],
   "platform_native": [],
   "platform_overlap": [

@@ -28,6 +28,130 @@
     "Breww",
     "Foambyte"
   ],
+  "direct_rivals": [
+    {
+      "name": "BeerSales",
+      "url": "https://comunidade.beersales.com.br/site-solicitacao-de-apresentacao",
+      "price": "quote on request",
+      "scale": "800+ breweries/distributors (third-party article quoting company)",
+      "adoption_counts": true,
+      "evidence_ids": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "name": "BierHeld",
+      "url": "https://www.bierheld.com.br/",
+      "price": "not public (quote via support per E37)",
+      "scale": "\"Cervejarias e distribuidoras +400\", 23 states (vendor claim)",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E4"
+      ]
+    },
+    {
+      "name": "ArBrain",
+      "url": "https://mkt.arbrain.com.br/erp-cervejaria",
+      "price": "",
+      "scale": "\"+300 cervejarias atendidas em todo o Brasil · Desde 2018\" (vendor claim)",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E5"
+      ]
+    },
+    {
+      "name": "BrewControl",
+      "url": "https://www.brewcontrol.app.br/",
+      "price": "R$99/mo (Bar), R$129/mo (Cigano); 14-day trial",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E6"
+      ]
+    },
+    {
+      "name": "INEXSIS",
+      "url": "https://inexsis.com.br/beer",
+      "price": "demo only",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E7"
+      ]
+    },
+    {
+      "name": "BeerOps",
+      "url": "https://beerops.com.br/",
+      "price": "R$399/mo (annual plan)",
+      "scale": "\"3 cervejarias operando em produção\" (vendor claim)",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E8"
+      ]
+    },
+    {
+      "name": "Beer Mash",
+      "url": "https://beermash.com.br/",
+      "price": "no mandatory subscription",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E9"
+      ]
+    },
+    {
+      "name": "DIV KEG",
+      "url": "https://www.controle-de-barris.divtechdev.com.br/",
+      "price": "",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E10"
+      ]
+    },
+    {
+      "name": "CervejariaPro",
+      "url": "https://mjcr.com.br/cervejariapro/",
+      "price": "implantation plans (prices on page)",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E11"
+      ]
+    },
+    {
+      "name": "Pomum",
+      "url": "https://pomumrastreabilidade.com.br/segmentos/cervejarias",
+      "price": "demo",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E12"
+      ]
+    },
+    {
+      "name": "Breww",
+      "url": "https://breww.com/pt-br/",
+      "price": "USD, by hl/year; 30-day trial",
+      "scale": "\"mais de 800 cervejarias no mundo todo\" (vendor claim)",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E14",
+        "E15"
+      ]
+    },
+    {
+      "name": "Foambyte",
+      "url": "https://foambyte.com/pt-br/",
+      "price": "free plan; paid plans in USD",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E16"
+      ]
+    }
+  ],
   "prelaunch_rivals": [],
   "platform_native": [],
   "platform_overlap": [
