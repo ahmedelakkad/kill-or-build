@@ -205,7 +205,7 @@ docs/USAGE.md               Nutzungsanleitung
 
 ## Status
 
-v0.3 macht die Marktprüfung, das Urteil und das Leaderboard. Als Nächstes kommt eine Phase zur tieferen Validierung, die Belege für Nachfrage und Zahlungsbereitschaft abdeckt. Danach eine Phase mit Tests in der echten Welt, bei der die Kriterien zum Bestehen vor dem Test festgelegt werden.
+**v0.3.5** ([Changelog](../../CHANGELOG.md)) macht die Marktprüfung in den Sprachen der Käufer, das Urteil und das Leaderboard. Jedes Urteil listet die gezählten Konkurrenten mit Link, Preis und Nutzung. Regionspakete: global, USA, Großbritannien und EU, MENA. In Arbeit: Pakete für Lateinamerika, Indien, Südostasien und Afrika. Als Nächstes: eine Phase zur tieferen Validierung mit Nachfragebelegen und Zahlungsbereitschaft. Danach eine Testphase in der echten Welt, mit Erfolgskriterien, die vor dem Test feststehen.
 
 ## Danksagung
 

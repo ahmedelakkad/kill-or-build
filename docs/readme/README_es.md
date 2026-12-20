@@ -205,7 +205,7 @@ docs/USAGE.md               guía de uso
 
 ## Estado
 
-La v0.3 hace la comprobación del mercado, el veredicto y la clasificación. Lo siguiente: una fase de validación profunda que cubra evidencias de demanda y disposición a pagar. Después, una fase de prueba en el mundo real, con criterios de aprobado escritos antes de la prueba.
+La **v0.3.5** ([cambios](../../CHANGELOG.md)) hace la comprobación del mercado en los idiomas del comprador, el veredicto y la clasificación. Cada veredicto lista los rivales contados con enlace, precio y adopción. Paquetes de región: global, EE. UU., Reino Unido y UE, MENA. En curso: paquetes para América Latina, India, el Sudeste Asiático y África. Lo siguiente: una fase de validación profunda que cubre la evidencia de demanda y la disposición a pagar. Después, una fase de prueba en el mundo real, con criterios de éxito escritos antes de la prueba.
 
 ## Créditos
 

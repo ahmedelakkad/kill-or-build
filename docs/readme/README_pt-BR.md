@@ -205,7 +205,7 @@ docs/USAGE.md               guia de uso
 
 ## Status
 
-A v0.3 faz a verificação de mercado, o veredito e o ranking. Próximo passo: uma etapa de validação profunda, cobrindo evidências de demanda e disposição a pagar. Depois disso, uma etapa de teste no mundo real, com critérios de aprovação definidos antes do teste.
+A **v0.3.5** ([mudanças](../../CHANGELOG.md)) faz a verificação de mercado nos idiomas do comprador, o veredito e o ranking. Cada veredito lista os concorrentes contados com link, preço e adoção. Pacotes de região: global, EUA, Reino Unido e UE, MENA. Em andamento: pacotes para América Latina, Índia, Sudeste Asiático e África. Próximo passo: uma etapa de validação profunda, cobrindo evidências de demanda e disposição para pagar. Depois, uma etapa de teste no mundo real, com critérios de aprovação escritos antes do teste.
 
 ## Créditos
 

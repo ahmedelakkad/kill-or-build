@@ -67,6 +67,16 @@ python3 -m unittest discover -s tests
 - [ ] Docs updated if behaviour changed (`SKILL.md`, `docs/USAGE.md`, README).
 - [ ] No personal data, API keys or private idea folders in the diff.
 
+## Releasing (maintainers)
+
+Every version bump ships the same five things. `tests/test_release.py` fails until the first three agree.
+
+1. Bump `version` in `skills/kill-or-build/SKILL.md`.
+2. Add a `## x.y.z` entry at the top of `CHANGELOG.md`.
+3. Rewrite the Status line in `README.md` and every translation in `docs/readme/` so it says what this version does and what comes next. Change the words, not just the number.
+4. Push to `main` and wait for the tests to pass.
+5. Tag `vx.y.z` and publish a GitHub release with short notes.
+
 ## Ground rules
 
 Be kind and assume good faith. This project follows the [Code of Conduct](CODE_OF_CONDUCT.md). Security problems go through [SECURITY.md](SECURITY.md), not public issues.

@@ -203,7 +203,7 @@ docs/USAGE.md               usage guide
 
 ## Status
 
-v0.3 does the market check, the verdict and the leaderboard. Next: a deep-validation stage covering demand evidence and willingness to pay. After that, a real-world test stage, with pass bars written before the test.
+**v0.3.5** ([changelog](CHANGELOG.md)) does the market check in the buyer's languages, the verdict and the leaderboard. Each verdict lists the counted rivals with link, price and adoption. Region packs: global, US, UK and EU, MENA. In progress: packs for Latin America, India, Southeast Asia and Africa. Next: a deep-validation stage covering demand evidence and willingness to pay. After that, a real-world test stage, with pass bars written before the test.
 
 ## Credits
 

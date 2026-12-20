@@ -205,7 +205,7 @@ docs/USAGE.md               kullanım kılavuzu
 
 ## Durum
 
-v0.3, pazar kontrolünü, kararı ve sıralama tablosunu yapar. Sırada, talep kanıtını ve ödeme isteğini kapsayan bir derin doğrulama aşaması var. Ondan sonra, geçme kriterlerinin testten önce yazıldığı bir gerçek dünya testi aşaması gelecek.
+**v0.3.5** ([değişiklik günlüğü](../../CHANGELOG.md)), alıcının dillerinde pazar kontrolünü, kararı ve sıralama tablosunu yapar. Her karar, sayılan rakipleri bağlantı, fiyat ve kullanım kanıtıyla listeler. Bölge paketleri: global, ABD, Birleşik Krallık ve AB, MENA. Üzerinde çalışılanlar: Latin Amerika, Hindistan, Güneydoğu Asya ve Afrika paketleri. Sırada, talep kanıtını ve ödeme isteğini kapsayan bir derin doğrulama aşaması var. Ardından, başarı ölçütleri testten önce yazılan gerçek dünya test aşaması gelecek.
 
 ## Teşekkürler
 

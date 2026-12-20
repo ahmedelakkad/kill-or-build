@@ -205,7 +205,7 @@ docs/USAGE.md               panduan penggunaan
 
 ## Status
 
-v0.3 menjalankan pemeriksaan pasar, putusan, dan papan peringkat. Berikutnya: tahap validasi mendalam yang mencakup bukti permintaan dan kesediaan membayar. Setelah itu, tahap uji di dunia nyata, dengan batas lulus yang ditulis sebelum pengujian.
+**v0.3.5** ([catatan perubahan](../../CHANGELOG.md)) menjalankan pemeriksaan pasar dalam bahasa pembeli, putusan, dan papan peringkat. Setiap putusan mencantumkan pesaing yang dihitung beserta tautan, harga, dan bukti penggunaan. Paket wilayah: global, AS, Inggris dan UE, MENA. Sedang dikerjakan: paket untuk Amerika Latin, India, Asia Tenggara, dan Afrika. Berikutnya: tahap validasi mendalam yang mencakup bukti permintaan dan kesediaan membayar. Setelah itu, tahap uji di dunia nyata, dengan batas lulus yang ditulis sebelum uji.
 
 ## Kredit
 
