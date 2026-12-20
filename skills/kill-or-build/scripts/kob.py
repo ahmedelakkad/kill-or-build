@@ -7,8 +7,10 @@ Verdicts are computed from files, never typed by the model:
 Usage:
   python3 kob.py init    <workspace>
   python3 kob.py new     <workspace> --title "..." --regions global,us [--buyer "..."]
-  python3 kob.py verdict <workspace>/ideas/<slug>
+  python3 kob.py verdict <workspace>/ideas/<slug> [--check]   (--check = read-only progress check)
   python3 kob.py board   <workspace>
+
+Exit codes: 2 for INCOMPLETE, 0 for every other verdict (including UNKNOWN).
 
 Stdlib only. Python 3.8+ (3.9+ for the config "timezone" setting).
 """
@@ -53,7 +55,11 @@ SEARCH_COLS = ["id", "region", "language", "layer", "query", "tool", "status", "
 
 def slugify(text):
     s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
-    return s[:60] or "idea"
+    if len(s) > 60:
+        head = s[:61]
+        cut = head.rsplit("-", 1)[0] if "-" in head else ""  # cut at a word boundary
+        s = cut if len(cut) >= 20 else s[:60]
+    return s.strip("-") or "idea"
 
 
 def domain_of(url):
@@ -145,6 +151,11 @@ def compute(idea_dir, ws=None, today=None):
     if isinstance(regions, str):
         regions = [regions]
     regions = list(dict.fromkeys(["global"] + [r for r in regions if r]))
+    # Optional per-idea language override for regional packs, e.g. a Germany-only idea
+    # in the multi-country uk-eu pack: "languages: [de, en]" in idea.md frontmatter.
+    lang_override = meta.get("languages") or []
+    if isinstance(lang_override, str):
+        lang_override = [x.strip() for x in lang_override.split(",") if x.strip()]
 
     evidence = read_csv(idea_dir / "evidence.csv")
     searches = read_csv(idea_dir / "searches.csv")
@@ -200,6 +211,9 @@ def compute(idea_dir, ws=None, today=None):
             continue
         if status == "draft":
             notes.append(f"region pack '{region}' is an unverified draft")
+        if lang_override and region != "global":
+            notes.append(f"languages for '{region}' set by idea.md: {', '.join(lang_override)} (pack lists {', '.join(langs)})")
+            langs = lang_override
         for lang in langs:
             n = sum(1 for s in searches if s.get("region") == region and s.get("language") == lang and counts(s))
             coverage[f"{region}/{lang}"] = n
@@ -224,6 +238,10 @@ def compute(idea_dir, ws=None, today=None):
             if prev is None or (row.get("scale") and not prev.get("scale")):
                 direct[key] = row
     traction = [r for r in direct.values() if r.get("scale")]
+    unverified = sorted(label(r) for r in direct.values() if r.get("stage", "unknown") in ("", "unknown"))
+    if unverified:
+        notes.append(f"{len(unverified)} counted rival(s) have stage=unknown and count as live: {', '.join(unverified)}. "
+                     "Mark them prelaunch or dead if that is what they are")
     prelaunch = sorted({label(r) for r in evidence if r.get("kind") == "direct" and r.get("stage") == "prelaunch"})
 
     # ---- flags
@@ -314,6 +332,9 @@ def compute(idea_dir, ws=None, today=None):
             verdict = "PIVOT"
         else:
             verdict = "KILL"
+        if missing_cells and verdict in ("KILL", "PIVOT"):
+            notes.append("decided before full search coverage (early exit allowed for a confirmed kill flag); "
+                         "missing: " + ", ".join(missing_cells))
     elif unsupported_hard or unknown_hard or missing_cells:
         verdict = "UNKNOWN"
     else:
@@ -407,8 +428,9 @@ def set_status(idea_dir, verdict):
 def cmd_verdict(a):
     d = Path(a.idea_dir).resolve()
     res = compute(d, a.workspace)
-    (d / "verdict.json").write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    set_status(d, res["verdict"])
+    if not a.check:
+        (d / "verdict.json").write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        set_status(d, res["verdict"])
     print(json.dumps({k: v for k, v in res.items() if k != "flags"}, indent=2, ensure_ascii=False))
     return 0 if res["verdict"] != "INCOMPLETE" else 2
 
@@ -473,6 +495,8 @@ def main(argv=None):
     s.add_argument("--regions", default="global"); s.add_argument("--buyer", default=""); s.add_argument("--slug", default="")
     s.set_defaults(fn=cmd_new)
     s = sub.add_parser("verdict"); s.add_argument("idea_dir"); s.add_argument("--workspace", default=None)
+    s.add_argument("--check", action="store_true",
+                   help="read-only: print the result without writing verdict.json or idea.md status")
     s.set_defaults(fn=cmd_verdict)
     s = sub.add_parser("board"); s.add_argument("workspace"); s.set_defaults(fn=cmd_board)
     a = p.parse_args(argv)

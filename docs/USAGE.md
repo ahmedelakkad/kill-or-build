@@ -161,6 +161,8 @@ Name regions in plain words ("in Germany and France") or by pack code. Shipped p
 
 **Writing your own pack.** Copy `references/regions/_template.md` into `ideas-lab/regions/<code>.md` and fill it in. A workspace pack takes priority over a shipped pack with the same code. That lets you tailor a shipped region without editing the skill, for example adding Spanish searches to `us`.
 
+**One country inside a multi-country pack.** For an idea that only targets Germany, you don't need French and Spanish searches from `uk-eu`. Add `languages: [de, en]` to the idea's `idea.md` frontmatter and the script checks coverage for just those languages. The verdict notes the override so a reviewer can see it.
+
 ## Running the script yourself
 
 `kob.py` needs only the standard library. The agent normally runs it, but you can run it too, for example to recompute after editing evidence by hand.
@@ -179,7 +181,7 @@ python3 $SKILL/scripts/kob.py board ./ideas-lab
 |---|---|
 | `init <workspace>` | Creates `ideas/`, `regions/` and a default `config.json`. Safe to run again |
 | `new <workspace> --title T [--regions a,b] [--buyer B] [--slug S]` | Creates an idea folder from the templates. `global` is always included |
-| `verdict <idea_dir> [--workspace W]` | Computes the verdict, writes `verdict.json`, sets `status:` in `idea.md` and prints a summary. Exits with code 2 on INCOMPLETE |
+| `verdict <idea_dir> [--workspace W] [--check]` | Computes the verdict, writes `verdict.json`, sets `status:` in `idea.md` and prints a summary. Exits with code 2 on INCOMPLETE. With `--check` it only prints, so it's safe to run mid-research |
 | `board <workspace>` | Recomputes every idea and writes `LEADERBOARD.md` |
 
 A freshly created idea with no research gives `UNKNOWN`, with every missing layer listed in `coverage_missing`:
@@ -212,7 +214,7 @@ Required layers:
 **`evidence.csv`**: `id, kind, company, name, url, region, same_buyer, stage, source_type, claim, price, scale, checked_on, query_id`
 
 - `kind` is one of `direct`, `indirect`, `adjacent`, `diy`, `platform_native`, `failure`, `regulatory`, `demand`, `funding` or `other`.
-- `same_buyer` is `yes`, `no` or `unclear`. `stage` is `live`, `prelaunch`, `dead` or `unknown`.
+- `same_buyer` is `yes`, `no` or `unclear`. `stage` is `live`, `prelaunch`, `dead` or `unknown`. An `unknown` stage counts as live, and the verdict notes list those rivals so you can check them.
 - `url` must be the real page, never a search engine redirect.
 
 **`check.json`** holds the ten flags (`status` + `evidence` ids + `note`), the `wedge` (segment, evidence, why_unserved), `classification_rule`, `premortem` and `dissent`. A wedge only counts if it cites a gap signal: a search marked `empty_verified`, a `demand` row, or a `review` row that quotes the specific complaint.

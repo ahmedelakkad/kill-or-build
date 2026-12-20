@@ -11,7 +11,7 @@ status: verified
 
 ## Languages
 - Run every `R` layer in English, German, French and Spanish.
-- For a single country, swap in its own language and drop the rest. Record the change in the idea's notes.
+- For a single country, list only the languages its buyers search in, in the idea's frontmatter: `languages: [de, en]`. The script then checks coverage for those languages instead of the whole pack. Say why under `## Notes` in `idea.md`.
 - Product words:
   - German: Software, Tool, App, Lösung. Best-of: `beste <job> Software`. Alternative: `<rival> Alternative`.
   - French: logiciel, outil, application. Best-of: `meilleur logiciel <job>`. Alternative: `alternative à <rival>`.

@@ -22,11 +22,11 @@ Only things that exist and things people did:
 | `url` | The real page. **Never a redirect link** (`google.com/goto`, `google.com/url`, `bing.com/ck`, `t.co`, `lnkd.in`): open it and record where it lands. The script rejects redirect links. |
 | `region` | The region code this row is evidence for. |
 | `same_buyer` | `yes`, `no` or `unclear` (rules below). |
-| `stage` | `live` (people can sign up or buy now), `prelaunch` (waitlist, "coming soon", early-access form only), `dead`, or `unknown`. Prelaunch and dead rivals do not count toward saturation. |
+| `stage` | `live` (people can sign up or buy now), `prelaunch` (waitlist, "coming soon", early-access form only), `dead`, or `unknown`. Prelaunch and dead rivals do not count toward saturation. **`unknown` counts as live**, and the script lists those rivals in its notes. Open the site and set the real stage when you can. |
 | `source_type` | `official`, `vendor_claim`, `third_party`, `review`, `news`, `directory`, `job`, `tender`, `marketplace`. |
 | `claim` | At most 25 words, quoted or closely paraphrased. Add `(snippet)` if you only saw it in a search result. |
 | `price` | As shown, local currency: `SAR 149/mo`, `$29/mo`, `free tier`. If the price is on another page, put that URL in a second row. |
-| `scale` | Adoption you can see: `136 reviews 5.0`, `Series A $8M 2026`, `"10,000+ businesses" (vendor claim)`. Leave empty if none. **Saturation needs at least one rival with something here.** |
+| `scale` | Adoption you can see: `136 reviews 5.0`, `Series A $8M 2026`, `"10,000+ businesses" (vendor claim)`. Leave empty if none. **Saturation needs at least one rival with something here.** The script only reads `scale` on the `direct` row itself, so if a rival's funding or customer count is on a separate `funding` row, copy it into the direct row's `scale` and cite that row's id. |
 | `checked_on` | The date you checked, ISO format, in the workspace timezone (`config.json` `timezone`). |
 | `query_id` | The `searches.csv` id that found it, if any. |
 
@@ -44,7 +44,7 @@ Only things that exist and things people did:
 | `language` | The pack's language code. Romanised scripts use `<lang>-latn` (Roman Urdu `ur-latn`, Arabizi `ar-latn`, Hinglish `hi-latn`). |
 | `layer` | One of the layers in `kill-check.md`, or `discovery` for region-discovery queries. The script rejects anything else. |
 | `tool` | `search` for a web search, `fetch` for opening one page. Only `search` rows count toward coverage. Log fetches so failures are visible. |
-| `status` | `ok`: results came back. `empty_verified`: the search worked and nothing relevant came back. `failed`: tool error, timeout, 5xx. `blocked`: 403, captcha or login wall. |
+| `status` | `ok`: results came back. `empty_verified`: the search worked and nothing relevant came back. Judge relevance yourself: a page of results that are all about something else (a keyword collision) is `empty_verified`, not `ok`. `failed`: tool error, timeout, 5xx. `blocked`: 403, captcha or login wall. |
 | `results_kept` | How many evidence rows came from this query. |
 
 - A failed or blocked search counts as nothing. It is never "no competitors".

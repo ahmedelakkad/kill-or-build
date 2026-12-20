@@ -340,6 +340,60 @@ class VerdictTests(Base):
         self.assertEqual(r["slug"], kob.slugify("Test idea"))
         self.assertEqual(r["verdict"], "KILL")  # threshold 2 came from config.json
 
+    def test_idea_language_override_narrows_a_multi_country_pack(self):
+        d = self.idea(title="Germany only", regions="uk-eu")
+        self.cover_global(d)
+        self.cover_region(d, "uk-eu", ["de", "en"])
+        self.set_check(d)
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "UNKNOWN")  # pack also wants fr and es
+        self.assertTrue(any("uk-eu/fr" in m for m in r["coverage_missing"]))
+        p = d / "idea.md"
+        p.write_text(p.read_text().replace("languages: []", "languages: [de, en]"))
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "SURVIVES")
+        self.assertTrue(any("set by idea.md" in n for n in r["notes"]))
+        self.assertEqual(sorted(k for k in r["coverage"] if k.startswith("global")), ["global/en"])
+
+    def test_early_exit_kill_is_noted(self):
+        d = self.idea()
+        self.add_evidence(d, self.direct_rows(5))
+        self.add_searches(d, "global", "en", "competitor", n=3)
+        self.set_check(d, premortem="p", dissent="d")
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "KILL")
+        self.assertTrue(any("before full search coverage" in n for n in r["notes"]))
+
+    def test_unknown_stage_rivals_are_counted_and_noted(self):
+        d = self.idea()
+        rows = self.direct_rows(5)
+        rows[0]["stage"] = "unknown"
+        self.add_evidence(d, rows)
+        self.cover_global(d)
+        self.set_check(d, premortem="p", dissent="d")
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["direct_same_buyer"], 5)
+        self.assertTrue(any("stage=unknown" in n for n in r["notes"]))
+
+    def test_check_flag_is_read_only(self):
+        d = self.idea()
+        self.cover_global(d)
+        self.set_check(d)
+        code, out = run(["verdict", str(d), "--check"])
+        self.assertEqual(code, 0)
+        self.assertIn('"verdict": "SURVIVES"', out)
+        self.assertFalse((d / "verdict.json").exists())
+        self.assertIn("status: candidate", (d / "idea.md").read_text())
+        run(["verdict", str(d)])
+        self.assertTrue((d / "verdict.json").exists())
+        self.assertIn("status: survives", (d / "idea.md").read_text())
+
+    def test_long_slug_cuts_at_a_word_boundary(self):
+        s = kob.slugify("An app that lets independent dental clinics in Germany send automated recall reminders")
+        self.assertEqual(s, "an-app-that-lets-independent-dental-clinics-in-germany-send")
+        self.assertEqual(kob.slugify("Short idea"), "short-idea")
+        self.assertEqual(kob.slugify("x" * 80), "x" * 60)
+
 
 class BoardTests(Base):
     def test_board_orders_by_tier_then_rivals(self):

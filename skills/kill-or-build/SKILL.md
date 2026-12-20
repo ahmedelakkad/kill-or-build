@@ -4,7 +4,7 @@ description: "Use when deciding whether a business or product idea is worth purs
 license: MIT
 compatibility: Needs a web search tool and Python 3.8+ (standard library only). Works on Linux, macOS and Windows.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   author: kill-or-build contributors
   tags: startups, idea-validation, market-research, competitors, saturation
 ---
@@ -65,7 +65,7 @@ Research on the wrong reading of an idea wastes 20+ minutes, while asking takes 
 
 **Don't ask when** all four are clear from the user's words. If the user says "just run it", use your best guesses.
 
-Either way, record the answers or guesses under `## Assumptions` in `idea.md`. Then show a one-line reading before searching, "Checking: <job> for <buyer> in <regions>", so a wrong guess can be corrected cheaply.
+Either way, record the answers or guesses under `## Assumptions` in `idea.md`. Then show a one-line reading before searching, "Checking: <job> for <buyer> in <regions>", so a wrong guess can be corrected cheaply. If nobody can answer right now (the user said "just run it", or you are running as a subagent), write that line under `## Assumptions` too and carry on.
 
 Then run `kob.py new <workspace> --title "..." --regions <codes> --buyer "..."` and **edit** (patch, don't rewrite) the created `idea.md`:
 - Paste the user's words verbatim.
@@ -89,7 +89,7 @@ Done when: every region on the idea resolves to a pack file.
 3. Record every relevant product, platform feature, failed startup, regulation, funding round and demand signal in `evidence.csv`. Fill in `company`, `same_buyer`, `stage` and `scale` carefully, because the script counts rivals from them.
 
 You may stop adding competitor queries early once saturation is obvious (see "Early exit" in `kill-check.md`). The required layers still have to run.
-Done when: `kob.py verdict` reports no `coverage_missing`.
+Done when: `kob.py verdict --check <idea_dir>` reports no `coverage_missing`. `--check` is read-only, so it is safe to run mid-procedure.
 
 ### 5. Classify and flag
 Classify every competitor by `kind` (`direct`, `indirect`, `adjacent`, `diy`, `platform_native`, ...). Set every flag in `check.json` to `confirmed`, `not_found` or `unknown`, citing evidence ids. Definitions and the partial-platform rules are in `references/kill-check.md`.
@@ -107,7 +107,7 @@ Done when: `premortem` and `dissent` are filled in for any idea with a confirmed
 ### 7. Compute and report
 Run the verdict only after `evidence.csv`, `searches.csv` and `check.json` are all fully written. Running it while files are still being written gives a misleading INCOMPLETE.
 
-Run `kob.py verdict <workspace>/ideas/<slug>`. If it says `INCOMPLETE`, fix the listed errors and run it again. It also writes the verdict into `idea.md` `status`. Then run `kob.py board <workspace>` to rebuild `LEADERBOARD.md`.
+Run `kob.py verdict <workspace>/ideas/<slug>`. If it says `INCOMPLETE` (exit code 2), fix the listed errors and run it again. Every other verdict exits 0, including UNKNOWN. It also writes the verdict into `idea.md` `status`. Read its `notes` too: they flag rivals with an unknown stage and kills decided before full coverage. Then run `kob.py board <workspace>` to rebuild `LEADERBOARD.md`.
 
 Reply with a short table using `templates/report.md`: idea, verdict, the 3 strongest pieces of evidence (named rivals with links and prices), the wedge or the no-wedge reason, and what would change the verdict.
 Done when: every idea has `verdict.json` and the leaderboard is rebuilt.
@@ -137,5 +137,5 @@ Precedence: KILL > UNKNOWN > PIVOT > SURVIVES. A crowded market can still be a r
 - `python3 scripts/kob.py verdict <idea_dir>` returns a non-INCOMPLETE verdict, and every evidence id it cites exists.
 - Spot-check: open 3 random evidence URLs and confirm the claim is on the page.
 - `LEADERBOARD.md` lists every idea folder.
-- Unit tests: `python3 -m unittest discover -s tests` from the repo root.
+- Unit tests (only in the full GitHub repo, not in the installed skill folder): `python3 -m unittest discover -s tests` from the repo root.
 - To test the skill itself, use a separate workspace (for example `./ideas-lab-tests`). Test verdicts in the real workspace mix into the user's leaderboard and get read as real decisions.

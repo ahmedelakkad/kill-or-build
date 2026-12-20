@@ -43,10 +43,10 @@ Result for a user install:
 ```text
 ~/.agents/skills/kill-or-build        read by Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot
 ~/.claude/skills/kill-or-build  ->    symlink for Claude Code
-~/.hermes/skills/kill-or-build        copy for Hermes Agent (with -a hermes-agent)
+~/.hermes/skills/kill-or-build  ->    symlink for Hermes Agent (with -a hermes-agent)
 ```
 
-The Hermes copy isn't a symlink, so after updating, run the same `add` command again to refresh it. Alternatively, have Hermes read the shared folder by adding it once to `~/.hermes/config.yaml`:
+If Hermes is the only agent you pick, the installer copies the folder instead of linking it. A copy doesn't change when you update, so run the same `add` command again to refresh it. Alternatively, have Hermes read the shared folder by adding it once to `~/.hermes/config.yaml`:
 
 ```yaml
 skills:
