@@ -21,6 +21,8 @@ Yapay zeka ajanınız pazarı yerel biri gibi araştırır: bağlantısı ve fiy
 
 <a href="../../docs/INSTALL.md"><img alt="Başlayın" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="../../docs/USAGE.md"><img alt="Kullanım kılavuzu" src="https://img.shields.io/badge/Usage%20guide-30A46C?style=for-the-badge" height="40"></a>
 
+<img src="../../docs/assets/demo.gif" alt="kill-or-build demo" width="820">
+
 </div>
 
 kill-or-build, bir fikre bağlanmadan önce pazar araştırmasını yapan bir ajan becerisidir (skill). Ajanınız yerel alıcılar nasıl arıyorsa öyle, onların dillerinde arar ve her rakibi bağlantısı, fiyatı ve kullanıldığına dair işaretlerle kaydeder. Alıcının zaten kullandığı bir platformda bu özelliğin olup olmadığını, pazara tek bir oyuncunun hâkim olup olmadığını, kuralların buna engel olup olmadığını ve karşılanmamış boşlukların nerede olduğunu kontrol eder. Ardından küçük bir Python betiği bu kanıtları bir karara dönüştürür, böylece cevap yapay zekanın keyfine bağlı olmaz. Her fikir aynı sıralama tablosuna girer, böylece birkaç fikri aynı anda karşılaştırabilirsiniz.
@@ -218,7 +220,7 @@ docs/USAGE.md               kullanım kılavuzu
 
 ## Durum
 
-**v0.5.1** ([değişiklik günlüğü](../../CHANGELOG.md)), alıcının dillerinde pazar kontrolünü, kararı ve sıralama tablosunu yapar. Her karar, sayılan rakipleri bağlantı, fiyat ve kullanım kanıtıyla listeler. Kalabalık bir pazar KILL değil, CROWDED alır ve yanında bir sonraki test ile isteğe bağlı, kanıtlı bir kurucu avantajı gelir. Neye sahip olduğunuzu asla varsaymaz ve bir kararı UNKNOWN bırakmak yerine size sorar. Sekiz bölge paketi: global, ABD, Birleşik Krallık ve AB, MENA, Latin Amerika, Hindistan, Güneydoğu Asya ve Afrika. `npx skills` ile ya da Claude Code eklentisi olarak kurulur. Sırada, talep kanıtını ve ödeme isteğini kapsayan bir derin doğrulama aşaması var. Ardından, başarı ölçütleri testten önce yazılan gerçek dünya test aşaması gelecek.
+**v0.5.1** ([değişiklik günlüğü](../../CHANGELOG.md)), alıcının dillerinde pazar kontrolünü, kararı ve sıralama tablosunu yapar. Her karar, sayılan rakipleri bağlantı, fiyat ve kullanım kanıtıyla listeler. Kalabalık bir pazar KILL değil, CROWDED alır ve yanında bir sonraki test ile isteğe bağlı, kanıtlı bir kurucu avantajı gelir. Neye sahip olduğunuzu asla varsaymaz ve bir kararı UNKNOWN bırakmak yerine size sorar. Sekiz bölge paketi: global, ABD, Birleşik Krallık ve AB, MENA, Latin Amerika, Hindistan, Güneydoğu Asya ve Afrika. `npx skills` ile, Claude Code eklentisi ya da Gemini CLI uzantısı olarak kurulur. Sırada, talep kanıtını ve ödeme isteğini kapsayan bir derin doğrulama aşaması var. Ardından, başarı ölçütleri testten önce yazılan gerçek dünya test aşaması gelecek.
 
 ## Teşekkürler
 

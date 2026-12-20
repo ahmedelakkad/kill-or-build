@@ -21,6 +21,8 @@
 
 <a href="../../docs/INSTALL.md"><img alt="开始使用" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="../../docs/USAGE.md"><img alt="使用指南" src="https://img.shields.io/badge/Usage%20guide-30A46C?style=for-the-badge" height="40"></a>
 
+<img src="../../docs/assets/demo.gif" alt="kill-or-build demo" width="820">
+
 </div>
 
 kill-or-build 是一个智能体技能（agent skill），在你投入一个想法之前先帮你做市场调研。你的智能体会像当地买家那样，用他们的语言去搜索，并为每个竞争对手记录链接、价格和有人在用的迹象。它会检查买家已经在用的平台是否已有这个功能，是否有一家公司独占市场，是否有规则挡路，以及哪里存在未被满足的空白。然后由一个小小的 Python 脚本把这些证据变成结论，所以答案不取决于 AI 的心情。每个想法都会进入同一个排行榜，你可以同时比较好几个想法。
@@ -218,7 +220,7 @@ docs/USAGE.md               使用指南
 
 ## 状态
 
-**v0.5.1**（[更新日志](../../CHANGELOG.md)）用买家的语言做市场检查，给出结论并生成排行榜。每个结论都会列出计入的竞争对手，附链接、价格和使用情况。拥挤的市场得到 CROWDED 而不是 KILL，并附带下一步测试和一个可选的、有证据支持的创始人优势。它从不假设你拥有什么；与其把结论留在 UNKNOWN，它会直接问你。八个地区包：global、美国、英国和欧盟、中东北非、拉丁美洲、印度、东南亚和非洲。可以用 `npx skills` 安装，也可以作为 Claude Code 插件安装。下一步是深度验证阶段，涵盖需求证据和付费意愿。之后是真实世界测试阶段，通过标准会在测试前写好。
+**v0.5.1**（[更新日志](../../CHANGELOG.md)）用买家的语言做市场检查，给出结论并生成排行榜。每个结论都会列出计入的竞争对手，附链接、价格和使用情况。拥挤的市场得到 CROWDED 而不是 KILL，并附带下一步测试和一个可选的、有证据支持的创始人优势。它从不假设你拥有什么；与其把结论留在 UNKNOWN，它会直接问你。八个地区包：global、美国、英国和欧盟、中东北非、拉丁美洲、印度、东南亚和非洲。可以用 `npx skills` 安装，也可以作为 Claude Code 插件或 Gemini CLI 扩展安装。下一步是深度验证阶段，涵盖需求证据和付费意愿。之后是真实世界测试阶段，通过标准会在测试前写好。
 
 ## 致谢
 

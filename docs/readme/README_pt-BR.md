@@ -21,6 +21,8 @@ as regras que podem bloquear a ideia e as lacunas que ninguém atende. Depois, u
 
 <a href="../../docs/INSTALL.md"><img alt="Começar" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="../../docs/USAGE.md"><img alt="Guia de uso" src="https://img.shields.io/badge/Usage%20guide-30A46C?style=for-the-badge" height="40"></a>
 
+<img src="../../docs/assets/demo.gif" alt="kill-or-build demo" width="820">
+
 </div>
 
 kill-or-build é uma skill para agentes que faz a pesquisa de mercado antes de você se comprometer com uma ideia. Seu agente pesquisa do jeito que os compradores locais pesquisam, nos idiomas deles, e registra cada concorrente com um link, um preço e sinais de adoção. Ele verifica se uma plataforma que o comprador já usa tem o recurso, se uma única empresa domina o mercado, se alguma regra impede e onde estão as lacunas não atendidas. Depois, um pequeno script em Python transforma essas evidências em um veredito, então a resposta não depende do humor da IA. Toda ideia entra no mesmo ranking, para você comparar várias de uma vez.
@@ -218,7 +220,7 @@ docs/USAGE.md               guia de uso
 
 ## Status
 
-A **v0.5.1** ([mudanças](../../CHANGELOG.md)) faz a verificação de mercado nos idiomas do comprador, o veredito e o ranking. Cada veredito lista os concorrentes contados com link, preço e adoção. Um mercado lotado recebe CROWDED, não KILL, com um próximo teste e um diferencial do fundador opcional, comprovado por evidências. Ele nunca supõe o que você tem, e pergunta a você em vez de deixar um veredito em UNKNOWN. Oito pacotes de região: global, EUA, Reino Unido e UE, MENA, América Latina, Índia, Sudeste Asiático e África. Instala com `npx skills` ou como plugin do Claude Code. Próximo passo: uma etapa de validação profunda, cobrindo evidências de demanda e disposição para pagar. Depois, uma etapa de teste no mundo real, com critérios de aprovação escritos antes do teste.
+A **v0.5.1** ([mudanças](../../CHANGELOG.md)) faz a verificação de mercado nos idiomas do comprador, o veredito e o ranking. Cada veredito lista os concorrentes contados com link, preço e adoção. Um mercado lotado recebe CROWDED, não KILL, com um próximo teste e um diferencial do fundador opcional, comprovado por evidências. Ele nunca supõe o que você tem, e pergunta a você em vez de deixar um veredito em UNKNOWN. Oito pacotes de região: global, EUA, Reino Unido e UE, MENA, América Latina, Índia, Sudeste Asiático e África. Instala com `npx skills`, como plugin do Claude Code ou como extensão do Gemini CLI. Próximo passo: uma etapa de validação profunda, cobrindo evidências de demanda e disposição para pagar. Depois, uma etapa de teste no mundo real, com critérios de aprovação escritos antes do teste.
 
 ## Créditos
 

@@ -114,6 +114,14 @@ Check it with `opencode debug skill`.
 
 ### Gemini CLI
 
+Install it as an extension:
+
+```bash
+gemini extensions install https://github.com/ahmedelakkad/kill-or-build
+```
+
+Check it with `gemini extensions list`; the skill shows under "Agent skills". Or install only the skill:
+
 ```bash
 gemini skills install https://github.com/ahmedelakkad/kill-or-build.git --path skills/kill-or-build
 ```
@@ -214,7 +222,8 @@ The agent should ask up to 4 quick questions or show a one-line reading ("Checki
 | `npx skills` | `npx skills update -g` | `npx skills remove -g kill-or-build` |
 | Claude Code plugin | `/plugin update kill-or-build` | `/plugin uninstall kill-or-build@kill-or-build` |
 | Hermes | `hermes skills update` | `hermes skills uninstall kill-or-build` |
-| Gemini CLI | reinstall with `gemini skills install ...` | `gemini skills uninstall kill-or-build` |
+| Gemini CLI extension | `gemini extensions update kill-or-build` | `gemini extensions uninstall kill-or-build` |
+| Gemini CLI skill | reinstall with `gemini skills install ...` | `gemini skills uninstall kill-or-build` |
 | git clone + symlink | `git -C ~/src/kill-or-build pull` | delete the symlinks, then the clone |
 | Copied folder | copy the new version over it | delete the folder |
 

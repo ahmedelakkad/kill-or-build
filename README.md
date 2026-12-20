@@ -20,6 +20,8 @@ rules that could block it, and the gaps nobody serves. Then a script, not the AI
 
 <a href="docs/INSTALL.md"><img alt="Get started" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="docs/USAGE.md"><img alt="Usage guide" src="https://img.shields.io/badge/Usage%20guide-30A46C?style=for-the-badge" height="40"></a>
 
+<img src="docs/assets/demo.gif" alt="kill-or-build demo: ask your agent, it logs every rival with a link and a price, then a script computes the verdict" width="820">
+
 </div>
 
 kill-or-build is an agent skill that does the market research before you commit to an idea. Your agent searches the way local buyers do, in their languages, and logs every competitor with a link, a price and signs of adoption. It checks whether a platform the buyer already uses has the feature, whether one player owns the market, whether rules block it, and where the unserved gaps are. Then a small Python script turns that evidence into a verdict, so the answer doesn't depend on the AI's mood. Every idea lands on one leaderboard, so you can compare several at once.
@@ -216,7 +218,7 @@ docs/USAGE.md               usage guide
 
 ## Status
 
-**v0.5.1** ([changelog](CHANGELOG.md)) does the market check in the buyer's languages, the verdict and the leaderboard. Each verdict lists the counted rivals with link, price and adoption. A crowded market is CROWDED, not KILL, with a next test and an optional evidenced founder edge. It never assumes what you have, and it asks you instead of leaving a verdict UNKNOWN. Eight region packs: global, US, UK and EU, MENA, Latin America, India, Southeast Asia and Africa. It installs with `npx skills` or as a Claude Code plugin. Next: a deep-validation stage covering demand evidence and willingness to pay. After that, a real-world test stage, with pass bars written before the test.
+**v0.5.1** ([changelog](CHANGELOG.md)) does the market check in the buyer's languages, the verdict and the leaderboard. Each verdict lists the counted rivals with link, price and adoption. A crowded market is CROWDED, not KILL, with a next test and an optional evidenced founder edge. It never assumes what you have, and it asks you instead of leaving a verdict UNKNOWN. Eight region packs: global, US, UK and EU, MENA, Latin America, India, Southeast Asia and Africa. It installs with `npx skills`, as a Claude Code plugin or as a Gemini CLI extension. Next: a deep-validation stage covering demand evidence and willingness to pay. After that, a real-world test stage, with pass bars written before the test.
 
 ## Credits
 

@@ -21,6 +21,8 @@ Regeln, die es blockieren könnten, und die Lücken, die niemand bedient. Dann t
 
 <a href="../../docs/INSTALL.md"><img alt="Loslegen" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="../../docs/USAGE.md"><img alt="Anleitung" src="https://img.shields.io/badge/Usage%20guide-30A46C?style=for-the-badge" height="40"></a>
 
+<img src="../../docs/assets/demo.gif" alt="kill-or-build demo" width="820">
+
 </div>
 
 kill-or-build ist ein Agent-Skill, der die Marktrecherche erledigt, bevor du dich auf eine Idee festlegst. Dein Agent sucht so, wie Käufer vor Ort suchen, in ihren Sprachen, und hält jeden Konkurrenten mit Link, Preis und Anzeichen für echte Nutzung fest. Er prüft, ob eine Plattform, die der Käufer schon nutzt, die Funktion bereits hat, ob ein einzelner Anbieter den Markt beherrscht, ob Regeln es verhindern und wo die unbedienten Lücken liegen. Danach macht ein kleines Python-Skript aus diesen Belegen ein Urteil, damit die Antwort nicht von der Laune der KI abhängt. Jede Idee landet auf demselben Leaderboard, so kannst du mehrere auf einmal vergleichen.
@@ -218,7 +220,7 @@ docs/USAGE.md               Nutzungsanleitung
 
 ## Status
 
-**v0.5.1** ([Changelog](../../CHANGELOG.md)) macht die Marktprüfung in den Sprachen der Käufer, das Urteil und das Leaderboard. Jedes Urteil listet die gezählten Konkurrenten mit Link, Preis und Nutzung. Ein überfüllter Markt ist CROWDED, nicht KILL, mit einem nächsten Test und einem optionalen, belegten Gründervorteil. Es nimmt nie an, was du mitbringst, und fragt dich, statt ein Urteil auf UNKNOWN zu lassen. Acht Regionspakete: global, USA, Großbritannien und EU, MENA, Lateinamerika, Indien, Südostasien und Afrika. Installation per `npx skills` oder als Claude-Code-Plugin. Als Nächstes: eine Phase zur tieferen Validierung mit Nachfragebelegen und Zahlungsbereitschaft. Danach eine Testphase in der echten Welt, mit Erfolgskriterien, die vor dem Test feststehen.
+**v0.5.1** ([Changelog](../../CHANGELOG.md)) macht die Marktprüfung in den Sprachen der Käufer, das Urteil und das Leaderboard. Jedes Urteil listet die gezählten Konkurrenten mit Link, Preis und Nutzung. Ein überfüllter Markt ist CROWDED, nicht KILL, mit einem nächsten Test und einem optionalen, belegten Gründervorteil. Es nimmt nie an, was du mitbringst, und fragt dich, statt ein Urteil auf UNKNOWN zu lassen. Acht Regionspakete: global, USA, Großbritannien und EU, MENA, Lateinamerika, Indien, Südostasien und Afrika. Installation per `npx skills`, als Claude-Code-Plugin oder als Gemini-CLI-Erweiterung. Als Nächstes: eine Phase zur tieferen Validierung mit Nachfragebelegen und Zahlungsbereitschaft. Danach eine Testphase in der echten Welt, mit Erfolgskriterien, die vor dem Test feststehen.
 
 ## Danksagung
 

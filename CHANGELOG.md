@@ -10,6 +10,8 @@ UNKNOWN has to be earned, and the skill asks you instead of guessing.
 - New `check.json` `open_questions`: what research couldn't settle, as `ask_user` (only the user knows; the agent asks in one message and waits) or `not_public` (2+ searches tried). UNKNOWN only when every open cause is one of these.
 - `verdict.json` gains `open_questions`, `questions_for_user` (including the founder-resources question when those are unknown) and `todo`.
 - The leaderboard shows UNKNOWN reasons as plain questions and counts questions waiting for you.
+- Installs as a Gemini CLI extension: `gemini extensions install https://github.com/ahmedelakkad/kill-or-build` (new `gemini-extension.json`, version kept in step by `tests/test_release.py`).
+- README opens with a short demo of a real example run.
 
 ## 0.5.0 (2026-12-20)
 

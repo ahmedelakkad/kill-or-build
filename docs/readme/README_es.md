@@ -21,6 +21,8 @@ las normas que podrían bloquearlo y los huecos que nadie cubre. Luego un script
 
 <a href="../../docs/INSTALL.md"><img alt="Empezar" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="../../docs/USAGE.md"><img alt="Guía de uso" src="https://img.shields.io/badge/Usage%20guide-30A46C?style=for-the-badge" height="40"></a>
 
+<img src="../../docs/assets/demo.gif" alt="kill-or-build demo" width="820">
+
 </div>
 
 kill-or-build es un skill para agentes que hace el estudio de mercado antes de que te comprometas con una idea. Tu agente busca como lo hacen los compradores locales, en sus idiomas, y registra cada competidor con un enlace, un precio y señales de adopción. Comprueba si una plataforma que el comprador ya usa tiene la función, si un solo actor domina el mercado, si alguna norma lo impide y dónde están los huecos sin cubrir. Después, un pequeño script de Python convierte esas evidencias en un veredicto, así que la respuesta no depende del humor de la IA. Todas las ideas acaban en una misma clasificación, para que puedas comparar varias a la vez.
@@ -218,7 +220,7 @@ docs/USAGE.md               guía de uso
 
 ## Estado
 
-La **v0.5.1** ([cambios](../../CHANGELOG.md)) hace la comprobación del mercado en los idiomas del comprador, el veredicto y la clasificación. Cada veredicto lista los rivales contados con enlace, precio y adopción. Un mercado concurrido es CROWDED, no KILL, con una siguiente prueba y una ventaja opcional del fundador respaldada por evidencias. Nunca supone lo que tienes, y te pregunta en lugar de dejar un veredicto en UNKNOWN. Ocho paquetes de región: global, EE. UU., Reino Unido y UE, MENA, América Latina, India, el Sudeste Asiático y África. Se instala con `npx skills` o como plugin de Claude Code. Lo siguiente: una fase de validación profunda que cubre la evidencia de demanda y la disposición a pagar. Después, una fase de prueba en el mundo real, con criterios de éxito escritos antes de la prueba.
+La **v0.5.1** ([cambios](../../CHANGELOG.md)) hace la comprobación del mercado en los idiomas del comprador, el veredicto y la clasificación. Cada veredicto lista los rivales contados con enlace, precio y adopción. Un mercado concurrido es CROWDED, no KILL, con una siguiente prueba y una ventaja opcional del fundador respaldada por evidencias. Nunca supone lo que tienes, y te pregunta en lugar de dejar un veredicto en UNKNOWN. Ocho paquetes de región: global, EE. UU., Reino Unido y UE, MENA, América Latina, India, el Sudeste Asiático y África. Se instala con `npx skills`, como plugin de Claude Code o como extensión de Gemini CLI. Lo siguiente: una fase de validación profunda que cubre la evidencia de demanda y la disposición a pagar. Después, una fase de prueba en el mundo real, con criterios de éxito escritos antes de la prueba.
 
 ## Créditos
 

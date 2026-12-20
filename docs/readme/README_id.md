@@ -21,6 +21,8 @@ aturan yang bisa menghalanginya, dan celah yang belum dilayani siapa pun. Lalu s
 
 <a href="../../docs/INSTALL.md"><img alt="Mulai" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="../../docs/USAGE.md"><img alt="Panduan penggunaan" src="https://img.shields.io/badge/Usage%20guide-30A46C?style=for-the-badge" height="40"></a>
 
+<img src="../../docs/assets/demo.gif" alt="kill-or-build demo" width="820">
+
 </div>
 
 kill-or-build adalah skill untuk agen AI yang melakukan riset pasar sebelum Anda berkomitmen pada sebuah ide. Agen Anda mencari seperti cara pembeli lokal mencari, dalam bahasa mereka, dan mencatat setiap pesaing beserta tautan, harga, dan tanda-tanda bahwa produknya benar-benar dipakai. Agen memeriksa apakah platform yang sudah dipakai pembeli punya fitur tersebut, apakah satu pemain menguasai pasar, apakah ada aturan yang menghalanginya, dan di mana celah yang belum terlayani. Setelah itu, sebuah skrip Python kecil mengubah bukti tersebut menjadi putusan, sehingga jawabannya tidak bergantung pada suasana hati AI. Setiap ide masuk ke satu papan peringkat, jadi Anda bisa membandingkan beberapa ide sekaligus.
@@ -218,7 +220,7 @@ docs/USAGE.md               panduan penggunaan
 
 ## Status
 
-**v0.5.1** ([catatan perubahan](../../CHANGELOG.md)) menjalankan pemeriksaan pasar dalam bahasa pembeli, putusan, dan papan peringkat. Setiap putusan mencantumkan pesaing yang dihitung beserta tautan, harga, dan bukti penggunaan. Pasar yang ramai mendapat CROWDED, bukan KILL, beserta uji berikutnya dan keunggulan founder opsional yang didukung bukti. Ia tidak pernah berasumsi tentang apa yang Anda punya, dan bertanya kepada Anda alih-alih membiarkan putusan UNKNOWN. Delapan paket wilayah: global, AS, Inggris dan UE, MENA, Amerika Latin, India, Asia Tenggara, dan Afrika. Bisa dipasang dengan `npx skills` atau sebagai plugin Claude Code. Berikutnya: tahap validasi mendalam yang mencakup bukti permintaan dan kesediaan membayar. Setelah itu, tahap uji di dunia nyata, dengan batas lulus yang ditulis sebelum uji.
+**v0.5.1** ([catatan perubahan](../../CHANGELOG.md)) menjalankan pemeriksaan pasar dalam bahasa pembeli, putusan, dan papan peringkat. Setiap putusan mencantumkan pesaing yang dihitung beserta tautan, harga, dan bukti penggunaan. Pasar yang ramai mendapat CROWDED, bukan KILL, beserta uji berikutnya dan keunggulan founder opsional yang didukung bukti. Ia tidak pernah berasumsi tentang apa yang Anda punya, dan bertanya kepada Anda alih-alih membiarkan putusan UNKNOWN. Delapan paket wilayah: global, AS, Inggris dan UE, MENA, Amerika Latin, India, Asia Tenggara, dan Afrika. Bisa dipasang dengan `npx skills`, sebagai plugin Claude Code, atau sebagai ekstensi Gemini CLI. Berikutnya: tahap validasi mendalam yang mencakup bukti permintaan dan kesediaan membayar. Setelah itu, tahap uji di dunia nyata, dengan batas lulus yang ditulis sebelum uji.
 
 ## Kredit
 

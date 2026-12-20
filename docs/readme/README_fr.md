@@ -21,6 +21,8 @@ les règles qui pourraient le bloquer et les créneaux que personne ne sert. Pui
 
 <a href="../../docs/INSTALL.md"><img alt="Démarrer" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="../../docs/USAGE.md"><img alt="Guide d'utilisation" src="https://img.shields.io/badge/Usage%20guide-30A46C?style=for-the-badge" height="40"></a>
 
+<img src="../../docs/assets/demo.gif" alt="kill-or-build demo" width="820">
+
 </div>
 
 kill-or-build est un skill pour agents qui fait l'étude de marché avant que vous vous lanciez sur une idée. Votre agent cherche comme le font les acheteurs locaux, dans leurs langues, et note chaque concurrent avec un lien, un prix et des signes d'adoption. Il vérifie si une plateforme que l'acheteur utilise déjà propose la fonction, si un seul acteur domine le marché, si des règles l'empêchent et où se trouvent les créneaux non servis. Ensuite, un petit script Python transforme ces preuves en verdict, pour que la réponse ne dépende pas de l'humeur de l'IA. Chaque idée arrive dans un même classement, ce qui permet d'en comparer plusieurs à la fois.
@@ -218,7 +220,7 @@ docs/USAGE.md               guide d'utilisation
 
 ## Statut
 
-La **v0.5.1** ([journal des modifications](../../CHANGELOG.md)) fait la vérification du marché dans les langues de l'acheteur, le verdict et le classement. Chaque verdict liste les concurrents comptés avec lien, prix et adoption. Un marché encombré donne CROWDED, pas KILL, avec un prochain test et un avantage du fondateur facultatif, preuves à l'appui. Il ne suppose jamais ce que vous avez, et il vous pose la question au lieu de laisser un verdict en UNKNOWN. Huit packs de région : global, États-Unis, Royaume-Uni et UE, MENA, Amérique latine, Inde, Asie du Sud-Est et Afrique. Il s'installe avec `npx skills` ou comme plugin Claude Code. Ensuite : une étape de validation approfondie, qui couvre les preuves de demande et la volonté de payer. Puis une étape de test en conditions réelles, avec des critères de réussite écrits avant le test.
+La **v0.5.1** ([journal des modifications](../../CHANGELOG.md)) fait la vérification du marché dans les langues de l'acheteur, le verdict et le classement. Chaque verdict liste les concurrents comptés avec lien, prix et adoption. Un marché encombré donne CROWDED, pas KILL, avec un prochain test et un avantage du fondateur facultatif, preuves à l'appui. Il ne suppose jamais ce que vous avez, et il vous pose la question au lieu de laisser un verdict en UNKNOWN. Huit packs de région : global, États-Unis, Royaume-Uni et UE, MENA, Amérique latine, Inde, Asie du Sud-Est et Afrique. Il s'installe avec `npx skills`, comme plugin Claude Code ou comme extension Gemini CLI. Ensuite : une étape de validation approfondie, qui couvre les preuves de demande et la volonté de payer. Puis une étape de test en conditions réelles, avec des critères de réussite écrits avant le test.
 
 ## Crédits
 

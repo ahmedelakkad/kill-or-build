@@ -48,6 +48,15 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual([p.get("name") for p in market.get("plugins", [])], ["kill-or-build"])
         self.assertTrue((ROOT / "skills" / "kill-or-build" / "SKILL.md").exists())
 
+    def test_gemini_extension_version_matches(self):
+        """The Gemini CLI gallery shows the manifest version; keep it in step with SKILL.md."""
+        import json
+        manifest = json.loads((ROOT / "gemini-extension.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest.get("name"), "kill-or-build")
+        self.assertEqual(manifest.get("version"), skill_version(),
+                         "Bump gemini-extension.json version together with SKILL.md")
+        self.assertTrue(manifest.get("description"))
+
     def test_every_shipped_region_pack_is_described_everywhere(self):
         """A new pack must show up in the regions table and file tree of every README, and in USAGE."""
         packs = sorted(p.stem for p in (ROOT / "skills" / "kill-or-build" / "references" / "regions").glob("*.md")
