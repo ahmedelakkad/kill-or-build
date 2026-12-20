@@ -29,9 +29,21 @@ class Base(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def idea(self, title="Test idea", regions="global", buyer="small UK accountancy firms"):
+    def idea(self, title="Test idea", regions="global", buyer="small UK accountancy firms",
+             founder="User said in chat: solo developer, no audience, 10 hours a week."):
         run(["new", str(self.ws), "--title", title, "--regions", regions, "--buyer", buyer])
-        return self.ws / "ideas" / kob.slugify(title)
+        d = self.ws / "ideas" / kob.slugify(title)
+        if founder is not None:
+            self.set_founder(d, founder)
+        return d
+
+    def set_founder(self, d, text):
+        p = d / "idea.md"
+        md = p.read_text(encoding="utf-8")
+        head, rest = md.split("## Founder resources", 1)
+        body, tail = rest.split("## Notes", 1)
+        comment = body[body.find("<!--"):body.find("-->") + 3]
+        p.write_text(f"{head}## Founder resources\n{comment}\n{text}\n\n## Notes{tail}", encoding="utf-8")
 
     def add_evidence(self, d, rows):
         with (d / "evidence.csv").open("a", encoding="utf-8", newline="") as f:
@@ -60,7 +72,8 @@ class Base(unittest.TestCase):
         for lang in langs:
             self.add_searches(d, region, lang, "competitor", n=3, prefix="X")
 
-    def set_check(self, d, flags=None, wedge=None, premortem="", dissent="", keep_unknown=()):
+    def set_check(self, d, flags=None, wedge=None, premortem="", dissent="", keep_unknown=(), next_test="",
+                  edge=None):
         c = json.loads((d / "check.json").read_text())
         for k in c["flags"]:
             if k not in keep_unknown:
@@ -69,8 +82,11 @@ class Base(unittest.TestCase):
             c["flags"][k] = v
         if wedge:
             c["wedge"] = wedge
+        if edge:
+            c["edge"] = edge
         c["premortem"] = premortem
         c["dissent"] = dissent
+        c["next_test"] = next_test
         (d / "check.json").write_text(json.dumps(c))
 
     def direct_rows(self, n, scale=True, source_type="third_party"):
@@ -90,18 +106,117 @@ class VerdictTests(Base):
         self.assertEqual(r["verdict"], "SURVIVES")
         self.assertEqual(r["flags"]["saturated"]["status"], "not_found")
 
-    def test_saturation_is_computed_and_kill_needs_premortem_and_dissent(self):
+    def test_crowded_market_is_crowded_not_kill(self):
+        """Regression (v0.5.0): rivals existing never kills an idea on its own."""
         d = self.idea()
         self.add_evidence(d, self.direct_rows(5))
         self.cover_global(d)
         self.set_check(d)
-        self.assertEqual(kob.compute(d, self.ws)["verdict"], "INCOMPLETE")
-        self.set_check(d, premortem="Rivals could be weak in our segment.")
-        self.assertEqual(kob.compute(d, self.ws)["verdict"], "INCOMPLETE")
-        self.set_check(d, premortem="p", dissent="d")
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "INCOMPLETE")
+        self.assertTrue(any("next_test" in e for e in r["errors"]))
+        self.set_check(d, next_test="10 calls with buyers who use Rival 0")
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "CROWDED")
+        self.assertEqual(r["confirmed_kill_flags"], [])
+        self.assertTrue(r["crowded"])
+        self.assertEqual(r["market_shape"], "fragmented")
+        self.assertEqual(r["flags"]["saturated"]["status"], "confirmed")
+        self.assertEqual(r["next_test"], "10 calls with buyers who use Rival 0")
+
+    def test_crowded_plus_kill_flag_is_kill_and_shape_concentrated(self):
+        d = self.idea()
+        self.add_evidence(d, self.direct_rows(5) + [
+            {"id": "D2", "kind": "other", "company": "Rival 0", "url": "https://g2.com/rival0"}])
+        self.cover_global(d)
+        self.set_check(d, flags={"dominant_incumbent": {"status": "confirmed", "evidence": ["E0", "D2"]}})
+        self.assertEqual(kob.compute(d, self.ws)["verdict"], "INCOMPLETE")  # premortem + dissent needed
+        self.set_check(d, flags={"dominant_incumbent": {"status": "confirmed", "evidence": ["E0", "D2"]}},
+                       premortem="p", dissent="d")
         r = kob.compute(d, self.ws)
         self.assertEqual(r["verdict"], "KILL")
-        self.assertEqual(r["confirmed_kill_flags"], ["saturated"])
+        self.assertEqual(r["confirmed_kill_flags"], ["dominant_incumbent"])
+        self.assertEqual(r["market_shape"], "concentrated")
+
+    def test_crowded_with_missing_coverage_is_unknown(self):
+        d = self.idea()
+        self.add_evidence(d, self.direct_rows(5))
+        self.add_searches(d, "global", "en", "competitor", n=3)
+        self.set_check(d, next_test="t")
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "UNKNOWN")
+        self.assertTrue(any("crowding is not a kill" in n for n in r["notes"]))
+
+    def test_founder_edge_needs_an_edge_row_and_never_changes_the_label(self):
+        d = self.idea()
+        self.add_evidence(d, self.direct_rows(5))
+        self.cover_global(d)
+        self.set_check(d, next_test="t", edge={"claim": "we already sell to these garages", "evidence": ["E0"]})
+        r = kob.compute(d, self.ws)
+        self.assertEqual((r["verdict"], r["edge"]), ("CROWDED", ""))
+        self.assertTrue(any("edge named but not evidenced" in n for n in r["notes"]))
+        self.add_evidence(d, [{"id": "F1", "kind": "edge", "company": "Founder", "name": "trade orders",
+                               "url": "file:assets/orders-2026.csv", "source_type": "official"}])
+        self.set_check(d, next_test="t", edge={"claim": "we already sell to these garages", "evidence": ["F1"]})
+        r = kob.compute(d, self.ws)
+        self.assertEqual((r["verdict"], r["edge"]), ("CROWDED", "we already sell to these garages"))
+        self.assertFalse(r["errors"])
+
+    def test_founder_resources_must_be_recorded(self):
+        d = self.idea(founder=None)
+        self.cover_global(d)
+        self.set_check(d)
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "INCOMPLETE")
+        self.assertTrue(any("Founder resources" in e for e in r["errors"]))
+        self.assertEqual(r["founder_resources"], "missing")
+
+    def test_unknown_founder_resources_allow_a_verdict_but_no_assumptions(self):
+        d = self.idea(founder="Unknown (not provided)")
+        self.add_evidence(d, self.direct_rows(5))
+        self.cover_global(d)
+        self.set_check(d, next_test="t", keep_unknown=("unreachable_buyer",))
+        r = kob.compute(d, self.ws)
+        self.assertEqual((r["verdict"], r["founder_resources"]), ("CROWDED", "unknown"))
+        self.assertTrue(any("founder resources unknown" in n for n in r["notes"]))
+        # Judging reach without knowing the founder's channels is an assumption.
+        self.set_check(d, next_test="t")
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "INCOMPLETE")
+        self.assertTrue(any("unreachable_buyer" in e for e in r["errors"]))
+
+    def test_no_edge_when_founder_resources_are_unknown(self):
+        d = self.idea(founder="Unknown (not provided)")
+        self.add_evidence(d, self.direct_rows(5) + [{"id": "F1", "kind": "edge", "company": "Founder",
+                                                     "url": "https://founder.example/customers"}])
+        self.cover_global(d)
+        self.set_check(d, next_test="t", keep_unknown=("unreachable_buyer",),
+                       edge={"claim": "existing customers", "evidence": ["F1"]})
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "INCOMPLETE")
+        self.assertTrue(any("no founder edge" in e for e in r["errors"]))
+
+    def test_new_idea_template_has_an_empty_founder_section(self):
+        d = self.idea(founder=None)
+        self.assertEqual(kob.section_text(d / "idea.md", "Founder resources"), "")
+        self.set_founder(d, "Unknown (not provided)")
+        self.assertEqual(kob.section_text(d / "idea.md", "Founder resources"), "Unknown (not provided)")
+
+    def test_weak_edge_is_noted(self):
+        d = self.idea()
+        self.add_evidence(d, self.direct_rows(5) + [{"id": "F1", "kind": "edge", "company": "Founder",
+                                                     "url": "https://founder.example/case"}])
+        self.cover_global(d)
+        self.set_check(d, next_test="t", edge={"claim": "cheaper and uses AI", "evidence": ["F1"]})
+        r = kob.compute(d, self.ws)
+        self.assertTrue(any("weak differentiation" in n for n in r["notes"]))
+
+    def test_file_url_only_allowed_for_edge_rows(self):
+        d = self.idea()
+        self.add_evidence(d, [{"id": "E1", "kind": "direct", "company": "A", "url": "file:x.pdf"}])
+        self.cover_global(d)
+        self.set_check(d)
+        self.assertEqual(kob.compute(d, self.ws)["verdict"], "INCOMPLETE")
 
     def test_one_company_counted_once_across_domains(self):
         d = self.idea()
@@ -123,10 +238,10 @@ class VerdictTests(Base):
                  "url": f"https://apps.salla.sa/app/{i}", "scale": "10 reviews"} for i in range(5)]
         self.add_evidence(d, rows)
         self.cover_global(d)
-        self.set_check(d, premortem="p", dissent="d")
+        self.set_check(d, next_test="t")
         r = kob.compute(d, self.ws)
         self.assertEqual(r["direct_same_buyer"], 5)
-        self.assertEqual(r["verdict"], "KILL")
+        self.assertEqual(r["verdict"], "CROWDED")
 
     def test_prelaunch_rivals_do_not_count(self):
         d = self.idea()
@@ -276,13 +391,15 @@ class VerdictTests(Base):
         self.assertFalse(slug.endswith(("-for", "-and", "-in", "-of", "-the")), slug)
         self.assertEqual(kob.slugify("Short idea for clinics"), "short-idea-for-clinics")
 
-    def test_wedge_turns_saturation_kill_into_pivot(self):
+    def test_wedge_turns_crowded_into_pivot(self):
         d = self.idea()
         self.add_evidence(d, self.direct_rows(6) + [{"id": "W1", "kind": "demand", "name": "gap",
                                                      "url": "https://reviews.example/gap"}])
         self.cover_global(d)
-        self.set_check(d, wedge={"segment": "Arabic-first clinics", "evidence": ["W1"], "why_unserved": "x"},
-                       premortem="p", dissent="d")
+        wedge = {"segment": "Arabic-first clinics", "evidence": ["W1"], "why_unserved": "x"}
+        self.set_check(d, wedge=wedge, next_test="t")
+        self.assertEqual(kob.compute(d, self.ws)["verdict"], "INCOMPLETE")  # PIVOT needs premortem + dissent
+        self.set_check(d, wedge=wedge, premortem="p", dissent="d", next_test="t")
         self.assertEqual(kob.compute(d, self.ws)["verdict"], "PIVOT")
 
     def test_wedge_can_cite_verified_empty_search(self):
@@ -291,7 +408,7 @@ class VerdictTests(Base):
         self.cover_global(d)
         self.add_searches(d, "global", "en", "competitor", status="empty_verified", prefix="EMPTY")
         sid = "EMPTY-global-en-competitor-empty_verified-search-0"
-        self.set_check(d, wedge={"segment": "s", "evidence": [sid]}, premortem="p", dissent="d")
+        self.set_check(d, wedge={"segment": "s", "evidence": [sid]}, premortem="p", dissent="d", next_test="t")
         self.assertEqual(kob.compute(d, self.ws)["verdict"], "PIVOT")
 
     def test_wedge_citing_a_competitor_row_is_not_enough(self):
@@ -299,9 +416,9 @@ class VerdictTests(Base):
         self.add_evidence(d, self.direct_rows(6))
         self.cover_global(d)
         self.set_check(d, wedge={"segment": "s", "evidence": ["E0"], "why_unserved": "rivals all serve it"},
-                       premortem="p", dissent="d")
+                       premortem="p", dissent="d", next_test="t")
         r = kob.compute(d, self.ws)
-        self.assertEqual(r["verdict"], "KILL")
+        self.assertEqual(r["verdict"], "CROWDED")
         self.assertEqual(r["no_wedge_reason"], "rivals all serve it")
 
     def test_wedge_does_not_rescue_platform_native(self):
@@ -318,7 +435,8 @@ class VerdictTests(Base):
                        wedge={"segment": "s", "evidence": ["W1"]}, premortem="p", dissent="d")
         r = kob.compute(d, self.ws)
         self.assertEqual(r["verdict"], "KILL")
-        self.assertEqual(set(r["confirmed_kill_flags"]), {"platform_native", "saturated"})
+        self.assertEqual(r["confirmed_kill_flags"], ["platform_native"])
+        self.assertTrue(r["crowded"])
         self.assertEqual(r["platform_native"], ["Canva"])
 
     def test_platform_rows_without_confirmed_flag_show_as_overlap(self):
@@ -447,7 +565,7 @@ class VerdictTests(Base):
         (self.ws / "config.json").write_text(json.dumps(cfg))
         self.add_evidence(d, self.direct_rows(2))
         self.cover_global(d)
-        self.set_check(d, premortem="p", dissent="d")
+        self.set_check(d, next_test="t")
         cwd = os.getcwd()
         try:
             os.chdir(d)
@@ -455,7 +573,7 @@ class VerdictTests(Base):
         finally:
             os.chdir(cwd)
         self.assertEqual(r["slug"], kob.slugify("Test idea"))
-        self.assertEqual(r["verdict"], "KILL")  # threshold 2 came from config.json
+        self.assertEqual(r["verdict"], "CROWDED")  # threshold 2 came from config.json
 
     def test_idea_language_override_narrows_a_multi_country_pack(self):
         d = self.idea(title="Germany only", regions="uk-eu")
@@ -474,9 +592,12 @@ class VerdictTests(Base):
 
     def test_early_exit_kill_is_noted(self):
         d = self.idea()
-        self.add_evidence(d, self.direct_rows(5))
+        self.add_evidence(d, self.direct_rows(1) + [
+            {"id": "P1", "kind": "platform_native", "company": "Canva", "url": "https://canva.com/magic",
+             "source_type": "official"}])
         self.add_searches(d, "global", "en", "competitor", n=3)
-        self.set_check(d, premortem="p", dissent="d")
+        self.set_check(d, flags={"platform_native": {"status": "confirmed", "evidence": ["P1"]}},
+                       premortem="p", dissent="d")
         r = kob.compute(d, self.ws)
         self.assertEqual(r["verdict"], "KILL")
         self.assertTrue(any("before full search coverage" in n for n in r["notes"]))
@@ -550,9 +671,12 @@ class VerdictTests(Base):
 class BoardTests(Base):
     def test_board_orders_by_tier_then_rivals(self):
         a = self.idea("Alpha")
-        self.add_evidence(a, self.direct_rows(5))
+        self.add_evidence(a, self.direct_rows(1) + [
+            {"id": "P1", "kind": "platform_native", "company": "Canva", "url": "https://canva.com/magic",
+             "source_type": "official"}])
         self.cover_global(a)
-        self.set_check(a, premortem="p", dissent="d")
+        self.set_check(a, flags={"platform_native": {"status": "confirmed", "evidence": ["P1"]}},
+                       premortem="p", dissent="d")
         b = self.idea("Beta")
         self.add_evidence(b, self.direct_rows(2))
         self.cover_global(b)
@@ -567,6 +691,26 @@ class BoardTests(Base):
         self.assertTrue((a / "verdict.json").exists())
         self.assertIn("status: kill", (a / "idea.md").read_text())
         self.assertIn("status: survives", (c / "idea.md").read_text())
+
+    def test_board_puts_crowded_between_pivot_and_kill_and_edge_first(self):
+        crowded_plain = self.idea("Crowded plain")
+        self.add_evidence(crowded_plain, self.direct_rows(5))
+        self.cover_global(crowded_plain)
+        self.set_check(crowded_plain, next_test="t")
+        crowded_edge = self.idea("Crowded with edge")
+        self.add_evidence(crowded_edge, self.direct_rows(7) + [
+            {"id": "F1", "kind": "edge", "company": "Founder", "url": "file:orders.csv"}])
+        self.cover_global(crowded_edge)
+        self.set_check(crowded_edge, next_test="landed-cost sheet", edge={"claim": "existing trade buyers",
+                                                                          "evidence": ["F1"]})
+        code, out = run(["board", str(self.ws)])
+        lines = [line for line in out.splitlines() if line.startswith("| ") and "ideas/" in line]
+        self.assertEqual([line.split("](")[0].split("[")[1] for line in lines], ["Crowded with edge", "Crowded plain"])
+        self.assertIn("**CROWDED**", lines[0])
+        self.assertIn("edge: existing trade buyers", lines[0])
+        self.assertIn("next test: landed-cost sheet", lines[0])
+        self.assertIn("crowded (fragmented)", lines[1])
+        self.assertIn("status: crowded", (crowded_plain / "idea.md").read_text())
 
 
 if __name__ == "__main__":

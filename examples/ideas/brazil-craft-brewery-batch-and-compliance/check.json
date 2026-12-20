@@ -1,23 +1,88 @@
 {
   "checked_on": "2026-12-20",
   "flags": {
-    "platform_native":     {"status": "not_found", "evidence": ["E19", "E20", "E21"], "note": "Bling and Omie (common Brazilian SMB ERPs) ship only generic lot fields on production orders, with no brewing records and no MAPA/Bloco K outputs; Odoo has a microbrewery page but is not the majority system. Partial overlap only. The brewery's vertical system of record in Brazil is the brewery ERPs counted as direct rivals."},
-    "saturated":           {"status": "unknown", "evidence": [], "note": "computed by kob.py; leave as is"},
-    "dominant_incumbent":  {"status": "not_found", "evidence": ["E1", "E3", "E4", "E5"], "note": "Split market: BeerSales claims 700-800 businesses (breweries + distributors + brewpubs), BierHeld 400+, ArBrain 300+, against about 1,954 registered breweries (E40). No single player with 10k+ customers or a clear majority."},
-    "done_for_you_labour": {"status": "not_found", "evidence": [], "note": "Idea is software; the paperwork is generated from batch records, not founder hours."},
-    "regulatory_blocker":  {"status": "not_found", "evidence": ["E27", "E29"], "note": "No licence is needed to sell record-keeping/compliance software. Regulation (Decreto 12.709/2025 autocontrole, Imposto Seletivo 2027) forces demand rather than blocking it."},
-    "tarpit":              {"status": "not_found", "evidence": ["E27", "E30"], "note": "Close to 'a feature vertical incumbents already sell rebuilt standalone', but there is an evidenced why-now (Decreto 12.709/2025 autocontrole; Imposto Seletivo from Feb 2027), so the tarpit rule as written is not met."},
-    "precedent_failure":   {"status": "not_found", "evidence": ["E34"], "note": "Craftt (US brewery inventory SaaS) is out of business, reason not found; no Brazilian shutdowns found. Category consolidates by acquisition (Next Glass bought Ekos, E35) rather than dying."},
-    "platform_dependency": {"status": "not_found", "evidence": [], "note": "Depends on government systems (SEFAZ NF-e, SPED, SIPEAGRO) which are mandatory public infrastructure, not a single private platform policy."},
-    "ai_commodity":        {"status": "not_found", "evidence": ["E23"], "note": "ChatGPT/Claude can produce log templates, but cannot be the system of record or issue NF-e/SPED files."},
-    "unreachable_buyer":   {"status": "unknown", "evidence": [], "note": "Founder profile in config.json is empty. Channels exist (Abracerva, Brasil Brau with 95 exhibitors) but founder access is unknown."}
+    "platform_native": {
+      "status": "not_found",
+      "evidence": [
+        "E19",
+        "E20",
+        "E21"
+      ],
+      "note": "Bling and Omie (common Brazilian SMB ERPs) ship only generic lot fields on production orders, with no brewing records and no MAPA/Bloco K outputs; Odoo has a microbrewery page but is not the majority system. Partial overlap only. The brewery's vertical system of record in Brazil is the brewery ERPs counted as direct rivals."
+    },
+    "saturated": {
+      "status": "unknown",
+      "evidence": [],
+      "note": "computed by kob.py; leave as is"
+    },
+    "dominant_incumbent": {
+      "status": "not_found",
+      "evidence": [
+        "E1",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "note": "Split market: BeerSales claims 700-800 businesses (breweries + distributors + brewpubs), BierHeld 400+, ArBrain 300+, against about 1,954 registered breweries (E40). No single player with 10k+ customers or a clear majority."
+    },
+    "done_for_you_labour": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "Idea is software; the paperwork is generated from batch records, not founder hours."
+    },
+    "regulatory_blocker": {
+      "status": "not_found",
+      "evidence": [
+        "E27",
+        "E29"
+      ],
+      "note": "No licence is needed to sell record-keeping/compliance software. Regulation (Decreto 12.709/2025 autocontrole, Imposto Seletivo 2027) forces demand rather than blocking it."
+    },
+    "tarpit": {
+      "status": "not_found",
+      "evidence": [
+        "E27",
+        "E30"
+      ],
+      "note": "Close to 'a feature vertical incumbents already sell rebuilt standalone', but there is an evidenced why-now (Decreto 12.709/2025 autocontrole; Imposto Seletivo from Feb 2027), so the tarpit rule as written is not met."
+    },
+    "precedent_failure": {
+      "status": "not_found",
+      "evidence": [
+        "E34"
+      ],
+      "note": "Craftt (US brewery inventory SaaS) is out of business, reason not found; no Brazilian shutdowns found. Category consolidates by acquisition (Next Glass bought Ekos, E35) rather than dying."
+    },
+    "platform_dependency": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "Depends on government systems (SEFAZ NF-e, SPED, SIPEAGRO) which are mandatory public infrastructure, not a single private platform policy."
+    },
+    "ai_commodity": {
+      "status": "not_found",
+      "evidence": [
+        "E23"
+      ],
+      "note": "ChatGPT/Claude can produce log templates, but cannot be the system of record or issue NF-e/SPED files."
+    },
+    "unreachable_buyer": {
+      "status": "unknown",
+      "evidence": [],
+      "note": "Founder profile in config.json is empty. Channels exist (Abracerva, Brasil Brau with 95 exhibitors) but founder access is unknown."
+    }
   },
   "wedge": {
     "segment": "",
     "evidence": [],
     "why_unserved": "Every segment tried is already served: Imposto Seletivo small-producer paperwork (FazNota NF-e already applies the litres-of-alcohol reduction, E31); contract/cigano brewers (BrewControl sells a Cigano plan at R$129/mo, E6, and MAPA registration sits with the host plant, E33); Decreto 12.709 autocontrole records (Pomum checklist E13, BeerSales 'atenda ao Bloco K e MAPA' E1, Beer Mash 'Rastreabilidade MAPA' E9); nano/free tier (Foambyte free E16, Beer Mash no mandatory fee E9); Portuguese UI (all Brazilian vendors). No empty_verified search, demand row or review complaint was found."
   },
+  "edge": {
+    "claim": "",
+    "evidence": [],
+    "note": "Founder profile in config.json is empty: no edge on file."
+  },
+  "next_test": "Before building: ask 10 responsaveis tecnicos (via Abracerva or MAPA consultancies) to show the last Decreto 12.709 autocontrole binder they produced and which software made it. Build only if most still assemble it by hand despite BeerSales/ArBrain, and 2+ will pre-pay or refer breweries.",
   "classification_rule": "A rival is direct if it sells brewery production/batch management software to Brazilian craft breweries (Portuguese, Brazil-targeted); it need not generate every MAPA/tax document, because the buyer pays for the production-records job. Generic ERPs without a brewery module are adjacent. Global brewery software counts as same_buyer=yes only with a pt-BR UI or other Brazil targeting (evidence-rules.md), otherwise unclear.",
-  "premortem": "We skipped this idea and a year later someone won with it. Why? (1) Decreto 12.709/2025 made autocontrole programs auditable and the Imposto Seletivo started in Feb 2027; incumbents were slow (BrewControl's fiscal module still in homologation, Beer Mash does not issue NF-e), so a compliance-first product that turned batch logs into MAPA autocontrole binders and IS small-producer proofs took the switching wave. (2) The incumbents' claims of 300-800 customers include distributors and brewpubs, so many of the ~1,954 plants may still run on spreadsheets plus an accountant, and a cheap compliance-first tool reached them through Abracerva and the responsible technicians (responsaveis tecnicos) who serve many breweries. (3) Incumbent claims about 'MAPA' support are vendor marketing; if they only track lots, the actual paperwork gap was real. Why the kill still stands: at least five Brazil-targeted, live brewery systems sell this exact job in Portuguese, four with customer counts in the hundreds, and two (BeerSales, ArBrain) explicitly claim the fiscal/MAPA outputs; no gap signal was found for any segment.",
+  "premortem": "We skipped this idea and a year later someone won with it. Why? (1) Decreto 12.709/2025 made autocontrole programs auditable and the Imposto Seletivo started in Feb 2027; incumbents were slow (BrewControl's fiscal module still in homologation, Beer Mash does not issue NF-e), so a compliance-first product that turned batch logs into MAPA autocontrole binders and IS small-producer proofs took the switching wave. (2) The incumbents' claims of 300-800 customers include distributors and brewpubs, so many of the ~1,954 plants may still run on spreadsheets plus an accountant, and a cheap compliance-first tool reached them through Abracerva and the responsible technicians (responsaveis tecnicos) who serve many breweries. (3) Incumbent claims about 'MAPA' support are vendor marketing; if they only track lots, the actual paperwork gap was real. Why it is CROWDED, not SURVIVES: at least five Brazil-targeted, live brewery systems sell this exact job in Portuguese, four with customer counts in the hundreds, and two (BeerSales, ArBrain) explicitly claim the fiscal/MAPA outputs; no gap signal was found for any segment.",
   "dissent": "Strongest case for PIVOT/SURVIVES: adoption claims are vendor claims (one third-party article for BeerSales), several rivals are young or demo-only (BeerOps has 3 breweries, INEXSIS and DIV KEG show no customers), and no source shows any rival actually producing the Decreto 12.709 autocontrole documentation or IS small-producer volume proof end to end. A founder with access to responsaveis tecnicos or MAPA consultancies (E25, E26) could distribute a compliance-first product through them. But the founder profile is empty, and without a demand row, a review complaint or an empty search for that segment, this is a hypothesis to test with buyer interviews, not an evidenced wedge."
 }

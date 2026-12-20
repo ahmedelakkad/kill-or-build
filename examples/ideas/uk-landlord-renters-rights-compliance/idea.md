@@ -4,7 +4,7 @@ slug: uk-landlord-renters-rights-compliance
 regions: [uk-eu]
 languages: [en]
 buyer: UK private landlord (individual) with 1-5 let properties in England, self-managing
-status: kill
+status: crowded
 created: 2026-12-20
 pivot_of:
 ---
@@ -29,6 +29,13 @@ For self-managing UK private landlords with 1-5 properties who struggle to know 
 - **Founder's angle:** unknown (not asked).
 - **Classification rule:** a rival is `direct` if a small landlord can sign up and pay (or use free) for software that tracks their property compliance obligations/certificate deadlines AND stores the documents/evidence, sold to UK landlords. Full property-management suites aimed at self-managing small UK landlords that include compliance tracking + document storage count as `direct`. Pure guidance (articles, checklists) is `diy`/`adjacent`; letting agents are `indirect`.
 - Checking: Renters' Rights Act compliance tracking + evidence storage for self-managing UK private landlords with 1-5 properties in uk-eu (UK, English).
+
+## Founder resources
+<!-- What the person or company running this check actually has for THIS idea: skills, team, time, budget, customers,
+     supply, audience, partners, licences. Write only what the user told you, and say where (chat or config.json `founder`).
+     Never infer it from the idea, a company name, a website or memory. If you don't know, ask during intake.
+     If the user declines, said "just run it", or nobody can be asked, write exactly: Unknown (not provided) -->
+Unknown (not provided)
 
 ## Notes
 <!-- Anything a reviewer needs: language overrides (and why), classification decisions, search problems. -->

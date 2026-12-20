@@ -32,7 +32,7 @@ A region pack tells the agent which languages buyers search in and where to find
 The English `README.md` is the source of truth. Translations live in `docs/readme/README_<code>.md`.
 
 - Keep commands, code blocks, links, headings and table rows in the same places, because `tests/test_readme_translations.py` checks them.
-- Keep verdict words (`KILL`, `PIVOT`, `UNKNOWN`, `SURVIVES`) and product names in English.
+- Keep verdict words (`KILL`, `PIVOT`, `CROWDED`, `UNKNOWN`, `SURVIVES`) and product names in English.
 - To add a language, add the file, add it to the language bar at the top of every README, and run the tests.
 - Plain, natural sentences beat a word-for-word translation.
 

@@ -13,6 +13,8 @@
     "unreachable_buyer":   {"status": "unknown", "evidence": [], "note": ""}
   },
   "wedge": {"segment": "", "evidence": [], "why_unserved": ""},
+  "edge": {"claim": "", "evidence": [], "note": ""},
+  "next_test": "",
   "classification_rule": "",
   "premortem": "",
   "dissent": ""

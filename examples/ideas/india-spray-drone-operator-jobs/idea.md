@@ -28,6 +28,13 @@ For Indian agri-drone spraying service operators who juggle farmer bookings, fie
 - Classification rule as refined during research (copied to check.json `classification_rule`): direct only if the operator can use it for their OWN farmer bookings/job orders AND per-acre billing or spray records. Lead-supply marketplaces / OEM-aggregator networks whose operator apps only handle jobs the network sends (Leher, Tatya, AgriWings, Salam Kisan, Sky Spray, Spradel, kisan.ag) are `adjacent`.
 - Checking: farmer booking, field planning, spray logging and per-acre billing for agri-drone spraying operators in India (global + india).
 
+## Founder resources
+<!-- What the person or company running this check actually has for THIS idea: skills, team, time, budget, customers,
+     supply, audience, partners, licences. Write only what the user told you, and say where (chat or config.json `founder`).
+     Never infer it from the idea, a company name, a website or memory. If you don't know, ask during intake.
+     If the user declines, said "just run it", or nobody can be asked, write exactly: Unknown (not provided) -->
+Unknown (not provided)
+
 ## Notes
 - Region pack `india` did not ship; drafted via discovery and saved to `<workspace>/regions/india.md` (status: draft). Languages: en, hi.
 - Sensitivity: the verdict depends on classification. 4 India same-buyer direct rivals are counted (BhuMeet, MatruOS, Drocon DCB OS, GullySystem); threshold is 5. Leher's Drone Partner app says it manages "orders coming from multiple sources" (E14) and Tatya Mitra has a lead-to-payment "Business OS" (E15); counting either as direct would confirm saturation (BhuMeet carries the adoption evidence). Two Odoo modules (DevIntelle, FlowStack) are `unclear` because they show no India-specific currency, language, or customers.

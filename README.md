@@ -26,7 +26,7 @@ kill-or-build is an agent skill that does the market research before you commit 
 
 Use it to vet a new idea, compare a list of ideas, map competitors for a product you already run, find a gap in a crowded market, or check a country before you expand into it. More uses are in "Also useful for" below.
 
-Ideas are only killed on hard evidence. Having competitors is not enough, and a crowded market with an evidenced gap gets PIVOT.
+Ideas are only killed on hard evidence. Having competitors is never enough: a crowded market gets CROWDED (people pay for this, you need an edge) with one cheap test to run before building, and a crowded market with an evidenced gap gets PIVOT.
 
 It works with Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot and any other agent that can read a `SKILL.md`, search the web and run Python.
 
@@ -60,8 +60,9 @@ Most idea validators ask an LLM to score your idea out of 10. Those scores infla
 | "There are some competitors" | Counts live rivals selling the same job to the same buyer, one per company |
 | Searches in English | Searches in the buyer's languages and on local marketplaces, app stores, job boards and funding news |
 | A failed search reads as "no competitors" | A failed or blocked search counts as unknown, never as an empty market |
-| Crowded means dead | Crowded, with an evidenced unserved segment, means PIVOT, not KILL |
+| Crowded means dead | Crowded means CROWDED: demand is proven, you need an edge, and it names the cheap test that settles it. An evidenced unserved segment means PIVOT |
 | Agrees with you | Every KILL needs a reverse premortem and the strongest case against it |
+| Guesses who you are | Asks what you or your company actually have and never assumes it. A proven advantage (customers, supply, audience) ranks the idea without bending the verdict |
 
 ## How it works
 
@@ -69,7 +70,7 @@ Most idea validators ask an LLM to score your idea out of 10. Those scores infla
 your idea
    │
    ▼
-1. Intake      up to 4 quick questions: who pays, what job, which regions
+1. Intake      up to 5 quick questions: who pays, what job, which regions, what you have
    │
    ▼
 2. Search      global baseline + region packs, in each region's languages
@@ -80,9 +81,9 @@ your idea
    │           searches.csv  (every query and fetch, failures included)
    ▼
 4. Judge       check.json: kill flags citing evidence ids, wedge,
-   │           premortem, dissent
+   │           founder edge, next test, premortem, dissent
    ▼
-5. Compute     kob.py verdict  →  KILL / PIVOT / UNKNOWN / SURVIVES
+5. Compute     kob.py verdict  →  KILL / PIVOT / CROWDED / UNKNOWN / SURVIVES
    │
    ▼
 6. Rank        kob.py board    →  LEADERBOARD.md
@@ -94,23 +95,24 @@ The agent does the searching and reading. The script does the judging, so the ve
 
 | Verdict | Meaning | What to do next |
 |---|---|---|
-| **KILL** | A hard kill flag is confirmed with sources | Archive it, and note what would make you look again |
-| **PIVOT** | Crowded, but one segment is evidenced as unserved | Run the check again on the narrower idea |
+| **KILL** | A hard blocker is confirmed with sources: a platform the buyer uses ships it, one player owns the job, a rule you can't get past, or it's labour, not a product | Archive it, and note what would make you look again |
+| **PIVOT** | Crowded or owned, but one segment is evidenced as unserved | Run the next test, then check the narrower idea |
+| **CROWDED** | Enough live rivals with real customers. Buyers already pay for this, so there's a market, but no unserved segment was found | Not dead. Run the next test it names to see if your edge is real. Build only if it passes |
 | **UNKNOWN** | Not enough evidence either way. This is not a pass | Do the missing research it lists |
 | **SURVIVES** | Full search coverage and nothing killed it | Deeper validation and buyer conversations. It is not a "go" |
 | **INCOMPLETE** | The evidence files are missing or malformed | The agent fixes them and runs the verdict again |
 
-See three real runs, with every file the agent wrote, in [examples](examples/README.md): one SURVIVES and two KILLs.
+See three real runs, with every file the agent wrote, in [examples](examples/README.md): one SURVIVES and two CROWDED.
 
 ### Kill flags
 
-| Hard flag (kills) | Confirmed when |
+| Hard flag | Confirmed when |
 |---|---|
-| `platform_native` | A platform the buyer already pays for ships this as a generally available feature. One official page is enough |
-| `saturated` | 5 or more live direct rivals sell to the same buyer, and at least one shows real adoption. Computed by the script |
-| `dominant_incumbent` | One player clearly owns the job for this buyer. Needs 2 sources on different domains |
-| `done_for_you_labour` | Revenue scales with the founder's hours, not with software |
-| `regulatory_blocker` | It needs a licence or faces a ban the founder can't realistically get past |
+| `platform_native` (kills) | A platform the buyer already pays for ships this as a generally available feature. One official page is enough |
+| `saturated` (gives CROWDED, never kills) | 5 or more live direct rivals sell to the same buyer, and at least one shows real adoption. Computed by the script |
+| `dominant_incumbent` (kills) | One player clearly owns the job for this buyer. Needs 2 sources on different domains |
+| `done_for_you_labour` (kills) | Revenue scales with the founder's hours, not with software |
+| `regulatory_blocker` (kills) | It needs a licence or faces a ban the founder can't realistically get past |
 
 Soft flags show on the leaderboard as warnings but never kill: `tarpit`, `precedent_failure`, `platform_dependency`, `ai_commodity` and `unreachable_buyer`.
 
@@ -214,7 +216,7 @@ docs/USAGE.md               usage guide
 
 ## Status
 
-**v0.4.1** ([changelog](CHANGELOG.md)) does the market check in the buyer's languages, the verdict and the leaderboard. Each verdict lists the counted rivals with link, price and adoption. Eight region packs: global, US, UK and EU, MENA, Latin America, India, Southeast Asia and Africa. It installs with `npx skills` or as a Claude Code plugin. Next: a deep-validation stage covering demand evidence and willingness to pay. After that, a real-world test stage, with pass bars written before the test.
+**v0.5.0** ([changelog](CHANGELOG.md)) does the market check in the buyer's languages, the verdict and the leaderboard. Each verdict lists the counted rivals with link, price and adoption. A crowded market is CROWDED, not KILL, with a next test and an optional evidenced founder edge. Eight region packs: global, US, UK and EU, MENA, Latin America, India, Southeast Asia and Africa. It installs with `npx skills` or as a Claude Code plugin. Next: a deep-validation stage covering demand evidence and willingness to pay. After that, a real-world test stage, with pass bars written before the test.
 
 ## Credits
 

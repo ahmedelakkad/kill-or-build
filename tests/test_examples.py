@@ -17,8 +17,8 @@ import kob  # noqa: E402
 EXAMPLES = ROOT / "examples"
 EXPECTED = {
     "india-spray-drone-operator-jobs": "SURVIVES",
-    "uk-landlord-renters-rights-compliance": "KILL",
-    "brazil-craft-brewery-batch-and-compliance": "KILL",
+    "uk-landlord-renters-rights-compliance": "CROWDED",
+    "brazil-craft-brewery-batch-and-compliance": "CROWDED",
 }
 
 

@@ -5,10 +5,10 @@
     "global",
     "uk-eu"
   ],
-  "verdict": "KILL",
-  "confirmed_kill_flags": [
-    "saturated"
-  ],
+  "verdict": "CROWDED",
+  "confirmed_kill_flags": [],
+  "crowded": true,
+  "market_shape": "fragmented",
   "unsupported_kill_flags": [],
   "unknown_kill_flags": [],
   "warnings": [],
@@ -165,12 +165,16 @@
   ],
   "wedge": "",
   "no_wedge_reason": "No unserved segment found: RRA-specific obligation checks + evidence packs (TenancyVault, Landlord Studio), 1-5 property self-managers (PropReady, Landlord Checkmate), England-only (ComplyWithMe), all UK nations (Letavo) and overseas landlords (August, PropReady, LetCompliance) are all already served; a Polish-language search (S51) was empty but has no demand or review signal and only one phrasing.",
+  "founder_resources": "unknown",
+  "edge": "",
+  "next_test": "Before building: 15 calls with English landlords of 1-5 properties who already use Landlord Studio, August or a free tracker. Ask what they did for the last Section 8 or PRS Database step and what broke. Build only if 5+ name the same unsolved step, or a landlord association or deposit scheme agrees to distribute.",
   "classification_rule": "A rival is direct if a UK small landlord can sign up (free or paid) for software that tracks their property compliance obligations/certificate deadlines AND stores documents/evidence. Full landlord-management apps aimed at self-managing small UK landlords that include compliance tracking + document storage count as direct. Guidance-only checklists are diy; letting agents/audit services are indirect; accounting-only landlord apps are adjacent.",
   "checked_on": "2026-12-20",
   "stale": false,
   "errors": [],
   "notes": [
-    "languages for 'uk-eu' set by idea.md: en (pack lists en, de, fr, es)"
+    "languages for 'uk-eu' set by idea.md: en (pack lists en, de, fr, es)",
+    "founder resources unknown: no edge, reach or capability was judged. Ask the user before acting on this verdict; the next test should start by confirming what they have"
   ],
   "flags": {
     "platform_native": {
@@ -251,12 +255,12 @@
       "note": "ChatGPT or the free MHCLG checklist can produce a to-do list, but not dated reminders per property or a stored evidence trail."
     },
     "unreachable_buyer": {
-      "status": "not_found",
+      "status": "unknown",
       "evidence": [
         "E19",
         "E24"
       ],
-      "note": "Small landlords gather in free channels (OpenRent community, r/UKRenting, landlord Facebook groups) where rivals already post; founder profile in config.json is empty."
+      "note": "Founder resources unknown (not provided), so reach can't be judged. Channels exist (OpenRent community, r/UKRenting, landlord Facebook groups) where rivals already post."
     }
   }
 }

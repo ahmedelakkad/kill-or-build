@@ -27,7 +27,7 @@ kill-or-build, bir fikre bağlanmadan önce pazar araştırmasını yapan bir aj
 
 Yeni bir fikri sınamak, bir fikir listesini karşılaştırmak, zaten yürüttüğünüz bir ürünün rakiplerini haritalamak, kalabalık bir pazarda boşluk bulmak ya da genişlemeden önce bir ülkeyi incelemek için kullanın. Diğer kullanım alanları aşağıda "Şunlar için de faydalı" bölümünde.
 
-Fikirler yalnızca sağlam kanıtla elenir. Rakiplerin olması yeterli değildir ve kanıtlanmış bir boşluğu olan kalabalık bir pazar PIVOT alır.
+Fikirler yalnızca sağlam kanıtla elenir. Rakiplerin olması asla yeterli değildir: kalabalık bir pazar CROWDED alır (insanlar bunun için para ödüyor, sizin bir avantaja ihtiyacınız var) ve geliştirmeden önce yapılacak ucuz bir test önerilir. Kanıtlanmış bir boşluğu olan kalabalık bir pazar ise PIVOT alır.
 
 Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot ve bir `SKILL.md` dosyasını okuyabilen, web'de arama yapabilen ve Python çalıştırabilen diğer tüm ajanlarla çalışır.
 
@@ -61,8 +61,9 @@ Yeni misiniz? [Kurulum kılavuzu](../../docs/INSTALL.md) desteklenen tüm ajanla
 | "Bazı rakipler var" | Aynı işi aynı alıcıya satan aktif rakipleri, her şirketten bir tane olacak şekilde sayar |
 | İngilizce arar | Alıcının dillerinde ve yerel pazar yerlerinde, uygulama mağazalarında, iş ilanı sitelerinde ve yatırım haberlerinde arar |
 | Başarısız bir arama "rakip yok" diye okunur | Başarısız ya da engellenen bir arama bilinmiyor sayılır, asla boş pazar sayılmaz |
-| Kalabalık demek ölü demek | Kalabalık ama hizmet almayan bir segment kanıtlanmışsa PIVOT demektir, KILL değil |
+| Kalabalık demek ölü demek | Kalabalık demek CROWDED demektir: talep kanıtlanmıştır, bir avantaja ihtiyacınız vardır ve meseleyi netleştirecek ucuz testi söyler. Hizmet almayan bir segment kanıtlanmışsa PIVOT demektir |
 | Size hak verir | Her KILL için ters bir premortem ve ona karşı en güçlü argüman gerekir |
+| Kim olduğunuzu tahmin eder | Sizin ya da şirketinizin gerçekte neye sahip olduğunu sorar ve asla varsaymaz. Kanıtlanmış bir avantaj (müşteriler, tedarik, kitle) fikrin sıralamasını etkiler, ama kararı değiştirmez |
 
 ## Nasıl çalışır
 
@@ -70,7 +71,7 @@ Yeni misiniz? [Kurulum kılavuzu](../../docs/INSTALL.md) desteklenen tüm ajanla
 fikriniz
    │
    ▼
-1. Giriş       en fazla 4 kısa soru: kim ödüyor, hangi iş, hangi bölgeler
+1. Giriş       en fazla 5 kısa soru: kim ödüyor, hangi iş, hangi bölgeler, elinizde ne var
    │
    ▼
 2. Arama       küresel temel + bölge paketleri, her bölgenin dillerinde
@@ -81,9 +82,9 @@ fikriniz
    │           searches.csv  (her sorgu ve sayfa çekme, başarısızlar dahil)
    ▼
 4. Yargı       check.json: kanıt kimliklerine atıf yapan kill bayrakları, giriş noktası,
-   │           premortem, karşı görüş
+   │           kurucu avantajı, sonraki test, premortem, karşı görüş
    ▼
-5. Hesap       kob.py verdict  →  KILL / PIVOT / UNKNOWN / SURVIVES
+5. Hesap       kob.py verdict  →  KILL / PIVOT / CROWDED / UNKNOWN / SURVIVES
    │
    ▼
 6. Sıralama    kob.py board    →  LEADERBOARD.md
@@ -95,23 +96,24 @@ Arama ve okuma işini ajan yapar. Yargılama işini betik yapar, bu yüzden kara
 
 | Karar | Anlamı | Sonra ne yapılmalı |
 |---|---|---|
-| **KILL** | Kesin bir kill bayrağı kaynaklarla doğrulandı | Arşivleyin ve sizi yeniden bakmaya neyin yönelteceğini not edin |
-| **PIVOT** | Kalabalık, ama bir segmentin hizmet almadığı kanıtlandı | Daha dar fikir için kontrolü yeniden çalıştırın |
+| **KILL** | Kesin bir engel kaynaklarla doğrulandı: alıcının kullandığı bir platform bunu sunuyor, işi tek bir oyuncu sahipleniyor, aşamayacağınız bir kural var ya da bu bir ürün değil, emek | Arşivleyin ve sizi yeniden bakmaya neyin yönelteceğini not edin |
+| **PIVOT** | Kalabalık ya da tek bir oyuncunun elinde, ama bir segmentin hizmet almadığı kanıtlandı | Sonraki testi yapın, ardından daha dar fikri kontrol edin |
+| **CROWDED** | Gerçek müşterileri olan yeterince aktif rakip var. Alıcılar bunun için zaten ödüyor, yani bir pazar var, ama hizmet almayan bir segment bulunamadı | Ölü değil. Avantajınızın gerçek olup olmadığını görmek için önerilen sonraki testi yapın. Yalnızca geçerse geliştirin |
 | **UNKNOWN** | Hiçbir yönde yeterli kanıt yok. Bu bir geçiş değildir | Listelenen eksik araştırmayı yapın |
 | **SURVIVES** | Arama kapsamı tam ve hiçbir şey fikri öldürmedi | Daha derin doğrulama ve alıcılarla görüşmeler. Bu bir "başla" işareti değildir |
 | **INCOMPLETE** | Kanıt dosyaları eksik ya da hatalı | Ajan bunları düzeltir ve kararı yeniden çalıştırır |
 
-Ajanın yazdığı tüm dosyalarla birlikte üç gerçek çalıştırmayı [examples](../../examples/README.md) içinde görebilirsiniz: bir SURVIVES ve iki KILL.
+Ajanın yazdığı tüm dosyalarla birlikte üç gerçek çalıştırmayı [examples](../../examples/README.md) içinde görebilirsiniz: bir SURVIVES ve iki CROWDED.
 
 ### Kill bayrakları
 
-| Kesin bayrak (öldürür) | Ne zaman doğrulanır |
+| Kesin bayrak | Ne zaman doğrulanır |
 |---|---|
-| `platform_native` | Alıcının zaten ödeme yaptığı bir platform bunu herkese açık bir özellik olarak sunuyor. Tek bir resmi sayfa yeterlidir |
-| `saturated` | 5 veya daha fazla aktif doğrudan rakip aynı alıcıya satış yapıyor ve en az biri gerçek benimsenme gösteriyor. Betik tarafından hesaplanır |
-| `dominant_incumbent` | Bu alıcı için bu işe açıkça tek bir oyuncu hakim. Farklı alan adlarında 2 kaynak gerekir |
-| `done_for_you_labour` | Gelir yazılımla değil, kurucunun çalışma saatleriyle ölçeklenir |
-| `regulatory_blocker` | Lisans gerektiriyor ya da kurucunun gerçekçi olarak aşamayacağı bir yasakla karşı karşıya |
+| `platform_native` (öldürür) | Alıcının zaten ödeme yaptığı bir platform bunu herkese açık bir özellik olarak sunuyor. Tek bir resmi sayfa yeterlidir |
+| `saturated` (CROWDED verir, asla öldürmez) | 5 veya daha fazla aktif doğrudan rakip aynı alıcıya satış yapıyor ve en az biri gerçek benimsenme gösteriyor. Betik tarafından hesaplanır |
+| `dominant_incumbent` (öldürür) | Bu alıcı için bu işe açıkça tek bir oyuncu hakim. Farklı alan adlarında 2 kaynak gerekir |
+| `done_for_you_labour` (öldürür) | Gelir yazılımla değil, kurucunun çalışma saatleriyle ölçeklenir |
+| `regulatory_blocker` (öldürür) | Lisans gerektiriyor ya da kurucunun gerçekçi olarak aşamayacağı bir yasakla karşı karşıya |
 
 Yumuşak bayraklar sıralama tablosunda uyarı olarak görünür ama asla öldürmez: `tarpit`, `precedent_failure`, `platform_dependency`, `ai_commodity` ve `unreachable_buyer`.
 
@@ -216,7 +218,7 @@ docs/USAGE.md               kullanım kılavuzu
 
 ## Durum
 
-**v0.4.1** ([değişiklik günlüğü](../../CHANGELOG.md)), alıcının dillerinde pazar kontrolünü, kararı ve sıralama tablosunu yapar. Her karar, sayılan rakipleri bağlantı, fiyat ve kullanım kanıtıyla listeler. Sekiz bölge paketi: global, ABD, Birleşik Krallık ve AB, MENA, Latin Amerika, Hindistan, Güneydoğu Asya ve Afrika. `npx skills` ile ya da Claude Code eklentisi olarak kurulur. Sırada, talep kanıtını ve ödeme isteğini kapsayan bir derin doğrulama aşaması var. Ardından, başarı ölçütleri testten önce yazılan gerçek dünya test aşaması gelecek.
+**v0.5.0** ([değişiklik günlüğü](../../CHANGELOG.md)), alıcının dillerinde pazar kontrolünü, kararı ve sıralama tablosunu yapar. Her karar, sayılan rakipleri bağlantı, fiyat ve kullanım kanıtıyla listeler. Kalabalık bir pazar KILL değil, CROWDED alır ve yanında bir sonraki test ile isteğe bağlı, kanıtlı bir kurucu avantajı gelir. Sekiz bölge paketi: global, ABD, Birleşik Krallık ve AB, MENA, Latin Amerika, Hindistan, Güneydoğu Asya ve Afrika. `npx skills` ile ya da Claude Code eklentisi olarak kurulur. Sırada, talep kanıtını ve ödeme isteğini kapsayan bir derin doğrulama aşaması var. Ardından, başarı ölçütleri testten önce yazılan gerçek dünya test aşaması gelecek.
 
 ## Teşekkürler
 

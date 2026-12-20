@@ -2,7 +2,8 @@
 """kill-or-build helper: create idea folders, compute verdicts from evidence, build the leaderboard.
 
 Verdicts are computed from files, never typed by the model:
-  KILL > UNKNOWN > PIVOT > SURVIVES  (INCOMPLETE when required inputs are missing)
+  KILL > UNKNOWN > PIVOT > CROWDED > SURVIVES  (INCOMPLETE when required inputs are missing)
+A crowded market alone is never a KILL: it gives CROWDED (demand is proven, you need an edge).
 
 Usage:
   python3 kob.py init    <workspace>
@@ -27,13 +28,20 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
+# Kill flags: any one confirmed is a KILL (dominant_incumbent can become PIVOT with an evidenced wedge).
+KILL_FLAGS = ["platform_native", "dominant_incumbent", "done_for_you_labour", "regulatory_blocker"]
+# "saturated" is computed from the evidence and means the market is crowded. It never kills on its own.
 HARD_FLAGS = ["platform_native", "saturated", "dominant_incumbent", "done_for_you_labour", "regulatory_blocker"]
 SOFT_FLAGS = ["tarpit", "precedent_failure", "platform_dependency", "ai_commodity", "unreachable_buyer"]
-PIVOTABLE = {"saturated", "dominant_incumbent"}
+PIVOTABLE = {"dominant_incumbent"}
+# Differentiation that does not count as an edge on its own.
+WEAK_EDGE = re.compile(r"\b(cheaper|lower price|better (ui|ux|design)|nicer|cleaner|easier|more features|all-in-one|"
+                       r"uses ai|ai-powered|faster)\b", re.I)
 FLAG_STATUSES = {"confirmed", "not_found", "unknown"}
 OK_SEARCH = {"ok", "empty_verified"}
 SEARCH_STATUSES = OK_SEARCH | {"failed", "blocked"}
-KINDS = {"direct", "indirect", "adjacent", "diy", "platform_native", "failure", "regulatory", "demand", "funding", "other"}
+KINDS = {"direct", "indirect", "adjacent", "diy", "platform_native", "failure", "regulatory", "demand", "funding",
+         "edge", "other"}
 SAME_BUYER = {"yes", "no", "unclear"}
 STAGES = {"live", "prelaunch", "dead", "unknown"}
 TOOLS = {"search", "fetch"}
@@ -42,7 +50,7 @@ LAYERS = {"competitor", "alternative", "workaround", "platform", "marketplace", 
 GLOBAL_LAYERS = ["competitor", "alternative", "platform", "failure"]
 REGION_LAYERS = ["competitor", "alternative", "workaround", "marketplace", "funding", "regulatory"]
 REDIRECT_HOSTS = ("google.com/goto", "google.com/url", "bing.com/ck", "duckduckgo.com/l/", "//t.co/", "lnkd.in/")
-TIER = {"SURVIVES": 1, "PIVOT": 2, "UNKNOWN": 3, "KILL": 4, "INCOMPLETE": 5}
+TIER = {"SURVIVES": 1, "PIVOT": 2, "CROWDED": 3, "UNKNOWN": 4, "KILL": 5, "INCOMPLETE": 6}
 DEFAULT_CONFIG = {
     "default_regions": ["global"],
     "saturation_threshold": 5,
@@ -154,6 +162,18 @@ def region_languages(ws, region):
     return None, None, None
 
 
+def section_text(path, heading):
+    """Text under '## <heading>' in a markdown file, without HTML comments. Empty if missing."""
+    try:
+        text = Path(path).read_text(encoding="utf-8")
+    except OSError:
+        return ""
+    m = re.search(r"^##\s+" + re.escape(heading) + r"\s*$(.*?)(?=^##\s|\Z)", text, re.M | re.S)
+    if not m:
+        return ""
+    return re.sub(r"<!--.*?-->", "", m.group(1), flags=re.S).strip()
+
+
 def compute(idea_dir, ws=None, today=None):
     idea_dir = Path(idea_dir).resolve()
     ws = Path(ws).resolve() if ws else idea_dir.parent.parent
@@ -167,6 +187,13 @@ def compute(idea_dir, ws=None, today=None):
     meta, _ = read_frontmatter(idea_dir / "idea.md")
     if not (meta.get("buyer") or "").strip():
         errors.append("idea.md has no buyer: run intake (ask who pays) and set 'buyer:' in the frontmatter")
+    # Founder resources: only what the user stated. Never inferred.
+    founder_text = section_text(idea_dir / "idea.md", "Founder resources")
+    if not founder_text:
+        errors.append("idea.md '## Founder resources' is empty: ask the user what they have for this idea "
+                      "(skills, team, budget, customers, supply, audience), or write 'Unknown (not provided)'. "
+                      "Never infer it")
+    founder_known = bool(founder_text) and not founder_text.lower().startswith("unknown")
     regions = meta.get("regions") or cfg["default_regions"]
     if isinstance(regions, str):
         regions = [regions]
@@ -196,7 +223,9 @@ def compute(idea_dir, ws=None, today=None):
         if row.get("kind") not in KINDS:
             errors.append(f"evidence {rid}: kind '{row.get('kind')}' not in {sorted(KINDS)}")
         url = row.get("url", "")
-        if not url.startswith("http"):
+        if row.get("kind") == "edge" and url.startswith("file:"):
+            pass  # the founder's own asset may be a private document in the workspace
+        elif not url.startswith("http"):
             errors.append(f"evidence {rid}: url missing")
         elif any(h in url for h in REDIRECT_HOSTS):
             errors.append(f"evidence {rid}: redirect URL ({domain_of(url)}); open it and record the real page")
@@ -381,6 +410,14 @@ def compute(idea_dir, ws=None, today=None):
             unsupported_hard.append(name)
     unknown_hard = [n for n in HARD_FLAGS if flags[n]["status"] == "unknown"]
     soft = [n for n in SOFT_FLAGS if flags[n]["status"] == "confirmed"]
+    crowded = "saturated" in confirmed_hard
+    confirmed_kill = [n for n in confirmed_hard if n in KILL_FLAGS]
+    if "dominant_incumbent" in confirmed_kill:
+        market_shape = "concentrated"
+    elif crowded:
+        market_shape = "fragmented"
+    else:
+        market_shape = ""
 
     # Platform features: the ones behind a confirmed kill vs partial overlaps.
     plat_ids = set(flags["platform_native"]["evidence"]) if "platform_native" in confirmed_hard else set()
@@ -403,15 +440,40 @@ def compute(idea_dir, ws=None, today=None):
         notes.append("wedge named but not evidenced: cite an empty_verified search, a demand row or a review row")
     premortem = (check.get("premortem") or "").strip()
     dissent = (check.get("dissent") or "").strip()
+    next_test = (check.get("next_test") or "").strip()
 
-    # ---- verdict
+    # ---- founder edge: the founder's own advantage, proven by kind=edge rows. It ranks, it never relabels.
+    edge_in = check.get("edge", {}) or {}
+    e_ids = edge_in.get("evidence", []) or []
+    bad_e = [i for i in e_ids if i not in ev_by_id]
+    if bad_e:
+        errors.append(f"edge: unknown ids {bad_e}")
+    edge_claim = (edge_in.get("claim") or "").strip()
+    edge_ok = bool(edge_claim) and any(ev_by_id.get(i, {}).get("kind") == "edge" for i in e_ids)
+    if not founder_known and founder_text:
+        if edge_claim or any(r.get("kind") == "edge" for r in evidence):
+            errors.append("founder resources are Unknown, so there can be no founder edge: ask the user what they "
+                          "have, record it under '## Founder resources', or remove the edge and edge rows")
+        if flags["unreachable_buyer"]["status"] != "unknown":
+            errors.append("unreachable_buyer depends on the founder's channels, which are Unknown: set it to "
+                          "'unknown' or ask the user")
+        notes.append("founder resources unknown: no edge, reach or capability was judged. Ask the user before "
+                     "acting on this verdict; the next test should start by confirming what they have")
+    if edge_claim and not edge_ok:
+        notes.append("edge named but not evidenced: cite at least one evidence row with kind=edge "
+                     "(proof of your own customers, supply, audience or distribution)")
+    if edge_claim and WEAK_EDGE.search(edge_claim):
+        notes.append("edge sounds like weak differentiation (cheaper, nicer, uses AI, more features): "
+                     "incumbents can copy it. Name what they can't copy")
+
+    # ---- verdict: KILL > UNKNOWN > PIVOT > CROWDED > SURVIVES
     if errors:
         verdict = "INCOMPLETE"
-    elif confirmed_hard:
+    elif confirmed_kill:
         if not premortem or not dissent:
             verdict = "INCOMPLETE"
             errors.append("a kill flag is confirmed: fill check.json 'premortem' (reverse premortem) and 'dissent'")
-        elif set(confirmed_hard) <= PIVOTABLE and wedge_ok:
+        elif set(confirmed_kill) <= PIVOTABLE and wedge_ok:
             verdict = "PIVOT"
         else:
             verdict = "KILL"
@@ -420,8 +482,19 @@ def compute(idea_dir, ws=None, today=None):
                          "missing: " + ", ".join(missing_cells))
     elif unsupported_hard or unknown_hard or missing_cells:
         verdict = "UNKNOWN"
+        if crowded and missing_cells:
+            notes.append("the market is crowded, but crowding is not a kill: finish coverage before reporting")
+    elif crowded:
+        verdict = "PIVOT" if wedge_ok else "CROWDED"
     else:
         verdict = "SURVIVES"
+    if verdict == "PIVOT" and crowded and not confirmed_kill and (not premortem or not dissent):
+        verdict = "INCOMPLETE"
+        errors.append("PIVOT: fill check.json 'premortem' (reverse premortem) and 'dissent'")
+    if verdict in ("CROWDED", "PIVOT") and not next_test:
+        errors.append(f"{verdict}: fill check.json 'next_test' with the one cheap test that would settle it "
+                      "(e.g. 10 buyer calls, a landed-cost sheet, a pre-sale)")
+        verdict = "INCOMPLETE"
 
     dates = [r.get("checked_on") for r in evidence if r.get("checked_on")]
     checked = check.get("checked_on") or (max(dates) if dates else "")
@@ -436,7 +509,9 @@ def compute(idea_dir, ws=None, today=None):
         "title": meta.get("title", idea_dir.name),
         "regions": regions,
         "verdict": verdict,
-        "confirmed_kill_flags": confirmed_hard,
+        "confirmed_kill_flags": confirmed_kill,
+        "crowded": crowded,
+        "market_shape": market_shape,
         "unsupported_kill_flags": unsupported_hard,
         "unknown_kill_flags": unknown_hard,
         "warnings": soft,
@@ -452,6 +527,9 @@ def compute(idea_dir, ws=None, today=None):
         "failed_searches": failed,
         "wedge": wedge.get("segment", "") if wedge_ok else "",
         "no_wedge_reason": "" if wedge_ok else (wedge.get("why_unserved") or ""),
+        "founder_resources": "known" if founder_known else ("unknown" if founder_text else "missing"),
+        "edge": edge_claim if edge_ok else "",
+        "next_test": next_test,
         "classification_rule": check.get("classification_rule", ""),
         "checked_on": checked,
         "stale": stale,
@@ -528,7 +606,9 @@ def cmd_board(a):
             (d / "verdict.json").write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             set_status(d, r["verdict"])
             rows.append(r)
-    rows.sort(key=lambda r: (TIER[r["verdict"]], r.get("direct_same_buyer", 0), len(r.get("warnings", [])), r["title"].lower()))
+    # Within a tier, an evidenced founder edge ranks first; it never changes the verdict itself.
+    rows.sort(key=lambda r: (TIER[r["verdict"]], 0 if r.get("edge") else 1, r.get("direct_same_buyer", 0),
+                             len(r.get("warnings", [])), r["title"].lower()))
     today = local_today(load_config(ws)).isoformat()
     out = ["# Idea leaderboard", "",
            f"Generated {today} by kill-or-build. Verdicts are computed from each idea's evidence files.", "",
@@ -536,8 +616,14 @@ def cmd_board(a):
            "|---|---|---|---|---|---|---|---|---|"]
     for i, r in enumerate(rows, 1):
         v = r["verdict"]
-        if v in ("KILL", "PIVOT"):
-            why = ", ".join(r["confirmed_kill_flags"])
+        if v in ("KILL", "PIVOT", "CROWDED"):
+            why = ", ".join(r["confirmed_kill_flags"] + (["crowded"] if r.get("crowded") else []))
+            if r.get("market_shape"):
+                why += f" ({r['market_shape']})"
+            if r.get("edge"):
+                why += f"; edge: {r['edge']}"
+            if r.get("next_test") and v in ("CROWDED", "PIVOT"):
+                why += f"; next test: {r['next_test']}"
             if r["wedge"]:
                 why += f"; wedge: {r['wedge']}"
             elif r.get("no_wedge_reason"):
@@ -561,14 +647,19 @@ def cmd_board(a):
         warn = ", ".join(r.get("warnings", [])) or "-"
         if any("draft" in n for n in r.get("notes", [])):
             warn += " · draft region pack"
+        if r.get("founder_resources") == "unknown":
+            warn += " · founder resources unknown"
         checked = r.get("checked_on", "") + (" ⚠ stale" if r.get("stale") else "")
         why = why.replace("|", "/")
-        if len(why) > 220:
-            why = why[:217] + "..."
+        if len(why) > 320:
+            why = why[:317] + "..."
         out.append(f"| {i} | [{r['title']}](ideas/{r['slug']}/idea.md) | **{v}** | {', '.join(r.get('regions', []))} | "
                    f"{rivals} | {plat} | {warn} | {why} | {checked} |")
-    out += ["", "Order: SURVIVES, PIVOT, UNKNOWN, KILL, INCOMPLETE; then fewer direct rivals, then fewer warnings.",
-            "SURVIVES means no kill flag was confirmed. It is not a GO: it earns deep validation and customer conversations."]
+    out += ["", "Order: SURVIVES, PIVOT, CROWDED, UNKNOWN, KILL, INCOMPLETE; then ideas with an evidenced founder edge, "
+            "then fewer direct rivals, then fewer warnings.",
+            "SURVIVES means no kill flag was confirmed. It is not a GO: it earns deep validation and customer conversations.",
+            "CROWDED means buyers already pay rivals for this. Not dead: it only works with an edge, and the next test "
+            "says how to find out cheaply."]
     (ws / "LEADERBOARD.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print("\n".join(out))
 

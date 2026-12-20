@@ -27,7 +27,7 @@ kill-or-build é uma skill para agentes que faz a pesquisa de mercado antes de v
 
 Use para avaliar uma ideia nova, comparar uma lista de ideias, mapear concorrentes de um produto que você já tem, encontrar uma lacuna em um mercado lotado ou analisar um país antes de expandir para ele. Há mais usos em "Também é útil para", mais abaixo.
 
-Uma ideia só é descartada com evidências sólidas. Ter concorrentes não basta, e um mercado lotado com uma lacuna comprovada recebe PIVOT.
+Uma ideia só é descartada com evidências sólidas. Ter concorrentes nunca basta: um mercado lotado recebe CROWDED (as pessoas pagam por isso, você precisa de um diferencial) com um teste barato para fazer antes de construir, e um mercado lotado com uma lacuna comprovada recebe PIVOT.
 
 Funciona com Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot e qualquer outro agente que consiga ler um `SKILL.md`, pesquisar na web e rodar Python.
 
@@ -61,8 +61,9 @@ A maioria dos validadores de ideias pede a um LLM que dê uma nota de 0 a 10 par
 | "Existem alguns concorrentes" | Conta os concorrentes ativos que fazem o mesmo trabalho para o mesmo comprador, um por empresa |
 | Pesquisa em inglês | Pesquisa nos idiomas do comprador e em marketplaces locais, lojas de apps, sites de vagas e notícias de investimento |
 | Uma pesquisa que falhou é lida como "sem concorrentes" | Uma pesquisa que falhou ou foi bloqueada conta como desconhecida, nunca como mercado vazio |
-| Lotado significa morto | Lotado, com um segmento não atendido comprovado por evidências, significa PIVOT, não KILL |
+| Lotado significa morto | Lotado significa CROWDED: a demanda está comprovada, você precisa de um diferencial, e ele indica o teste barato que resolve a questão. Um segmento não atendido comprovado por evidências significa PIVOT |
 | Concorda com você | Todo KILL precisa de um premortem reverso e do argumento mais forte contra ele |
+| Adivinha quem você é | Pergunta o que você ou sua empresa realmente têm e nunca supõe. Uma vantagem comprovada (clientes, fornecimento, audiência) sobe a ideia no ranking sem distorcer o veredito |
 
 ## Como funciona
 
@@ -70,7 +71,7 @@ A maioria dos validadores de ideias pede a um LLM que dê uma nota de 0 a 10 par
 sua ideia
    │
    ▼
-1. Entrada     até 4 perguntas rápidas: quem paga, qual trabalho, quais regiões
+1. Entrada     até 5 perguntas rápidas: quem paga, qual trabalho, quais regiões, o que você tem
    │
    ▼
 2. Pesquisa    base global + pacotes regionais, nos idiomas de cada região
@@ -81,9 +82,9 @@ sua ideia
    │           searches.csv  (cada consulta e fetch, falhas incluídas)
    ▼
 4. Julgamento  check.json: sinais de KILL citando ids de evidência, ponto de entrada,
-   │           premortem, contraponto
+   │           vantagem do fundador, próximo teste, premortem, contraponto
    ▼
-5. Cálculo     kob.py verdict  →  KILL / PIVOT / UNKNOWN / SURVIVES
+5. Cálculo     kob.py verdict  →  KILL / PIVOT / CROWDED / UNKNOWN / SURVIVES
    │
    ▼
 6. Ranking     kob.py board    →  LEADERBOARD.md
@@ -95,23 +96,24 @@ O agente faz a pesquisa e a leitura. O script faz o julgamento, então ninguém 
 
 | Veredito | Significado | O que fazer depois |
 |---|---|---|
-| **KILL** | Um sinal forte de KILL foi confirmado com fontes | Arquive e anote o que faria você olhar de novo |
-| **PIVOT** | Lotado, mas há evidências de que um segmento não é atendido | Rode a verificação de novo com a ideia mais específica |
+| **KILL** | Um bloqueio forte foi confirmado com fontes: uma plataforma que o comprador usa já oferece isso, um player domina o trabalho, uma regra que você não consegue superar, ou é mão de obra, não produto | Arquive e anote o que faria você olhar de novo |
+| **PIVOT** | Lotado ou dominado, mas há evidências de que um segmento não é atendido | Rode o próximo teste e depois verifique a ideia mais específica |
+| **CROWDED** | Concorrentes ativos suficientes com clientes reais. Os compradores já pagam por isso, então existe mercado, mas nenhum segmento não atendido foi encontrado | Não está morta. Rode o próximo teste indicado para ver se o seu diferencial é real. Construa só se passar |
 | **UNKNOWN** | Não há evidências suficientes para nenhum lado. Isso não é uma aprovação | Faça a pesquisa pendente que ele indica |
 | **SURVIVES** | Cobertura de pesquisa completa e nada a matou | Validação mais profunda e conversas com compradores. Não é um "pode ir" |
 | **INCOMPLETE** | Os arquivos de evidências estão faltando ou malformados | O agente corrige e roda o veredito de novo |
 
-Veja três execuções reais, com todos os arquivos que o agente escreveu, em [examples](../../examples/README.md): um SURVIVES e dois KILL.
+Veja três execuções reais, com todos os arquivos que o agente escreveu, em [examples](../../examples/README.md): um SURVIVES e dois CROWDED.
 
 ### Sinais de KILL
 
-| Sinal forte (mata) | Confirmado quando |
+| Sinal forte | Confirmado quando |
 |---|---|
-| `platform_native` | Uma plataforma que o comprador já paga oferece isso como recurso disponível para todos. Uma página oficial basta |
-| `saturated` | 5 ou mais concorrentes diretos ativos vendem para o mesmo comprador, e pelo menos um mostra adoção real. Calculado pelo script |
-| `dominant_incumbent` | Um player claramente domina esse trabalho para esse comprador. Exige 2 fontes em domínios diferentes |
-| `done_for_you_labour` | A receita cresce com as horas do fundador, não com o software |
-| `regulatory_blocker` | Exige uma licença ou esbarra em uma proibição que o fundador não consegue superar de forma realista |
+| `platform_native` (mata) | Uma plataforma que o comprador já paga oferece isso como recurso disponível para todos. Uma página oficial basta |
+| `saturated` (dá CROWDED, nunca mata) | 5 ou mais concorrentes diretos ativos vendem para o mesmo comprador, e pelo menos um mostra adoção real. Calculado pelo script |
+| `dominant_incumbent` (mata) | Um player claramente domina esse trabalho para esse comprador. Exige 2 fontes em domínios diferentes |
+| `done_for_you_labour` (mata) | A receita cresce com as horas do fundador, não com o software |
+| `regulatory_blocker` (mata) | Exige uma licença ou esbarra em uma proibição que o fundador não consegue superar de forma realista |
 
 Sinais fracos aparecem no ranking como alertas, mas nunca matam: `tarpit`, `precedent_failure`, `platform_dependency`, `ai_commodity` e `unreachable_buyer`.
 
@@ -216,7 +218,7 @@ docs/USAGE.md               guia de uso
 
 ## Status
 
-A **v0.4.1** ([mudanças](../../CHANGELOG.md)) faz a verificação de mercado nos idiomas do comprador, o veredito e o ranking. Cada veredito lista os concorrentes contados com link, preço e adoção. Oito pacotes de região: global, EUA, Reino Unido e UE, MENA, América Latina, Índia, Sudeste Asiático e África. Instala com `npx skills` ou como plugin do Claude Code. Próximo passo: uma etapa de validação profunda, cobrindo evidências de demanda e disposição para pagar. Depois, uma etapa de teste no mundo real, com critérios de aprovação escritos antes do teste.
+A **v0.5.0** ([mudanças](../../CHANGELOG.md)) faz a verificação de mercado nos idiomas do comprador, o veredito e o ranking. Cada veredito lista os concorrentes contados com link, preço e adoção. Um mercado lotado recebe CROWDED, não KILL, com um próximo teste e um diferencial do fundador opcional, comprovado por evidências. Oito pacotes de região: global, EUA, Reino Unido e UE, MENA, América Latina, Índia, Sudeste Asiático e África. Instala com `npx skills` ou como plugin do Claude Code. Próximo passo: uma etapa de validação profunda, cobrindo evidências de demanda e disposição para pagar. Depois, uma etapa de teste no mundo real, com critérios de aprovação escritos antes do teste.
 
 ## Créditos
 

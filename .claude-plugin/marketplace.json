@@ -10,7 +10,7 @@
     {
       "name": "kill-or-build",
       "source": "./",
-      "description": "Researches your market like a local before you build, then a script makes the call: KILL, PIVOT, UNKNOWN or SURVIVES.",
+      "description": "Researches your market like a local before you build, then a script makes the call: KILL, PIVOT, CROWDED, UNKNOWN or SURVIVES.",
       "category": "productivity",
       "homepage": "https://github.com/ahmedelakkad/kill-or-build"
     }

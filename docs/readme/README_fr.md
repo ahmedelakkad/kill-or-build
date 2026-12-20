@@ -27,7 +27,7 @@ kill-or-build est un skill pour agents qui fait l'étude de marché avant que vo
 
 Servez-vous-en pour évaluer une nouvelle idée, comparer une liste d'idées, cartographier les concurrents d'un produit que vous gérez déjà, trouver un créneau dans un marché encombré ou étudier un pays avant de vous y développer. D'autres usages sont dans « Utile aussi pour » plus bas.
 
-Une idée n'est éliminée que sur des preuves solides. Avoir des concurrents ne suffit pas, et un marché encombré avec un créneau prouvé obtient PIVOT.
+Une idée n'est éliminée que sur des preuves solides. Avoir des concurrents ne suffit jamais : un marché encombré obtient CROWDED (les gens paient pour ça, il vous faut un avantage) avec un test peu coûteux à faire avant de construire, et un marché encombré avec un créneau prouvé obtient PIVOT.
 
 Il fonctionne avec Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot et tout autre agent capable de lire un `SKILL.md`, de chercher sur le web et d'exécuter du Python.
 
@@ -61,8 +61,9 @@ La plupart des validateurs d'idées demandent à un LLM de noter votre idée sur
 | « Il y a quelques concurrents » | Compte les concurrents actifs qui font le même travail pour le même acheteur, un par entreprise |
 | Cherche en anglais | Cherche dans les langues de l'acheteur et sur les marketplaces locales, les app stores, les sites d'emploi et l'actualité des levées de fonds |
 | Une recherche ratée se lit comme « pas de concurrents » | Une recherche ratée ou bloquée compte comme inconnue, jamais comme un marché vide |
-| Encombré veut dire mort | Encombré, avec un segment non servi preuves à l'appui, veut dire PIVOT, pas KILL |
+| Encombré veut dire mort | Encombré veut dire CROWDED : la demande est prouvée, il vous faut un avantage, et il indique le test peu coûteux qui tranche. Un segment non servi preuves à l'appui veut dire PIVOT |
 | Vous donne raison | Chaque KILL exige un premortem inversé et le meilleur argument contre lui |
+| Devine qui vous êtes | Demande ce que vous ou votre entreprise avez vraiment, et ne le suppose jamais. Un avantage prouvé (clients, approvisionnement, audience) fait monter l'idée au classement sans plier le verdict |
 
 ## Comment ça marche
 
@@ -70,7 +71,7 @@ La plupart des validateurs d'idées demandent à un LLM de noter votre idée sur
 votre idée
    │
    ▼
-1. Cadrage     jusqu'à 4 questions rapides : qui paie, quel travail, quelles régions
+1. Cadrage     jusqu'à 5 questions rapides : qui paie, quel travail, quelles régions, ce que vous avez
    │
    ▼
 2. Recherche   base globale + packs régionaux, dans les langues de chaque région
@@ -81,9 +82,9 @@ votre idée
    │           searches.csv  (chaque requête et fetch, échecs compris)
    ▼
 4. Jugement    check.json : signaux KILL citant des ids de preuves, angle d'attaque,
-   │           premortem, avis contraire
+   │           avantage du fondateur, prochain test, premortem, avis contraire
    ▼
-5. Calcul      kob.py verdict  →  KILL / PIVOT / UNKNOWN / SURVIVES
+5. Calcul      kob.py verdict  →  KILL / PIVOT / CROWDED / UNKNOWN / SURVIVES
    │
    ▼
 6. Classement  kob.py board    →  LEADERBOARD.md
@@ -95,23 +96,24 @@ L'agent cherche et lit. Le script juge, donc personne ne peut gonfler le verdict
 
 | Verdict | Signification | Que faire ensuite |
 |---|---|---|
-| **KILL** | Un signal KILL fort est confirmé par des sources | Archivez l'idée et notez ce qui vous ferait la réexaminer |
-| **PIVOT** | Encombré, mais des preuves montrent qu'un segment n'est pas servi | Relancez la vérification sur l'idée resserrée |
+| **KILL** | Un blocage fort est confirmé par des sources : une plateforme utilisée par l'acheteur le propose, un acteur domine ce travail, une règle que vous ne pouvez pas contourner, ou c'est de la main-d'œuvre, pas un produit | Archivez l'idée et notez ce qui vous ferait la réexaminer |
+| **PIVOT** | Encombré ou dominé, mais des preuves montrent qu'un segment n'est pas servi | Faites le prochain test, puis vérifiez l'idée resserrée |
+| **CROWDED** | Assez de concurrents actifs avec de vrais clients. Les acheteurs paient déjà pour ça, donc le marché existe, mais aucun segment non servi n'a été trouvé | Pas morte. Faites le prochain test qu'il indique pour voir si votre avantage est réel. Ne construisez que s'il réussit |
 | **UNKNOWN** | Pas assez de preuves dans un sens ou dans l'autre. Ce n'est pas un feu vert | Faites les recherches manquantes qu'il liste |
 | **SURVIVES** | Couverture de recherche complète et rien ne l'a tuée | Validation plus poussée et échanges avec des acheteurs. Ce n'est pas un « go » |
 | **INCOMPLETE** | Les fichiers de preuves sont absents ou mal formés | L'agent les corrige et relance le verdict |
 
-Trois vrais passages, avec tous les fichiers écrits par l'agent, sont dans [examples](../../examples/README.md) : un SURVIVES et deux KILL.
+Trois vrais passages, avec tous les fichiers écrits par l'agent, sont dans [examples](../../examples/README.md) : un SURVIVES et deux CROWDED.
 
 ### Signaux KILL
 
-| Signal fort (tue) | Confirmé quand |
+| Signal fort | Confirmé quand |
 |---|---|
-| `platform_native` | Une plateforme que l'acheteur paie déjà propose ça comme fonctionnalité disponible pour tous. Une page officielle suffit |
-| `saturated` | 5 concurrents directs actifs ou plus vendent au même acheteur, et au moins un montre une vraie adoption. Calculé par le script |
-| `dominant_incumbent` | Un acteur domine clairement ce travail pour cet acheteur. Il faut 2 sources sur des domaines différents |
-| `done_for_you_labour` | Le chiffre d'affaires augmente avec les heures du fondateur, pas avec le logiciel |
-| `regulatory_blocker` | Il faut une licence, ou il existe une interdiction que le fondateur ne peut pas raisonnablement surmonter |
+| `platform_native` (tue) | Une plateforme que l'acheteur paie déjà propose ça comme fonctionnalité disponible pour tous. Une page officielle suffit |
+| `saturated` (donne CROWDED, ne tue jamais) | 5 concurrents directs actifs ou plus vendent au même acheteur, et au moins un montre une vraie adoption. Calculé par le script |
+| `dominant_incumbent` (tue) | Un acteur domine clairement ce travail pour cet acheteur. Il faut 2 sources sur des domaines différents |
+| `done_for_you_labour` (tue) | Le chiffre d'affaires augmente avec les heures du fondateur, pas avec le logiciel |
+| `regulatory_blocker` (tue) | Il faut une licence, ou il existe une interdiction que le fondateur ne peut pas raisonnablement surmonter |
 
 Les signaux faibles apparaissent dans le classement comme avertissements mais ne tuent jamais : `tarpit`, `precedent_failure`, `platform_dependency`, `ai_commodity` et `unreachable_buyer`.
 
@@ -216,7 +218,7 @@ docs/USAGE.md               guide d'utilisation
 
 ## Statut
 
-La **v0.4.1** ([journal des modifications](../../CHANGELOG.md)) fait la vérification du marché dans les langues de l'acheteur, le verdict et le classement. Chaque verdict liste les concurrents comptés avec lien, prix et adoption. Huit packs de région : global, États-Unis, Royaume-Uni et UE, MENA, Amérique latine, Inde, Asie du Sud-Est et Afrique. Il s'installe avec `npx skills` ou comme plugin Claude Code. Ensuite : une étape de validation approfondie, qui couvre les preuves de demande et la volonté de payer. Puis une étape de test en conditions réelles, avec des critères de réussite écrits avant le test.
+La **v0.5.0** ([journal des modifications](../../CHANGELOG.md)) fait la vérification du marché dans les langues de l'acheteur, le verdict et le classement. Chaque verdict liste les concurrents comptés avec lien, prix et adoption. Un marché encombré donne CROWDED, pas KILL, avec un prochain test et un avantage du fondateur facultatif, preuves à l'appui. Huit packs de région : global, États-Unis, Royaume-Uni et UE, MENA, Amérique latine, Inde, Asie du Sud-Est et Afrique. Il s'installe avec `npx skills` ou comme plugin Claude Code. Ensuite : une étape de validation approfondie, qui couvre les preuves de demande et la volonté de payer. Puis une étape de test en conditions réelles, avec des critères de réussite écrits avant le test.
 
 ## Crédits
 

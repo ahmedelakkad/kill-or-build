@@ -16,17 +16,17 @@ Only things that exist and things people did:
 | Column | Rule |
 |---|---|
 | `id` | `E1`, `E2`, ... Unique. |
-| `kind` | See `kill-check.md`. One of `direct`, `indirect`, `adjacent`, `diy`, `platform_native`, `failure`, `regulatory`, `demand`, `funding`, `other`. |
+| `kind` | See `kill-check.md`. One of `direct`, `indirect`, `adjacent`, `diy`, `platform_native`, `failure`, `regulatory`, `demand`, `funding`, `edge`, `other`. |
 | `company` | The company or product brand. **Use the same spelling every time.** The script counts rivals once per company, so the same vendor on its own site and on two marketplaces is one rival, and ten different apps on one marketplace are ten. |
 | `name` | What this row is about (product, feature, page). |
-| `url` | The real page. **Never a redirect link** (`google.com/goto`, `google.com/url`, `bing.com/ck`, `t.co`, `lnkd.in`): open it and record where it lands. The script rejects redirect links. |
+| `url` | The real page. **Never a redirect link** (`google.com/goto`, `google.com/url`, `bing.com/ck`, `t.co`, `lnkd.in`): open it and record where it lands. The script rejects redirect links. Only `edge` rows may use `file:<path>` for a private document in the workspace (order history, a signed partner letter). |
 | `region` | The region code this row is evidence for. |
 | `same_buyer` | `yes`, `no` or `unclear` (rules below). |
-| `stage` | `live` (people can sign up or buy now), `prelaunch` (waitlist, "coming soon", early-access form only), `dead`, or `unknown`. Prelaunch and dead rivals do not count toward saturation. **`unknown` counts as live**, and the script lists those rivals in its notes. Open the site and set the real stage when you can. |
+| `stage` | `live` (people can sign up or buy now), `prelaunch` (waitlist, "coming soon", early-access form only), `dead`, or `unknown`. Prelaunch and dead rivals do not count toward crowding. **`unknown` counts as live**, and the script lists those rivals in its notes. Open the site and set the real stage when you can. |
 | `source_type` | `official`, `vendor_claim`, `third_party`, `review`, `news`, `directory`, `job`, `tender`, `marketplace`. |
-| `claim` | At most 25 words, quoted or closely paraphrased. Add `(snippet)` if you only saw it in a search result. A `direct` rival seen only in snippets does not count toward saturation until you open its page and log a row without `(snippet)`. |
+| `claim` | At most 25 words, quoted or closely paraphrased. Add `(snippet)` if you only saw it in a search result. A `direct` rival seen only in snippets does not count toward crowding until you open its page and log a row without `(snippet)`. |
 | `price` | As shown, local currency: `SAR 149/mo`, `$29/mo`, `free tier`. If the price is on another page, put that URL in a second row. |
-| `scale` | Adoption you can see: `136 reviews 5.0`, `Series A $8M 2026`, `300+ customers (trade press)`. Leave empty if none, and never write `0 ratings` (zero, none and n/a are ignored, and so are the lowest app-store buckets: `1+`, `5+`, `10+`, `50+` downloads or installs). **Saturation needs at least one rival with adoption from an independent source.** The script ignores `scale` on `vendor_claim` rows, because a vendor's own customer count proves nothing. If the only proof is the vendor's site, add a second row for that company with the independent source (store listing, review site, funding news) and put the number there. The script reads `scale` from any `direct` row of the same company. |
+| `scale` | Adoption you can see: `136 reviews 5.0`, `Series A $8M 2026`, `300+ customers (trade press)`. Leave empty if none, and never write `0 ratings` (zero, none and n/a are ignored, and so are the lowest app-store buckets: `1+`, `5+`, `10+`, `50+` downloads or installs). **Crowding (`saturated`) needs at least one rival with adoption from an independent source.** The script ignores `scale` on `vendor_claim` rows, because a vendor's own customer count proves nothing. If the only proof is the vendor's site, add a second row for that company with the independent source (store listing, review site, funding news) and put the number there. The script reads `scale` from any `direct` row of the same company. |
 | `checked_on` | The date you checked, ISO format, in the workspace timezone (`config.json` `timezone`). |
 | `query_id` | The `searches.csv` id that found it, if any. |
 
@@ -51,6 +51,12 @@ Only things that exist and things people did:
 - If a page fetch fails but the search snippet shows the fact, you may keep the row with `(snippet)` in the claim.
 - A search that fell back to a different backend but returned results is `ok`.
 - Skipping a source that does not fit the buyer (consumer app stores for a B2B plugin) is fine. You don't need to log it.
+
+### Founder edge rows
+An `edge` row proves the founder's own advantage, so it can't be a vendor's claim about itself in the usual sense: it's the founder's claim about themself. Keep it honest:
+- Prefer something a stranger could check: a live trade page with real customers, public reviews, an audience count on a platform, a signed partner page.
+- A private file (`file:`) is allowed, but the `claim` must say what it shows with a number: "120 quote requests from this buyer type in the last 6 months".
+- An edge row is not adoption for any rival, and it never confirms or clears a flag.
 
 ## Labels in reports
 Prefix any number that is not straight from a source with `[Estimate]` and the arithmetic, or with `[Assumption]`. An unlabelled number is treated as a fact, so it must have a source. Write `Not found` when you searched and found nothing. Never fill a gap from memory.

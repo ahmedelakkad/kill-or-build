@@ -2,6 +2,21 @@
 
 Each version is tagged and listed on the [Releases page](https://github.com/ahmedelakkad/kill-or-build/releases). The version number lives in `skills/kill-or-build/SKILL.md`.
 
+## 0.5.0 (2026-12-20)
+
+Crowded is no longer a kill. Rivals prove people pay for the job; they don't prove there's no room left.
+
+- New verdict **CROWDED**: full coverage, no kill flag, and enough live same-buyer rivals with real adoption. It replaces KILL for ideas that were only killed by `saturated`. Precedence is now KILL > UNKNOWN > PIVOT > CROWDED > SURVIVES.
+- KILL now needs a structural blocker: `platform_native`, `dominant_incumbent` (with no wedge), `done_for_you_labour` or `regulatory_blocker`. `saturated` is still computed the same way, but it only makes an idea CROWDED (or PIVOT with a wedge).
+- New `next_test` in `check.json`, required for CROWDED and PIVOT: the one cheap test, with a pass mark, that settles whether to build.
+- New founder `edge` in `check.json`, proven by evidence rows with the new kind `edge` (a public URL or `file:<path>` for a private document). An evidenced edge ranks the idea first within its verdict on the leaderboard and never changes the label. Weak edges ("cheaper", "uses AI") get a note.
+- `verdict.json` gains `crowded`, `market_shape` (`fragmented` or `concentrated`), `edge` and `next_test`.
+- A crowded idea with search coverage missing is UNKNOWN; crowding no longer allows an early-exit verdict.
+- **Never assume what the founder has.** `idea.md` has a new `## Founder resources` section, filled only from what the user said (chat or `config.json`), or `Unknown (not provided)`. Intake asks for it. The script returns INCOMPLETE while it's empty, rejects a founder edge and any `unreachable_buyer` judgement while it's Unknown, and the leaderboard marks those ideas. Ideas created with older versions need this section added.
+- The UK landlord example had judged `unreachable_buyer` with an empty founder profile; it is now `unknown`.
+- The two KILL examples (UK landlord compliance, Brazil craft breweries) are now CROWDED, each with a next test.
+- Report template, `SKILL.md`, `docs/USAGE.md`, README and all translations updated.
+
 ## 0.4.1 (2026-12-20)
 
 - Install as a Claude Code plugin: `/plugin install kill-or-build --marketplace ahmedelakkad/kill-or-build`. The repository is now also a one-plugin Claude Code marketplace. See [docs/INSTALL.md](docs/INSTALL.md#claude-code).

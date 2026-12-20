@@ -7,6 +7,8 @@
   ],
   "verdict": "SURVIVES",
   "confirmed_kill_flags": [],
+  "crowded": false,
+  "market_shape": "",
   "unsupported_kill_flags": [],
   "unknown_kill_flags": [],
   "warnings": [],
@@ -92,13 +94,17 @@
   ],
   "wedge": "",
   "no_wedge_reason": "Not needed for the verdict: only 4 live India same-buyer direct rivals (below threshold 5). Candidate segment noted in idea.md: operators doing state-subsidised spraying (Bihar DBT, Haryana Drone Didi) that need per-farmer subsidy-claim records; S120/S122 found no software for it, but no paid request for such software was found.",
+  "founder_resources": "unknown",
+  "edge": "",
+  "next_test": "",
   "classification_rule": "Direct only if an Indian spray-drone operator can buy/use it to manage their OWN farmer bookings/job orders AND per-acre billing or spray records. Lead-supply marketplaces and OEM/aggregator networks whose operator apps only manage jobs the network sends (Leher, Tatya, AgriWings, Salam Kisan, Sky Spray, Spradel, kisan.ag) are adjacent; flight-planning/compliance tools without farmer booking (Drone DSMS, DJI SmartFarm) are adjacent/platform; global tools with US/EU-only signals (FAA Part 137, EPA numbers, USD) are same_buyer=unclear.",
   "checked_on": "2026-12-20",
   "stale": false,
   "errors": [],
   "notes": [
     "region pack 'india' is an unverified draft",
-    "close call: 4 same-buyer rivals (threshold 5) plus 5 with same_buyer=unclear. Settling those could flip the verdict"
+    "close call: 4 same-buyer rivals (threshold 5) plus 5 with same_buyer=unclear. Settling those could flip the verdict",
+    "founder resources unknown: no edge, reach or capability was judged. Ask the user before acting on this verdict; the next test should start by confirming what they have"
   ],
   "flags": {
     "platform_native": {

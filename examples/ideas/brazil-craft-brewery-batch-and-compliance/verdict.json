@@ -5,10 +5,10 @@
     "global",
     "latam"
   ],
-  "verdict": "KILL",
-  "confirmed_kill_flags": [
-    "saturated"
-  ],
+  "verdict": "CROWDED",
+  "confirmed_kill_flags": [],
+  "crowded": true,
+  "market_shape": "fragmented",
   "unsupported_kill_flags": [],
   "unknown_kill_flags": [],
   "warnings": [],
@@ -174,6 +174,9 @@
   ],
   "wedge": "",
   "no_wedge_reason": "Every segment tried is already served: Imposto Seletivo small-producer paperwork (FazNota NF-e already applies the litres-of-alcohol reduction, E31); contract/cigano brewers (BrewControl sells a Cigano plan at R$129/mo, E6, and MAPA registration sits with the host plant, E33); Decreto 12.709 autocontrole records (Pomum checklist E13, BeerSales 'atenda ao Bloco K e MAPA' E1, Beer Mash 'Rastreabilidade MAPA' E9); nano/free tier (Foambyte free E16, Beer Mash no mandatory fee E9); Portuguese UI (all Brazilian vendors). No empty_verified search, demand row or review complaint was found.",
+  "founder_resources": "unknown",
+  "edge": "",
+  "next_test": "Before building: ask 10 responsaveis tecnicos (via Abracerva or MAPA consultancies) to show the last Decreto 12.709 autocontrole binder they produced and which software made it. Build only if most still assemble it by hand despite BeerSales/ArBrain, and 2+ will pre-pay or refer breweries.",
   "classification_rule": "A rival is direct if it sells brewery production/batch management software to Brazilian craft breweries (Portuguese, Brazil-targeted); it need not generate every MAPA/tax document, because the buyer pays for the production-records job. Generic ERPs without a brewery module are adjacent. Global brewery software counts as same_buyer=yes only with a pt-BR UI or other Brazil targeting (evidence-rules.md), otherwise unclear.",
   "checked_on": "2026-12-20",
   "stale": false,
@@ -182,7 +185,8 @@
     "region pack 'latam' is an unverified draft",
     "languages for 'latam' set by idea.md: pt, en (pack lists pt, es, en)",
     "4 rival(s) show adoption only in their own marketing, which does not count: ArBrain, BeerOps, BierHeld, Breww. Find an independent source (reviews, store ratings, funding news) to count them",
-    "2 counted rival(s) have stage=unknown and count as live: DIV KEG, INEXSIS. Mark them prelaunch or dead if that is what they are"
+    "2 counted rival(s) have stage=unknown and count as live: DIV KEG, INEXSIS. Mark them prelaunch or dead if that is what they are",
+    "founder resources unknown: no edge, reach or capability was judged. Ask the user before acting on this verdict; the next test should start by confirming what they have"
   ],
   "flags": {
     "platform_native": {

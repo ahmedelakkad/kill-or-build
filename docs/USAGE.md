@@ -33,17 +33,19 @@ Should I build a Spanish-language booking tool for dental clinics in Mexico?
 
 | Step | What the agent does | What you see |
 |---|---|---|
-| 1. Intake | Works out the buyer (who pays), the job, the regions and, for combo ideas, which part is the core. If any of these is unclear, it asks up to 4 multiple-choice questions in one message | Questions, or a one-line reading: "Checking: chasing unpaid invoices for UK freelancers in global, uk-eu" |
+| 1. Intake | Works out the buyer (who pays), the job, the regions, for combo ideas which part is the core, and what you or your company have for this idea. If any of these is unclear, it asks up to 5 questions in one message | Questions, or a one-line reading: "Checking: chasing unpaid invoices for UK freelancers in global, uk-eu" |
 | 2. Region packs | Loads `global` plus a pack for each region. For a region with no pack, it drafts one first | Nothing, or a note that a draft pack was created |
 | 3. Probe | Runs one test search. If search is broken, it stops and tells you instead of guessing | Nothing, unless search fails |
 | 4. Sweep | Runs the query matrix: every required layer, in every language of every region. It logs each search and records each relevant rival, platform feature, failure, regulation and funding round with its URL | Progress messages |
-| 5. Judge | Sets each kill flag to confirmed, not found or unknown, citing evidence ids. Looks for an unserved segment (the wedge). Writes a reverse premortem and a dissent | Nothing |
+| 5. Judge | Sets each kill flag to confirmed, not found or unknown, citing evidence ids. Looks for an unserved segment (the wedge) and your proven edge. Names the next test for crowded ideas. Writes a reverse premortem and a dissent | Nothing |
 | 6. Compute | Runs `kob.py verdict`. If it returns INCOMPLETE, the agent fixes the files and runs it again | The report |
 | 7. Rank | Runs `kob.py board` to rebuild `LEADERBOARD.md` | Leaderboard updated |
 
-**Answer the intake questions properly.** A wrong reading wastes the whole run. "AI agents" can mean chatbots, human support staff or sales reps, and each of those has a completely different set of competitors. If you don't care, say "just run it" and the agent goes with its best guesses. Either way, they get written under `## Assumptions` in `idea.md`.
+**Answer the intake questions properly.** A wrong reading wastes the whole run. "AI agents" can mean chatbots, human support staff or sales reps, and each of those has a completely different set of competitors. If you don't care, say "just run it" and the agent goes with its best guesses for those. Either way, they get written under `## Assumptions` in `idea.md`.
 
-**Your angle is optional.** The agent may ask "what's your unfair advantage?" Your answer only steers the search for a wedge. It never changes the verdict.
+**It never guesses what you have.** Your skills, team, budget, customers, supply, audience, and whether you own or work with a company it finds, come only from you (in chat or `config.json`). If it doesn't know, it asks. If you skip the question, it writes `Unknown (not provided)` under `## Founder resources`, judges nothing that depends on it (no edge, no reach), marks the idea `founder resources unknown` on the leaderboard, and asks again in the report.
+
+**Your resources matter most in a crowded market.** If you have proof (existing customers, orders, supply, an audience, a partner), it gets logged as an `edge` evidence row. An evidenced edge ranks the idea higher and shapes the next test. It never changes the verdict label, and "cheaper" or "uses AI" doesn't count.
 
 ## Things you can ask
 
@@ -57,6 +59,7 @@ Should I build a Spanish-language booking tool for dental clinics in Mexico?
 | Re-check old results | `re-check stale ideas`, or `re-check <idea>` |
 | Follow up a PIVOT | `kill-or-build the wedge from <idea>`. The narrower idea gets its own folder, with `pivot_of: <original slug>` |
 | Understand a verdict | `why did <idea> get KILL? show the evidence` |
+| Add your edge to a CROWDED idea | `<idea> is crowded, but I already have <customers / supply / audience>: here's the proof`. The agent logs it as an `edge` row and re-runs the verdict |
 
 Other uses, such as competitor maps, market entry, pre-build feature checks and pricing research, are listed in the README under [Also useful for](../README.md#also-useful-for).
 
@@ -66,9 +69,10 @@ The chat report is a short table:
 
 | Field | What it tells you |
 |---|---|
-| Verdict | KILL, PIVOT, UNKNOWN, SURVIVES or INCOMPLETE, computed by the script |
+| Verdict | KILL, PIVOT, CROWDED, UNKNOWN, SURVIVES or INCOMPLETE, computed by the script |
 | Strongest evidence | The 3 pieces of evidence that drove the verdict: named rivals with links, prices and adoption |
-| Wedge | The unserved segment, if one is evidenced. Otherwise, why there isn't one |
+| Wedge / edge | The unserved segment, if one is evidenced, otherwise why there isn't one, plus your evidenced edge if any |
+| Next test | For CROWDED and PIVOT: the one cheap test, with a pass mark, to run before building |
 | What would change it | For example "a paying segment the rivals ignore" or "the platform drops the feature" |
 
 Below the table are the coverage line (regions, languages, number of searches, failures) and, for kills, the reverse premortem.
@@ -77,15 +81,20 @@ Below the table are the coverage line (regions, languages, number of searches, f
 
 | Verdict | It means | Do this |
 |---|---|---|
-| **KILL** | A hard flag is confirmed with sources: it's already in a platform the buyer uses, the market is saturated, there's a dominant incumbent, it's done-for-you labour, or there's a regulatory blocker | Archive it. Write down what would make you look again, such as a platform dropping the feature or a new regulation |
-| **PIVOT** | It's crowded only because of saturation or a dominant incumbent, and one segment is evidenced as unserved | Check the narrower idea. Crowded can still be a real market, and the generic version is what died |
+| **KILL** | A hard flag is confirmed with sources: it's already in a platform the buyer uses, there's a dominant incumbent, it's done-for-you labour, or there's a regulatory blocker. A crowded market alone is never a KILL | Archive it. Write down what would make you look again, such as a platform dropping the feature or a new regulation |
+| **PIVOT** | It's crowded or owned by a dominant incumbent, and one segment is evidenced as unserved | Run the next test, then check the narrower idea |
+| **CROWDED** | Every required search ran, nothing killed it, and enough live rivals with real customers sell the same job to the same buyer. `market_shape: fragmented` means no single player owns it | Not dead: demand is proven. Run the next test. It checks whether you have a reason to win, such as buyers who'd switch, a cost or supply edge, or a channel the rivals don't have |
 | **UNKNOWN** | A flag couldn't be confirmed or ruled out, or search coverage has gaps | `verdict.json` lists what's missing. Fill those gaps before deciding anything. UNKNOWN is not a pass |
 | **SURVIVES** | Every required search ran and nothing killed it | Move on to deeper validation: talk to buyers, look for proof they pay for the job today. SURVIVES is not a "go" |
 | **INCOMPLETE** | The files have errors (a bad value, a redirect URL, a missing premortem, missing coverage data) | The agent should fix these itself. If it hands you an INCOMPLETE, ask it to finish |
 
-When two rules collide, the stronger verdict wins, in this order: KILL > UNKNOWN > PIVOT > SURVIVES.
+When two rules collide, the stronger verdict wins, in this order: KILL > UNKNOWN > PIVOT > CROWDED > SURVIVES.
 
-### Why saturation is strict
+### Why crowded isn't a kill
+
+Rivals prove people pay for the job. They don't prove there's no room left. Seven parts shops or twelve landlord apps in a big, split market is normal, and plenty of businesses win by doing the same job better for a buyer they can reach. So the script only says KILL when something structural blocks you, and treats crowding as a question: what's your edge, and what's the cheapest way to test it?
+
+### Why crowding is strict
 
 `saturated` is never typed by the agent. The script counts it from `evidence.csv`:
 
@@ -96,7 +105,7 @@ When two rules collide, the stronger verdict wins, in this order: KILL > UNKNOWN
 - If rivals marked `same_buyer=unclear` could tip the count over the threshold, the verdict notes call it a close call. Settle those rivals before you trust it.
 - A rival you only saw in a search snippet (`(snippet)` in its claim) doesn't count until its page is opened. If those unopened rivals would reach the threshold, the verdict is UNKNOWN, not SURVIVES.
 
-Twenty landing pages with no customers give UNKNOWN, not KILL.
+Twenty landing pages with no customers give UNKNOWN, not CROWDED.
 
 ## The leaderboard
 
@@ -109,10 +118,10 @@ Twenty landing pages with no customers give UNKNOWN, not KILL.
 | Direct rivals (same buyer) | Count, plus the first few names |
 | Already in a platform | Platforms shipping it natively. `partial:` means a platform covers part of the job, or only in some countries |
 | Warnings | Confirmed soft flags (`tarpit`, `platform_dependency`, ...), plus a note when a draft region pack was used |
-| Why / wedge | The kill flags and wedge, the gaps for UNKNOWN, or the errors for INCOMPLETE |
+| Why / wedge | The kill flags, `crowded (fragmented)` or `(concentrated)`, your edge, the next test and the wedge; the gaps for UNKNOWN; or the errors for INCOMPLETE |
 | Checked | Date of the latest evidence, marked `⚠ stale` after `stale_days` |
 
-Ideas are sorted SURVIVES first, then PIVOT, UNKNOWN, KILL and INCOMPLETE. Within each group, fewer direct rivals come first, then fewer warnings. Your best candidates are always at the top.
+Ideas are sorted SURVIVES first, then PIVOT, CROWDED, UNKNOWN, KILL and INCOMPLETE. Within each group, ideas with an evidenced founder edge come first, then fewer direct rivals, then fewer warnings. Your best candidates are always at the top.
 
 ## Configuration
 
@@ -143,10 +152,10 @@ Ideas are sorted SURVIVES first, then PIVOT, UNKNOWN, KILL and INCOMPLETE. Withi
 | `stale_days` | Evidence older than this is flagged stale on the leaderboard |
 | `timezone` | Your IANA zone, such as `Europe/Berlin`, so dates match your calendar. Needs Python 3.9+ |
 | `founder.skills` | What you can build or sell yourself |
-| `founder.assets` | Audience, existing products, client base. Used only in the dissent and to judge `unreachable_buyer`. It never softens a verdict |
+| `founder.assets` | Audience, existing products, client base. Only what you put here counts; the agent never fills it in for you. Used in the dissent, to judge `unreachable_buyer`, and as a source for the founder edge (which still needs an `edge` evidence row). It never softens a verdict |
 | `founder.rules` | Your own hard lines. The default rule drives the `done_for_you_labour` flag |
 
-Raising `saturation_threshold` makes kills rarer, and lowering it makes them more common. Change it before a batch, not halfway through, so the ideas stay comparable.
+Raising `saturation_threshold` makes CROWDED rarer, and lowering it makes it more common. Change it before a batch, not halfway through, so the ideas stay comparable.
 
 ## Regions
 
@@ -243,8 +252,11 @@ Required layers:
 **Why didn't it give my idea a score?**
 Scores invite arguing over the number. The question here is narrower: is there still room for this idea, for this buyer, in this region? That question has a checkable answer.
 
+**Most of my ideas got CROWDED. Is it broken?**
+Probably not. Most obvious ideas are already being built by someone. CROWDED isn't a no: it says buyers already pay for this and you need a reason to win. Run the next test, or add your edge if you have proof of one. If a rival is wrong (dead, different buyer, a waitlist), correct the row and run it again.
+
 **Most of my ideas got KILL. Is it broken?**
-Probably not. Most obvious ideas are already being built by someone. Look at the evidence: if the rivals are real, live and selling to your buyer, the verdict is doing its job. If a rival is wrong (dead, different buyer, a waitlist), correct the row and run it again.
+Look at the flags. KILL now needs a platform that already ships it, a dominant incumbent, a blocking rule, or a done-for-you service. If the evidence for that flag is wrong, correct it and run again.
 
 **Can a KILL be overturned?**
 Yes, with evidence. Change the rows, then run `verdict` again. The dissent field in `check.json` already holds the strongest case against the kill, so start there.

@@ -21,6 +21,12 @@ For [specific buyer] who struggle with [problem], this helps them [outcome] by [
 <!-- Answers to intake questions, or best guesses if the user said "just run it". Buyer / job / regions / core part / founder's angle.
      Also write the one-line reading here: "Checking: <job> for <buyer> in <regions>". -->
 
+## Founder resources
+<!-- What the person or company running this check actually has for THIS idea: skills, team, time, budget, customers,
+     supply, audience, partners, licences. Write only what the user told you, and say where (chat or config.json `founder`).
+     Never infer it from the idea, a company name, a website or memory. If you don't know, ask during intake.
+     If the user declines, said "just run it", or nobody can be asked, write exactly: Unknown (not provided) -->
+
 ## Notes
 <!-- Anything a reviewer needs: language overrides (and why), classification decisions, search problems. -->
 

@@ -25,7 +25,7 @@ Before you declare a gap, rephrase at least 3 times (synonym, buyer's words, wor
 Watch for keyword collisions (for example GEO the marketing term vs GeoAI the mapping field). Add a disambiguating word instead of logging noise as evidence.
 
 ### Early exit
-If the first competitor queries already show at least 2× `saturation_threshold` live, same-buyer rivals with adoption evidence, you may stop adding competitor queries. Still finish every required layer once (platform, failure, regulatory and so on) and the minimum per language. Those layers can reveal a wedge or a second kill flag. The script will return KILL as soon as a hard flag is confirmed, even with coverage missing, and says so in its notes. Treat that note as a to-do, not as permission to stop.
+If the first competitor queries already show at least 2× `saturation_threshold` live, same-buyer rivals with adoption evidence, you may stop adding competitor queries. Still finish every required layer once (platform, failure, regulatory and so on) and the minimum per language. Those layers can reveal a wedge, an edge or a real kill flag. Crowding alone gives UNKNOWN until coverage is complete, then CROWDED. The script returns KILL as soon as a real kill flag is confirmed, even with coverage missing, and says so in its notes. Treat that note as a to-do, not as permission to stop.
 
 ## `evidence.csv` kinds
 | kind | Use for |
@@ -39,19 +39,22 @@ If the first competitor queries already show at least 2× `saturation_threshold`
 | `regulatory` | A law, licence or mandate that blocks or forces demand. |
 | `demand` | Behavioural demand: tenders, job ads for the manual role, paid freelance requests, complaints after paying. |
 | `funding` | A funding round, acquisition or valuation. |
+| `edge` | Proof of the **founder's own** advantage: existing customers or orders, a supply or cost advantage, an audience, a signed distribution partner. The URL can be public or `file:<path>` for a private document in the workspace. Cite it in `check.json` `edge`. |
 | `other` | Anything else worth keeping. Also use it for official proof that a platform does **not** ship the feature (logging that as `platform_native` would show a false partial overlap). |
 
 ## Flags
 Set every flag to `confirmed`, `not_found` or `unknown`. Confirmed flags must cite evidence ids (`E…`), or `IDEA` where noted. `not_found` may cite ids or be left empty; add a one-line `note`.
 
-### Hard flags (any confirmed = KILL)
+### Hard flags
+Any confirmed kill flag (`platform_native`, `dominant_incumbent`, `done_for_you_labour`, `regulatory_blocker`) gives KILL. `saturated` is computed and gives CROWDED, never KILL on its own.
+
 | Flag | Confirm when |
 |---|---|
 | `platform_native` | A platform the target buyer already uses ships this job as a feature, free or bundled in the plan most of these buyers are on, and it is generally available. Needs one official row with `kind=platform_native` and `same_buyer=yes`. "Most of these buyers" means the platform covers a clear majority of the buyer group. In a split vertical market (the top system holds well under half), a feature in one system is a partial case, not a kill. See partial cases below. |
-| `saturated` | **Computed by the script. Leave it as it is.** Confirmed when there are at least `saturation_threshold` live, same-buyer direct rivals (one per company) and at least `min_traction_rivals` of them show adoption in `scale` from a source other than the vendor itself. Lots of rivals with no independent adoption evidence gives UNKNOWN, not KILL. When `same_buyer=unclear` rivals could push the count over the threshold, the script adds a "close call" note: settle them before trusting the verdict. |
-| `dominant_incumbent` | One player owns the job for this buyer: a clear leader with large visible adoption (10k+ customers, top of the local marketplace by reviews, most-cited by the buyer). Needs 2 sources on different domains. Funding alone, with no adoption among this buyer, is `not_found` with a note. |
+| `saturated` | **Computed by the script. Leave it as it is.** Confirmed when there are at least `saturation_threshold` live, same-buyer direct rivals (one per company) and at least `min_traction_rivals` of them show adoption in `scale` from a source other than the vendor itself. It means the market is crowded and gives CROWDED (or PIVOT with a wedge), not KILL. Lots of rivals with no independent adoption evidence gives UNKNOWN. When `same_buyer=unclear` rivals could push the count over the threshold, the script adds a "close call" note: settle them before trusting the verdict. |
+| `dominant_incumbent` | One player owns the job for this buyer: a clear leader with large visible adoption (10k+ customers, top of the local marketplace by reviews, most-cited by the buyer). Needs 2 sources on different domains. Funding alone, with no adoption among this buyer, is `not_found` with a note. Many rivals with none clearly ahead is `not_found`: that market is fragmented, which is CROWDED, not owned. |
 | `done_for_you_labour` | The value is delivered by the founder's own hours per client, not by software, so revenue scales with headcount. Cite `IDEA` if the idea text itself shows it. |
-| `regulatory_blocker` | A licence, ban or certification the founder cannot realistically obtain stands in the way. |
+| `regulatory_blocker` | A licence, ban or certification the founder cannot realistically obtain stands in the way. If founder resources are Unknown, confirm it only for an outright ban or a licence no newcomer can get; anything that depends on who the founder is stays `unknown`. |
 
 #### Partial platform coverage
 - Ships only part of the job, only for one channel, or only in a top tier most buyers aren't on: `not_found`, explain in `note`, keep the row as `platform_native` evidence. The leaderboard shows it as a partial overlap.
@@ -62,7 +65,7 @@ Set every flag to `confirmed`, `not_found` or `unknown`. Confirmed flags must ci
 - A platform that is also the category leader may confirm both `platform_native` and `dominant_incumbent`. Cite the feature page for the first and adoption sources for the second.
 
 ### Soft flags (warnings, shown on the leaderboard)
-Soft flags never kill, so they need no minimum number of sources. Still cite at least one id (or `IDEA`) for each confirmed soft flag. Leaving a soft flag `unknown` is fine and never changes the verdict (for example `unreachable_buyer` when the founder profile in `config.json` is empty).
+Soft flags never kill, so they need no minimum number of sources. Still cite at least one id (or `IDEA`) for each confirmed soft flag. Leaving a soft flag `unknown` is fine and never changes the verdict. `unreachable_buyer` **must** stay `unknown` when founder resources are Unknown: the script rejects any other status.
 
 | Flag | Confirm when |
 |---|---|
@@ -70,7 +73,7 @@ Soft flags never kill, so they need no minimum number of sources. Still cite at 
 | `precedent_failure` | Startups tried this and died for a reason that still applies. |
 | `platform_dependency` | The whole product depends on one platform's API or policy (WhatsApp, Instagram, an app store) and there is no fallback. |
 | `ai_commodity` | A **general** AI assistant (ChatGPT, Claude, Gemini, Copilot) does the job well enough with a prompt, and the product adds no data, workflow or distribution advantage. AI inside a tool the buyer already uses (Canva, HubSpot) belongs under `platform_native`. |
-| `unreachable_buyer` | You can't name a channel that reaches 50 of these buyers without paid ads. Use the founder's assets in `config.json` here. |
+| `unreachable_buyer` | You can't name a channel the founder has that reaches 50 of these buyers without paid ads. Use only `## Founder resources`. |
 
 ### Tarpit list (match before anything else)
 - A generic AI wrapper for a vertical ("ChatGPT for X") with no proprietary data or workflow.
@@ -82,7 +85,7 @@ Soft flags never kill, so they need no minimum number of sources. Still cite at 
 - A feature that funded vertical incumbents already sell (often inside the buyer's main system), rebuilt as a standalone product with no new mechanism.
 - A vertical CRM or inbox that is a landing-page variant of a horizontal tool, with no new mechanism.
 
-Weak differentiation does not count as a wedge: "cheaper", "cleaner UI", "uses AI", "more features", "all-in-one".
+Weak differentiation does not count as a wedge or an edge: "cheaper", "cleaner UI", "uses AI", "more features", "all-in-one". The script adds a note when the edge claim sounds like this.
 
 ## Wedge rules
 A wedge is valid only if all of these hold:
@@ -96,8 +99,24 @@ A wedge is valid only if all of these hold:
 
 Before writing "no wedge", search for one properly: at least 2 searches for complaints about the main rivals (review sites, app stores, forums), 1 search for demand from a specific segment (paid requests, job ads, tenders), and 1 segment you test with 3 rephrasings. A gap nobody asks for is not a wedge: record it under Adjacent opportunities instead.
 
-No wedge: leave `segment` empty and write one line in `why_unserved` explaining why every segment you tried is already served. It appears on the leaderboard. If no pivotable flag is confirmed (the idea survives), leave the whole wedge block empty.
+No wedge: leave `segment` empty and write one line in `why_unserved` explaining why every segment you tried is already served. It appears on the leaderboard. "No wedge" is not "no room": a crowded idea with no wedge is CROWDED, and the edge and next test decide it. If the idea is neither crowded nor owned (it survives), leave the whole wedge block empty.
+
+## Founder edge (crowded ideas)
+A wedge is a segment nobody serves. An edge is a reason **this founder** wins in a segment others already serve. In a crowded market, the edge is the real question.
+
+- `edge.claim`: one line, specific and hard to copy. Good: "40 businesses of this type already buy a related product from us", "500 of these buyers on my newsletter", "exclusive supply agreement with X". Not an edge: "cheaper", "better UX", "uses AI", "faster".
+- `edge.evidence`: at least one row with `kind=edge`. Without it the claim is ignored and the script notes it.
+- The edge changes ranking, never the verdict label. A CROWDED idea with an evidenced edge ranks above one without.
+- Only from `## Founder resources`, i.e. what the user told you. Leave it empty if they have nothing relevant. If resources are Unknown, there is no edge. Never invent one, and never treat a company you found in research as the user's without them saying so.
+
+## Next test (required for CROWDED and PIVOT)
+`next_test`: the single cheapest test that would settle whether to build, with a pass mark. It must be doable in days, cost little, and test the edge or the wedge, not the market (the market is already proven). Examples:
+- "15 calls with landlords already using a tracker; build only if 5+ name the same unsolved step."
+- "Landed cost of the 50 best-selling items (purchase + freight + duty) vs what buyers pay today; build only if ≥15% cheaper."
+- "Pre-sell 3 annual plans to the segment before writing code."
+
+If founder resources are Unknown, the test must work for anyone, or be conditional on what they turn out to have.
 
 ## Reverse premortem and dissent (both required for KILL or PIVOT)
-- `premortem`: 3 strong reasons in past tense: "We skipped this idea. A year later someone else won with it. Why?" Then one line on why the kill still stands, or change the evidence and run again.
-- `dissent`: the strongest case for the opposite verdict, using the founder's assets from `config.json` where relevant.
+- `premortem`: 3 strong reasons in past tense: "We skipped this idea. A year later someone else won with it. Why?" Then one line on why the verdict still stands, or change the evidence and run again.
+- `dissent`: the strongest case for the opposite verdict, using only the founder resources the user stated. Both are optional but useful for CROWDED.

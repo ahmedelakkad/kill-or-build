@@ -1,5 +1,5 @@
 name: Verdict looks wrong
-description: The script returned KILL, PIVOT, UNKNOWN or SURVIVES and you think the evidence says otherwise.
+description: The script returned KILL, PIVOT, CROWDED, UNKNOWN or SURVIVES and you think the evidence says otherwise.
 title: "Verdict: "
 labels: ["verdict", "needs triage"]
 body:

@@ -27,7 +27,7 @@ kill-or-build ist ein Agent-Skill, der die Marktrecherche erledigt, bevor du dic
 
 Nutze es, um eine neue Idee zu prüfen, eine Liste von Ideen zu vergleichen, die Konkurrenz für ein Produkt zu erfassen, das du schon betreibst, eine Lücke in einem überfüllten Markt zu finden oder ein Land zu prüfen, bevor du dorthin expandierst. Weitere Einsatzmöglichkeiten findest du unten unter „Auch nützlich für“.
 
-Ideen werden nur bei harten Belegen getötet. Konkurrenz allein reicht nicht, und ein überfüllter Markt mit einer belegten Lücke bekommt PIVOT.
+Ideen werden nur bei harten Belegen getötet. Konkurrenz allein reicht nie: Ein überfüllter Markt bekommt CROWDED (Leute zahlen dafür, du brauchst einen Vorsprung) plus einen günstigen Test, den du vor dem Bauen machst, und ein überfüllter Markt mit einer belegten Lücke bekommt PIVOT.
 
 Es funktioniert mit Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot und jedem anderen Agenten, der eine `SKILL.md` lesen, im Web suchen und Python ausführen kann.
 
@@ -61,8 +61,9 @@ Die meisten Ideen-Validatoren lassen ein LLM deine Idee mit einer Note bis 10 be
 | „Es gibt einige Konkurrenten“ | Zählt aktive Konkurrenten, die dieselbe Aufgabe an denselben Käufer verkaufen, einen pro Firma |
 | Sucht auf Englisch | Sucht in den Sprachen der Käufer und auf lokalen Marktplätzen, in App-Stores, Jobbörsen und Finanzierungsnews |
 | Eine gescheiterte Suche gilt als „keine Konkurrenz“ | Eine gescheiterte oder blockierte Suche zählt als unbekannt, nie als leerer Markt |
-| Überfüllt heißt tot | Überfüllt, mit einem belegten unversorgten Segment, heißt PIVOT, nicht KILL |
+| Überfüllt heißt tot | Überfüllt heißt CROWDED: Die Nachfrage ist belegt, du brauchst einen Vorsprung, und es nennt den günstigen Test, der das klärt. Ein belegtes unversorgtes Segment heißt PIVOT |
 | Gibt dir recht | Jedes KILL braucht ein umgekehrtes Premortem und das stärkste Argument dagegen |
+| Rät, wer du bist | Fragt, was du oder deine Firma wirklich mitbringen, und nimmt nie etwas an. Ein belegter Vorteil (Kunden, Bezugsquellen, Publikum) hebt die Idee im Ranking, ohne das Urteil zu verbiegen |
 
 ## So funktioniert es
 
@@ -70,7 +71,7 @@ Die meisten Ideen-Validatoren lassen ein LLM deine Idee mit einer Note bis 10 be
 deine Idee
    │
    ▼
-1. Aufnahme    bis zu 4 kurze Fragen: wer zahlt, welche Aufgabe, welche Regionen
+1. Aufnahme    bis zu 5 kurze Fragen: wer zahlt, welche Aufgabe, welche Regionen, was du mitbringst
    │
    ▼
 2. Suche       globale Basis + Regionspakete, in den Sprachen jeder Region
@@ -81,9 +82,9 @@ deine Idee
    │           searches.csv  (jede Suche und jeder Abruf, Fehlschläge inklusive)
    ▼
 4. Bewerten    check.json: Kill-Flags mit Verweis auf Beleg-IDs, Einstiegsnische,
-   │           Premortem, Gegenrede
+   │           Gründervorteil, nächster Test, Premortem, Gegenrede
    ▼
-5. Berechnen   kob.py verdict  →  KILL / PIVOT / UNKNOWN / SURVIVES
+5. Berechnen   kob.py verdict  →  KILL / PIVOT / CROWDED / UNKNOWN / SURVIVES
    │
    ▼
 6. Ranking     kob.py board    →  LEADERBOARD.md
@@ -95,23 +96,24 @@ Der Agent sucht und liest. Das Skript urteilt, deshalb lässt sich das Urteil ni
 
 | Urteil | Bedeutung | Was als Nächstes tun |
 |---|---|---|
-| **KILL** | Ein hartes Kill-Flag ist mit Quellen bestätigt | Archivieren und notieren, was dich zu einem neuen Blick bewegen würde |
-| **PIVOT** | Überfüllt, aber ein Segment ist nachweislich unversorgt | Die Prüfung für die engere Idee erneut laufen lassen |
+| **KILL** | Ein harter Blocker ist mit Quellen bestätigt: Eine Plattform, die der Käufer nutzt, liefert es, ein Anbieter beherrscht die Aufgabe, eine Regel, an der du nicht vorbeikommst, oder es ist Arbeitszeit statt Produkt | Archivieren und notieren, was dich zu einem neuen Blick bewegen würde |
+| **PIVOT** | Überfüllt oder beherrscht, aber ein Segment ist nachweislich unversorgt | Den nächsten Test machen, dann die engere Idee prüfen |
+| **CROWDED** | Genug aktive Konkurrenten mit echten Kunden. Käufer zahlen schon dafür, es gibt also einen Markt, aber es wurde kein unversorgtes Segment gefunden | Nicht tot. Den genannten nächsten Test machen, um zu sehen, ob dein Vorsprung echt ist. Nur bauen, wenn er besteht |
 | **UNKNOWN** | Nicht genug Belege in die eine oder andere Richtung. Das ist kein Bestehen | Die fehlende Recherche nachholen, die aufgelistet wird |
 | **SURVIVES** | Volle Suchabdeckung, und nichts hat die Idee gekillt | Tiefere Validierung und Gespräche mit Käufern. Es ist kein „Go“ |
 | **INCOMPLETE** | Die Beleg-Dateien fehlen oder sind fehlerhaft | Der Agent korrigiert sie und berechnet das Urteil erneut |
 
-Drei echte Durchläufe mit allen Dateien, die der Agent geschrieben hat, findest du unter [examples](../../examples/README.md): einmal SURVIVES und zweimal KILL.
+Drei echte Durchläufe mit allen Dateien, die der Agent geschrieben hat, findest du unter [examples](../../examples/README.md): einmal SURVIVES und zweimal CROWDED.
 
 ### Kill-Flags
 
-| Hartes Flag (killt) | Bestätigt, wenn |
+| Hartes Flag | Bestätigt, wenn |
 |---|---|
-| `platform_native` | Eine Plattform, für die der Käufer schon zahlt, liefert das als allgemein verfügbare Funktion. Eine offizielle Seite reicht |
-| `saturated` | 5 oder mehr aktive direkte Konkurrenten verkaufen an denselben Käufer, und mindestens einer zeigt echte Verbreitung. Wird vom Skript berechnet |
-| `dominant_incumbent` | Ein Anbieter beherrscht diese Aufgabe für diesen Käufer eindeutig. Braucht 2 Quellen auf verschiedenen Domains |
-| `done_for_you_labour` | Der Umsatz wächst mit den Stunden des Gründers, nicht mit Software |
-| `regulatory_blocker` | Es braucht eine Lizenz oder es droht ein Verbot, an dem der Gründer realistisch nicht vorbeikommt |
+| `platform_native` (killt) | Eine Plattform, für die der Käufer schon zahlt, liefert das als allgemein verfügbare Funktion. Eine offizielle Seite reicht |
+| `saturated` (ergibt CROWDED, killt nie) | 5 oder mehr aktive direkte Konkurrenten verkaufen an denselben Käufer, und mindestens einer zeigt echte Verbreitung. Wird vom Skript berechnet |
+| `dominant_incumbent` (killt) | Ein Anbieter beherrscht diese Aufgabe für diesen Käufer eindeutig. Braucht 2 Quellen auf verschiedenen Domains |
+| `done_for_you_labour` (killt) | Der Umsatz wächst mit den Stunden des Gründers, nicht mit Software |
+| `regulatory_blocker` (killt) | Es braucht eine Lizenz oder es droht ein Verbot, an dem der Gründer realistisch nicht vorbeikommt |
 
 Weiche Flags erscheinen auf dem Leaderboard als Warnungen, killen aber nie: `tarpit`, `precedent_failure`, `platform_dependency`, `ai_commodity` und `unreachable_buyer`.
 
@@ -216,7 +218,7 @@ docs/USAGE.md               Nutzungsanleitung
 
 ## Status
 
-**v0.4.1** ([Changelog](../../CHANGELOG.md)) macht die Marktprüfung in den Sprachen der Käufer, das Urteil und das Leaderboard. Jedes Urteil listet die gezählten Konkurrenten mit Link, Preis und Nutzung. Acht Regionspakete: global, USA, Großbritannien und EU, MENA, Lateinamerika, Indien, Südostasien und Afrika. Installation per `npx skills` oder als Claude-Code-Plugin. Als Nächstes: eine Phase zur tieferen Validierung mit Nachfragebelegen und Zahlungsbereitschaft. Danach eine Testphase in der echten Welt, mit Erfolgskriterien, die vor dem Test feststehen.
+**v0.5.0** ([Changelog](../../CHANGELOG.md)) macht die Marktprüfung in den Sprachen der Käufer, das Urteil und das Leaderboard. Jedes Urteil listet die gezählten Konkurrenten mit Link, Preis und Nutzung. Ein überfüllter Markt ist CROWDED, nicht KILL, mit einem nächsten Test und einem optionalen, belegten Gründervorteil. Acht Regionspakete: global, USA, Großbritannien und EU, MENA, Lateinamerika, Indien, Südostasien und Afrika. Installation per `npx skills` oder als Claude-Code-Plugin. Als Nächstes: eine Phase zur tieferen Validierung mit Nachfragebelegen und Zahlungsbereitschaft. Danach eine Testphase in der echten Welt, mit Erfolgskriterien, die vor dem Test feststehen.
 
 ## Danksagung
 

@@ -27,7 +27,7 @@ kill-or-build adalah skill untuk agen AI yang melakukan riset pasar sebelum Anda
 
 Gunakan untuk menguji ide baru, membandingkan daftar ide, memetakan pesaing untuk produk yang sudah Anda jalankan, menemukan celah di pasar yang ramai, atau memeriksa sebuah negara sebelum Anda berekspansi ke sana. Kegunaan lainnya ada di bagian "Juga berguna untuk" di bawah.
 
-Ide hanya digugurkan berdasarkan bukti kuat. Adanya pesaing saja tidak cukup, dan pasar yang ramai dengan celah yang didukung bukti mendapat PIVOT.
+Ide hanya digugurkan berdasarkan bukti kuat. Adanya pesaing saja tidak pernah cukup: pasar yang ramai mendapat CROWDED (orang mau membayar untuk ini, Anda butuh keunggulan) beserta satu uji murah yang perlu dijalankan sebelum membangun, dan pasar yang ramai dengan celah yang didukung bukti mendapat PIVOT.
 
 Skill ini bekerja dengan Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot, dan agen lain apa pun yang bisa membaca `SKILL.md`, mencari di web, dan menjalankan Python.
 
@@ -61,8 +61,9 @@ Sebagian besar validator ide meminta LLM memberi skor 1 sampai 10 untuk ide Anda
 | "Ada beberapa pesaing" | Menghitung pesaing aktif yang menjual solusi untuk pekerjaan yang sama ke pembeli yang sama, satu per perusahaan |
 | Mencari dalam bahasa Inggris | Mencari dalam bahasa pembeli dan di marketplace lokal, toko aplikasi, situs lowongan kerja, serta berita pendanaan |
 | Pencarian yang gagal dibaca sebagai "tidak ada pesaing" | Pencarian yang gagal atau diblokir dihitung sebagai tidak diketahui, tidak pernah sebagai pasar kosong |
-| Pasar ramai berarti mati | Pasar ramai, dengan segmen yang belum terlayani dan didukung bukti, berarti PIVOT, bukan KILL |
+| Pasar ramai berarti mati | Pasar ramai berarti CROWDED: permintaan sudah terbukti, Anda butuh keunggulan, dan skill ini menyebut uji murah yang bisa memastikannya. Segmen yang belum terlayani dan didukung bukti berarti PIVOT |
 | Setuju dengan Anda | Setiap KILL membutuhkan premortem terbalik dan argumen terkuat yang menentangnya |
+| Menebak siapa Anda | Menanyakan apa yang benar-benar dimiliki Anda atau perusahaan Anda, dan tidak pernah berasumsi. Keunggulan yang terbukti (pelanggan, pasokan, audiens) ikut menentukan peringkat ide tanpa membelokkan putusan |
 
 ## Cara kerjanya
 
@@ -70,7 +71,7 @@ Sebagian besar validator ide meminta LLM memberi skor 1 sampai 10 untuk ide Anda
 ide Anda
    │
    ▼
-1. Tanya       maksimal 4 pertanyaan singkat: siapa yang membayar, pekerjaan apa, wilayah mana
+1. Tanya       maksimal 5 pertanyaan singkat: siapa yang membayar, pekerjaan apa, wilayah mana, apa yang Anda punya
    │
    ▼
 2. Cari        baseline global + paket wilayah, dalam bahasa setiap wilayah
@@ -81,9 +82,9 @@ ide Anda
    │           searches.csv  (setiap query dan fetch, termasuk yang gagal)
    ▼
 4. Nilai       check.json: kill flag yang merujuk id bukti, wedge,
-   │           premortem, pendapat berbeda
+   │           keunggulan founder, uji berikutnya, premortem, pendapat berbeda
    ▼
-5. Hitung      kob.py verdict  →  KILL / PIVOT / UNKNOWN / SURVIVES
+5. Hitung      kob.py verdict  →  KILL / PIVOT / CROWDED / UNKNOWN / SURVIVES
    │
    ▼
 6. Peringkat   kob.py board    →  LEADERBOARD.md
@@ -95,23 +96,24 @@ Agen yang mencari dan membaca. Skrip yang menilai, jadi putusannya tidak bisa di
 
 | Putusan | Arti | Langkah berikutnya |
 |---|---|---|
-| **KILL** | Sebuah hard kill flag terkonfirmasi dengan sumber | Arsipkan, dan catat apa yang akan membuat Anda melihatnya lagi |
-| **PIVOT** | Ramai, tetapi ada satu segmen yang terbukti belum terlayani | Jalankan pemeriksaan lagi pada ide yang lebih sempit |
+| **KILL** | Sebuah penghalang keras terkonfirmasi dengan sumber: platform yang dipakai pembeli sudah menyediakannya, satu pemain menguasai pekerjaan ini, ada aturan yang tidak bisa Anda lewati, atau ini jasa tenaga kerja, bukan produk | Arsipkan, dan catat apa yang akan membuat Anda melihatnya lagi |
+| **PIVOT** | Ramai atau dikuasai satu pemain, tetapi ada satu segmen yang terbukti belum terlayani | Jalankan uji berikutnya, lalu periksa ide yang lebih sempit |
+| **CROWDED** | Cukup banyak pesaing aktif dengan pelanggan nyata. Pembeli sudah membayar untuk ini, jadi pasarnya ada, tetapi tidak ditemukan segmen yang belum terlayani | Belum mati. Jalankan uji berikutnya yang disebutkan untuk melihat apakah keunggulan Anda nyata. Bangun hanya jika lolos |
 | **UNKNOWN** | Bukti tidak cukup ke arah mana pun. Ini bukan tanda lolos | Lakukan riset yang kurang sesuai daftarnya |
 | **SURVIVES** | Cakupan pencarian lengkap dan tidak ada yang mematikannya | Validasi lebih dalam dan percakapan dengan pembeli. Ini bukan lampu hijau |
 | **INCOMPLETE** | File bukti hilang atau formatnya rusak | Agen memperbaikinya lalu menjalankan putusan lagi |
 
-Lihat tiga run nyata, lengkap dengan semua file yang ditulis agen, di [examples](../../examples/README.md): satu SURVIVES dan dua KILL.
+Lihat tiga run nyata, lengkap dengan semua file yang ditulis agen, di [examples](../../examples/README.md): satu SURVIVES dan dua CROWDED.
 
 ### Kill flag
 
-| Hard flag (mematikan) | Terkonfirmasi jika |
+| Hard flag | Terkonfirmasi jika |
 |---|---|
-| `platform_native` | Platform yang sudah dibayar pembeli merilis ini sebagai fitur yang tersedia umum. Satu halaman resmi sudah cukup |
-| `saturated` | Ada 5 atau lebih pesaing langsung yang aktif menjual ke pembeli yang sama, dan setidaknya satu menunjukkan adopsi nyata. Dihitung oleh skrip |
-| `dominant_incumbent` | Satu pemain jelas menguasai pekerjaan ini untuk pembeli ini. Butuh 2 sumber dari domain berbeda |
-| `done_for_you_labour` | Pendapatan tumbuh seiring jam kerja founder, bukan seiring perangkat lunak |
-| `regulatory_blocker` | Butuh lisensi atau menghadapi larangan yang secara realistis tidak bisa dilewati founder |
+| `platform_native` (mematikan) | Platform yang sudah dibayar pembeli merilis ini sebagai fitur yang tersedia umum. Satu halaman resmi sudah cukup |
+| `saturated` (memberi CROWDED, tidak pernah mematikan) | Ada 5 atau lebih pesaing langsung yang aktif menjual ke pembeli yang sama, dan setidaknya satu menunjukkan adopsi nyata. Dihitung oleh skrip |
+| `dominant_incumbent` (mematikan) | Satu pemain jelas menguasai pekerjaan ini untuk pembeli ini. Butuh 2 sumber dari domain berbeda |
+| `done_for_you_labour` (mematikan) | Pendapatan tumbuh seiring jam kerja founder, bukan seiring perangkat lunak |
+| `regulatory_blocker` (mematikan) | Butuh lisensi atau menghadapi larangan yang secara realistis tidak bisa dilewati founder |
 
 Soft flag muncul di papan peringkat sebagai peringatan tetapi tidak pernah mematikan: `tarpit`, `precedent_failure`, `platform_dependency`, `ai_commodity`, dan `unreachable_buyer`.
 
@@ -216,7 +218,7 @@ docs/USAGE.md               panduan penggunaan
 
 ## Status
 
-**v0.4.1** ([catatan perubahan](../../CHANGELOG.md)) menjalankan pemeriksaan pasar dalam bahasa pembeli, putusan, dan papan peringkat. Setiap putusan mencantumkan pesaing yang dihitung beserta tautan, harga, dan bukti penggunaan. Delapan paket wilayah: global, AS, Inggris dan UE, MENA, Amerika Latin, India, Asia Tenggara, dan Afrika. Bisa dipasang dengan `npx skills` atau sebagai plugin Claude Code. Berikutnya: tahap validasi mendalam yang mencakup bukti permintaan dan kesediaan membayar. Setelah itu, tahap uji di dunia nyata, dengan batas lulus yang ditulis sebelum uji.
+**v0.5.0** ([catatan perubahan](../../CHANGELOG.md)) menjalankan pemeriksaan pasar dalam bahasa pembeli, putusan, dan papan peringkat. Setiap putusan mencantumkan pesaing yang dihitung beserta tautan, harga, dan bukti penggunaan. Pasar yang ramai mendapat CROWDED, bukan KILL, beserta uji berikutnya dan keunggulan founder opsional yang didukung bukti. Delapan paket wilayah: global, AS, Inggris dan UE, MENA, Amerika Latin, India, Asia Tenggara, dan Afrika. Bisa dipasang dengan `npx skills` atau sebagai plugin Claude Code. Berikutnya: tahap validasi mendalam yang mencakup bukti permintaan dan kesediaan membayar. Setelah itu, tahap uji di dunia nyata, dengan batas lulus yang ditulis sebelum uji.
 
 ## Kredit
 

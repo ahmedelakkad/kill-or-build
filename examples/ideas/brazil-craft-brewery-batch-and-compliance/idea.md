@@ -4,7 +4,7 @@ slug: brazil-craft-brewery-batch-and-compliance
 regions: [latam]
 languages: [pt, en]
 buyer: Owner/brewmaster of a small Brazilian craft brewery (cervejaria artesanal, own plant, ~1-50 employees)
-status: kill
+status: crowded
 created: 2026-12-20
 pivot_of:
 ---
@@ -26,6 +26,13 @@ For owners/brewmasters of small Brazilian craft breweries who struggle to keep b
 - Classification rule: a rival is `direct` if it sells brewery production/batch management software to Brazilian craft breweries (Portuguese, Brazil-targeted). It does not need to generate every MAPA/tax document to be direct, because the buyer pays for the production-records job; vendors that also claim MAPA/fiscal outputs are noted in the claim. Generic ERPs without a brewery module are `adjacent`; global brewery software without Brazil targeting is `direct` with same_buyer=unclear.
 - Founder's angle: none given.
 - Checking: batch/production record-keeping plus MAPA and tax paperwork for small craft breweries in Brazil (global + latam, pt/en).
+
+## Founder resources
+<!-- What the person or company running this check actually has for THIS idea: skills, team, time, budget, customers,
+     supply, audience, partners, licences. Write only what the user told you, and say where (chat or config.json `founder`).
+     Never infer it from the idea, a company name, a website or memory. If you don't know, ask during intake.
+     If the user declines, said "just run it", or nobody can be asked, write exactly: Unknown (not provided) -->
+Unknown (not provided)
 
 ## Notes
 - Region code `latam` has no shipped pack. Drafted `regions/latam.md` (status: draft) via discovery, but this idea only targets Brazil, so `languages: [pt, en]` is set here to override the pack's Spanish requirement. Spanish-language markets are out of scope for this idea. English is kept because several global brewery-software vendors sell into Brazil with English sites.
