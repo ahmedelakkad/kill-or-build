@@ -1,0 +1,33 @@
+name: release asset
+
+# Gemini CLI installs extensions from the latest GitHub release and needs
+# gemini-extension.json at the root of an attached archive. GitHub's own source
+# archives nest everything in a folder, so attach a flat one to every release.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to (re)attach the archive to, e.g. v0.5.1"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build and attach kill-or-build.tar.gz
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          git archive --format=tar.gz -o kill-or-build.tar.gz "$TAG"
+          tar tzf kill-or-build.tar.gz | grep -qx gemini-extension.json
+          gh release upload "$TAG" kill-or-build.tar.gz --clobber
