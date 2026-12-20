@@ -20,7 +20,7 @@ rules that could block it, and the gaps nobody serves. Then a script, not the AI
 
 <a href="docs/INSTALL.md"><img alt="Get started" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="docs/USAGE.md"><img alt="Usage guide" src="https://img.shields.io/badge/Usage%20guide-30A46C?style=for-the-badge" height="40"></a>
 
-<img src="docs/assets/demo.gif" alt="kill-or-build demo: ask your agent, it logs every rival with a link and a price, then a script computes the verdict" width="820">
+<img src="docs/assets/demo.gif" alt="kill-or-build demo: you ask your AI agent about an idea; it checks the market, then shows a verdict, the competitors with their prices and the one test to run before building. Real results from the UK landlord example" width="820">
 
 </div>
 
