@@ -58,6 +58,8 @@ Should I build a Spanish-language booking tool for dental clinics in Mexico?
 | Follow up a PIVOT | `kill-or-build the wedge from <idea>`. The narrower idea gets its own folder, with `pivot_of: <original slug>` |
 | Understand a verdict | `why did <idea> get KILL? show the evidence` |
 
+Other uses, such as competitor maps, market entry, pre-build feature checks and pricing research, are listed in the README under [Also useful for](../README.md#also-useful-for).
+
 ## Reading the result
 
 The chat report is a short table:

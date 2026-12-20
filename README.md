@@ -117,6 +117,21 @@ ideas-lab/
 
 You also get a short report in chat. It gives the verdict and the three strongest pieces of evidence, which are named rivals with links and prices. It names the wedge, or says why there isn't one. And it says what would change the verdict.
 
+## Also useful for
+
+The verdict is built for one question: is this idea already taken? But the research underneath it is a sourced market scan. It's run in local languages, and every rival is logged with a link, a price and its signs of adoption. That makes it useful for more than new ideas:
+
+| Use | Ask your agent | What to read |
+|---|---|---|
+| **Competitor map** for a product you already run | `kill-or-build: <your product> for <buyer> in <region>` | `evidence.csv`: every rival with URL, price and adoption. Ignore the verdict |
+| **Entering a new country** | `... same product, check Germany and France` | Rivals per region, and whether a local platform already covers the job |
+| **Before building a feature** | `kill-or-build: <feature> as a product for <buyer>` | The `platform_native` flag: is it already built into a platform your buyers use? |
+| **Pricing research** | Run the check as normal | The `price` column across rivals |
+| **Screening someone else's idea** (a pitch, a client brief, a hackathon entry) | Same as your own idea | The verdict, the evidence and the dissent |
+| **Watching a market over time** | `re-check <idea>` once it's marked stale | Fresh evidence and verdict. Keep a copy of the old `evidence.csv` to compare |
+
+It doesn't measure demand, market size or willingness to pay. See [Limits](#limits).
+
 ## Requirements
 
 - An agent with a web search tool. A page-fetch tool or a browser helps but is optional.
