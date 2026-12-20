@@ -1,14 +1,12 @@
 ---
 name: kill-or-build
 description: "Use when deciding whether a business or product idea is worth pursuing, checking if a market is saturated, or mapping competitors in a region. Searches in the buyer's languages, logs sourced evidence and computes KILL, PIVOT, UNKNOWN or SURVIVES with a script. Competitors alone never kill an idea; saturation or another hard blocker must be confirmed."
-version: 0.2.0
-author: kill-or-build contributors, Hermes Agent
 license: MIT
-platforms: [linux, macos, windows]
+compatibility: Needs a web search tool and Python 3.8+ (standard library only). Works on Linux, macOS and Windows.
 metadata:
-  hermes:
-    tags: [startups, idea-validation, market-research, competitors, saturation]
-    related_skills: []
+  version: "0.2.0"
+  author: kill-or-build contributors
+  tags: startups, idea-validation, market-research, competitors, saturation
 ---
 
 # kill-or-build
