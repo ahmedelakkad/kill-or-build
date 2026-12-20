@@ -95,6 +95,11 @@
   "wedge": "",
   "no_wedge_reason": "Not needed for the verdict: only 4 live India same-buyer direct rivals (below threshold 5). Candidate segment noted in idea.md: operators doing state-subsidised spraying (Bihar DBT, Haryana Drone Didi) that need per-farmer subsidy-claim records; S120/S122 found no software for it, but no paid request for such software was found.",
   "founder_resources": "unknown",
+  "open_questions": [],
+  "questions_for_user": [
+    "What do you or your company already have for this idea: skills, team, budget, customers, supply, audience or partners?"
+  ],
+  "todo": [],
   "edge": "",
   "next_test": "",
   "classification_rule": "Direct only if an Indian spray-drone operator can buy/use it to manage their OWN farmer bookings/job orders AND per-acre billing or spray records. Lead-supply marketplaces and OEM/aggregator networks whose operator apps only manage jobs the network sends (Leher, Tatya, AgriWings, Salam Kisan, Sky Spray, Spradel, kisan.ag) are adjacent; flight-planning/compliance tools without farmer booking (Drone DSMS, DJI SmartFarm) are adjacent/platform; global tools with US/EU-only signals (FAA Part 137, EPA numbers, USD) are same_buyer=unclear.",

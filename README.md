@@ -98,7 +98,7 @@ The agent does the searching and reading. The script does the judging, so the ve
 | **KILL** | A hard blocker is confirmed with sources: a platform the buyer uses ships it, one player owns the job, a rule you can't get past, or it's labour, not a product | Archive it, and note what would make you look again |
 | **PIVOT** | Crowded or owned, but one segment is evidenced as unserved | Run the next test, then check the narrower idea |
 | **CROWDED** | Enough live rivals with real customers. Buyers already pay for this, so there's a market, but no unserved segment was found | Not dead. Run the next test it names to see if your edge is real. Build only if it passes |
-| **UNKNOWN** | Not enough evidence either way. This is not a pass | Do the missing research it lists |
+| **UNKNOWN** | Something that decides it can't be found online, and you haven't told it yet. This is not a pass | Answer the questions it asks you. Research it could do itself never ends up here |
 | **SURVIVES** | Full search coverage and nothing killed it | Deeper validation and buyer conversations. It is not a "go" |
 | **INCOMPLETE** | The evidence files are missing or malformed | The agent fixes them and runs the verdict again |
 
@@ -216,7 +216,7 @@ docs/USAGE.md               usage guide
 
 ## Status
 
-**v0.5.0** ([changelog](CHANGELOG.md)) does the market check in the buyer's languages, the verdict and the leaderboard. Each verdict lists the counted rivals with link, price and adoption. A crowded market is CROWDED, not KILL, with a next test and an optional evidenced founder edge. Eight region packs: global, US, UK and EU, MENA, Latin America, India, Southeast Asia and Africa. It installs with `npx skills` or as a Claude Code plugin. Next: a deep-validation stage covering demand evidence and willingness to pay. After that, a real-world test stage, with pass bars written before the test.
+**v0.5.1** ([changelog](CHANGELOG.md)) does the market check in the buyer's languages, the verdict and the leaderboard. Each verdict lists the counted rivals with link, price and adoption. A crowded market is CROWDED, not KILL, with a next test and an optional evidenced founder edge. It never assumes what you have, and it asks you instead of leaving a verdict UNKNOWN. Eight region packs: global, US, UK and EU, MENA, Latin America, India, Southeast Asia and Africa. It installs with `npx skills` or as a Claude Code plugin. Next: a deep-validation stage covering demand evidence and willingness to pay. After that, a real-world test stage, with pass bars written before the test.
 
 ## Credits
 

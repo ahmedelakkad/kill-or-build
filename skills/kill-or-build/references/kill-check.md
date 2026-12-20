@@ -51,7 +51,7 @@ Any confirmed kill flag (`platform_native`, `dominant_incumbent`, `done_for_you_
 | Flag | Confirm when |
 |---|---|
 | `platform_native` | A platform the target buyer already uses ships this job as a feature, free or bundled in the plan most of these buyers are on, and it is generally available. Needs one official row with `kind=platform_native` and `same_buyer=yes`. "Most of these buyers" means the platform covers a clear majority of the buyer group. In a split vertical market (the top system holds well under half), a feature in one system is a partial case, not a kill. See partial cases below. |
-| `saturated` | **Computed by the script. Leave it as it is.** Confirmed when there are at least `saturation_threshold` live, same-buyer direct rivals (one per company) and at least `min_traction_rivals` of them show adoption in `scale` from a source other than the vendor itself. It means the market is crowded and gives CROWDED (or PIVOT with a wedge), not KILL. Lots of rivals with no independent adoption evidence gives UNKNOWN. When `same_buyer=unclear` rivals could push the count over the threshold, the script adds a "close call" note: settle them before trusting the verdict. |
+| `saturated` | **Computed by the script. Leave it as it is.** Confirmed when there are at least `saturation_threshold` live, same-buyer direct rivals (one per company) and at least `min_traction_rivals` of them show adoption in `scale` from a source other than the vendor itself. It means the market is crowded and gives CROWDED (or PIVOT with a wedge), not KILL. Lots of rivals with no independent adoption evidence is a research to-do (find reviews, ratings or funding news), and UNKNOWN only if that proof isn't public. When `same_buyer=unclear` rivals could push the count over the threshold, the script adds a "close call" note: settle them before trusting the verdict. |
 | `dominant_incumbent` | One player owns the job for this buyer: a clear leader with large visible adoption (10k+ customers, top of the local marketplace by reviews, most-cited by the buyer). Needs 2 sources on different domains. Funding alone, with no adoption among this buyer, is `not_found` with a note. Many rivals with none clearly ahead is `not_found`: that market is fragmented, which is CROWDED, not owned. |
 | `done_for_you_labour` | The value is delivered by the founder's own hours per client, not by software, so revenue scales with headcount. Cite `IDEA` if the idea text itself shows it. |
 | `regulatory_blocker` | A licence, ban or certification the founder cannot realistically obtain stands in the way. If founder resources are Unknown, confirm it only for an outright ban or a licence no newcomer can get; anything that depends on who the founder is stays `unknown`. |
@@ -116,6 +116,16 @@ A wedge is a segment nobody serves. An edge is a reason **this founder** wins in
 - "Pre-sell 3 annual plans to the segment before writing code."
 
 If founder resources are Unknown, the test must work for anyone, or be conditional on what they turn out to have.
+
+## Open questions (the only way to UNKNOWN)
+`check.json` `open_questions` lists what blocks a verdict after research. Each entry:
+- `cause`: the key from the script's to-do, e.g. `flag:platform_native`, `flag:saturated`, `coverage:mena/ar`.
+- `type`: `ask_user` (only the user knows: their platform, country, licence, customers, budget) or `not_public` (you searched and it isn't online).
+- `question`: one plain sentence a non-expert understands. Good: "Does Meta's WhatsApp Business Agent work for businesses in Saudi Arabia?" Bad: "platform_native unknown".
+- `tried`: for `not_public`, at least 2 search ids that show you looked.
+- `answer`: leave empty. When the user answers, apply the answer and delete the entry.
+
+Snippet-only rivals, missing reviews and missing searches are never open questions: open the pages and run the searches.
 
 ## Reverse premortem and dissent (both required for KILL or PIVOT)
 - `premortem`: 3 strong reasons in past tense: "We skipped this idea. A year later someone else won with it. Why?" Then one line on why the verdict still stands, or change the evidence and run again.

@@ -84,7 +84,7 @@ Below the table are the coverage line (regions, languages, number of searches, f
 | **KILL** | A hard flag is confirmed with sources: it's already in a platform the buyer uses, there's a dominant incumbent, it's done-for-you labour, or there's a regulatory blocker. A crowded market alone is never a KILL | Archive it. Write down what would make you look again, such as a platform dropping the feature or a new regulation |
 | **PIVOT** | It's crowded or owned by a dominant incumbent, and one segment is evidenced as unserved | Run the next test, then check the narrower idea |
 | **CROWDED** | Every required search ran, nothing killed it, and enough live rivals with real customers sell the same job to the same buyer. `market_shape: fragmented` means no single player owns it | Not dead: demand is proven. Run the next test. It checks whether you have a reason to win, such as buyers who'd switch, a cost or supply edge, or a channel the rivals don't have |
-| **UNKNOWN** | A flag couldn't be confirmed or ruled out, or search coverage has gaps | `verdict.json` lists what's missing. Fill those gaps before deciding anything. UNKNOWN is not a pass |
+| **UNKNOWN** | Something that decides the verdict can't be settled by research: only you know it, or it isn't public | Answer the questions it asks you (also in `questions_for_user`). Each `not_public` question says what's missing and how you could find out. UNKNOWN is not a pass |
 | **SURVIVES** | Every required search ran and nothing killed it | Move on to deeper validation: talk to buyers, look for proof they pay for the job today. SURVIVES is not a "go" |
 | **INCOMPLETE** | The files have errors (a bad value, a redirect URL, a missing premortem, missing coverage data) | The agent should fix these itself. If it hands you an INCOMPLETE, ask it to finish |
 
@@ -103,9 +103,18 @@ Rivals prove people pay for the job. They don't prove there's no room left. Seve
 - Prelaunch pages (waitlists, "coming soon") don't count.
 - You need at least `saturation_threshold` rivals (default 5), and at least `min_traction_rivals` of them (default 1) must show real adoption in `scale`, such as reviews, funding or customer counts. That proof has to come from someone other than the vendor: a customer count on the vendor's own site doesn't count, and neither does "0 ratings".
 - If rivals marked `same_buyer=unclear` could tip the count over the threshold, the verdict notes call it a close call. Settle those rivals before you trust it.
-- A rival you only saw in a search snippet (`(snippet)` in its claim) doesn't count until its page is opened. If those unopened rivals would reach the threshold, the verdict is UNKNOWN, not SURVIVES.
+- A rival you only saw in a search snippet (`(snippet)` in its claim) doesn't count until its page is opened. If those unopened rivals would reach the threshold, the agent has to open their pages before it can report.
 
-Twenty landing pages with no customers give UNKNOWN, not CROWDED.
+Twenty landing pages with no customers don't make a market CROWDED. The agent has to look for real proof of customers first.
+
+### UNKNOWN has to be earned
+
+Gaps the agent could close itself (unopened rival pages, missing reviews, missing searches) are never UNKNOWN. The script lists them as a plain to-do (`todo`) and refuses to finish until they're done. What's left goes into `check.json` `open_questions`:
+
+- **`ask_user`**: only you know it, such as which platform you sell on, whether you hold a licence, or who your customers are. The agent asks you in one message and waits. Your answer goes into the evidence and the verdict is computed again.
+- **`not_public`**: the agent searched at least twice and the answer isn't online. For example, Meta hasn't said which countries a feature covers.
+
+UNKNOWN only appears when every open question is one of these, and the report spells each one out in plain words.
 
 ## The leaderboard
 
@@ -118,7 +127,7 @@ Twenty landing pages with no customers give UNKNOWN, not CROWDED.
 | Direct rivals (same buyer) | Count, plus the first few names |
 | Already in a platform | Platforms shipping it natively. `partial:` means a platform covers part of the job, or only in some countries |
 | Warnings | Confirmed soft flags (`tarpit`, `platform_dependency`, ...), plus a note when a draft region pack was used |
-| Why / wedge | The kill flags, `crowded (fragmented)` or `(concentrated)`, your edge, the next test and the wedge; the gaps for UNKNOWN; or the errors for INCOMPLETE |
+| Why / wedge | The kill flags, `crowded (fragmented)` or `(concentrated)`, your edge, the next test and the wedge; the open questions for UNKNOWN; or the errors for INCOMPLETE |
 | Checked | Date of the latest evidence, marked `⚠ stale` after `stale_days` |
 
 Ideas are sorted SURVIVES first, then PIVOT, CROWDED, UNKNOWN, KILL and INCOMPLETE. Within each group, ideas with an evidenced founder edge come first, then fewer direct rivals, then fewer warnings. Your best candidates are always at the top.
@@ -202,12 +211,11 @@ python3 $SKILL/scripts/kob.py board ./ideas-lab
 | `verdict <idea_dir> [--workspace W] [--check]` | Computes the verdict, writes `verdict.json`, sets `status:` in `idea.md` and prints a summary. Exits with code 2 on INCOMPLETE. With `--check` it only prints, so it's safe to run mid-research |
 | `board <workspace>` | Recomputes every idea and writes `LEADERBOARD.md` |
 
-A freshly created idea with no research gives `UNKNOWN`, with every missing layer listed in `coverage_missing`:
+A freshly created idea with no research gives `INCOMPLETE`, with a plain to-do for every missing search and undecided flag:
 
 ```text
-"verdict": "UNKNOWN",
-"unknown_kill_flags": ["platform_native", "dominant_incumbent", "done_for_you_labour", "regulatory_blocker"],
-"coverage_missing": ["global/en (0/3 queries)", "global layer 'competitor'", ...]
+"verdict": "INCOMPLETE",
+"todo": ["searches are missing for global/en (0/3 queries): run them", "platform_native is undecided: ...", ...]
 ```
 
 That's the script working as intended: no evidence, no verdict.
@@ -262,7 +270,7 @@ Look at the flags. KILL now needs a platform that already ships it, a dominant i
 Yes, with evidence. Change the rows, then run `verdict` again. The dissent field in `check.json` already holds the strongest case against the kill, so start there.
 
 **What's the difference between UNKNOWN and SURVIVES?**
-SURVIVES means every required search ran and nothing killed the idea. UNKNOWN means the search wasn't complete, or a flag couldn't be decided. Treat UNKNOWN as unfinished work.
+SURVIVES means every required search ran and nothing killed the idea. UNKNOWN means something that decides the verdict can't be found online and isn't something you've told it yet. The report says exactly what, and asks you the parts only you can answer. Answer them and run it again.
 
 **Does it use my data or send it anywhere?**
 The skill sends nothing anywhere itself. Your agent's search tool sees the queries, the same as any search you'd run. Everything else stays in your workspace folder.

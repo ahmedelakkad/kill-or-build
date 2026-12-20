@@ -466,6 +466,53 @@ def compute(idea_dir, ws=None, today=None):
         notes.append("edge sounds like weak differentiation (cheaper, nicer, uses AI, more features): "
                      "incumbents can copy it. Name what they can't copy")
 
+    # ---- open causes: what stands between this idea and a real verdict, in plain words.
+    causes = {}
+    for cell in missing_cells:
+        causes[f"coverage:{cell}"] = f"searches are missing for {cell}: run them"
+    for n in unsupported_hard:
+        if n == "saturated" and snippet_only and len(direct) < thr:
+            names = ", ".join(sorted(r.get("company") or r.get("name", "") for r in snippet_only.values())[:8])
+            causes[f"flag:{n}"] = (f"{len(snippet_only)} rivals were only seen in search snippets, so only {len(direct)} "
+                                   f"count: open their pages and log them ({names})")
+        elif n == "saturated":
+            causes[f"flag:{n}"] = (f"{len(direct)} rivals found, but none has proof of customers from someone other "
+                                   "than the vendor: find reviews, app ratings or funding news for the biggest ones")
+        else:
+            causes[f"flag:{n}"] = (f"{n} rests on one source: find a second source on another domain"
+                                   + (" or the platform's own page" if n == "platform_native" else ""))
+    for n in unknown_hard:
+        causes[f"flag:{n}"] = f"{n} is undecided: " + (flags[n].get("note") or "find evidence either way")
+
+    # check.json open_questions: causes research could not settle. ask_user = only the user knows;
+    # not_public = searched for and not findable (cite 2+ searches tried).
+    open_q, resolved = [], set()
+    for i, q in enumerate(check.get("open_questions") or []):
+        if not isinstance(q, dict):
+            errors.append(f"open_questions[{i}]: must be an object")
+            continue
+        cause, qtype, text = q.get("cause", ""), q.get("type", ""), (q.get("question") or "").strip()
+        tried = [t for t in (q.get("tried") or []) if t in s_by_id]
+        if qtype not in ("ask_user", "not_public"):
+            errors.append(f"open_questions[{i}]: type must be ask_user or not_public")
+        elif not text:
+            errors.append(f"open_questions[{i}]: write the question in one plain sentence")
+        elif (q.get("answer") or "").strip():
+            errors.append(f"open_questions[{i}]: the user answered. Apply the answer (evidence, flags, idea.md) "
+                          "and remove the question")
+        elif qtype == "not_public" and len(tried) < 2:
+            errors.append(f"open_questions[{i}]: not_public needs 2+ search ids in 'tried' that show you looked")
+        elif cause not in causes:
+            notes.append(f"open question for '{cause}' no longer matches an open cause: remove it")
+        else:
+            resolved.add(cause)
+            open_q.append({"cause": cause, "type": qtype, "question": text, "tried": tried})
+    unresolved = [k for k in causes if k not in resolved]
+    questions_for_user = [q["question"] for q in open_q if q["type"] == "ask_user"]
+    if not founder_known and founder_text:
+        questions_for_user.append("What do you or your company already have for this idea: skills, team, budget, "
+                                  "customers, supply, audience or partners?")
+
     # ---- verdict: KILL > UNKNOWN > PIVOT > CROWDED > SURVIVES
     if errors:
         verdict = "INCOMPLETE"
@@ -484,6 +531,11 @@ def compute(idea_dir, ws=None, today=None):
         verdict = "UNKNOWN"
         if crowded and missing_cells:
             notes.append("the market is crowded, but crowding is not a kill: finish coverage before reporting")
+        if unresolved:
+            verdict = "INCOMPLETE"
+            errors.append("UNKNOWN is not earned yet. Research these, or, if you can't, add them to check.json "
+                          "'open_questions' as ask_user (then ask the user) or not_public (cite 2+ searches tried): "
+                          + " | ".join(f"[{k}] {causes[k]}" for k in unresolved))
     elif crowded:
         verdict = "PIVOT" if wedge_ok else "CROWDED"
     else:
@@ -528,6 +580,9 @@ def compute(idea_dir, ws=None, today=None):
         "wedge": wedge.get("segment", "") if wedge_ok else "",
         "no_wedge_reason": "" if wedge_ok else (wedge.get("why_unserved") or ""),
         "founder_resources": "known" if founder_known else ("unknown" if founder_text else "missing"),
+        "open_questions": open_q,
+        "questions_for_user": questions_for_user,
+        "todo": [causes[k] for k in unresolved],
         "edge": edge_claim if edge_ok else "",
         "next_test": next_test,
         "classification_rule": check.get("classification_rule", ""),
@@ -629,7 +684,9 @@ def cmd_board(a):
             elif r.get("no_wedge_reason"):
                 why += f"; no wedge: {r['no_wedge_reason']}"
         elif v == "UNKNOWN":
-            why = "; ".join(filter(None, [
+            qs = r.get("open_questions") or []
+            why = "open: " + " / ".join(("ask you: " if q["type"] == "ask_user" else "not public: ") + q["question"]
+                                        for q in qs) if qs else "; ".join(filter(None, [
                 "unsupported: " + ", ".join(r["unsupported_kill_flags"]) if r["unsupported_kill_flags"] else "",
                 "unknown: " + ", ".join(r["unknown_kill_flags"]) if r["unknown_kill_flags"] else "",
                 "coverage: " + ", ".join(r["coverage_missing"]) if r["coverage_missing"] else ""]))
@@ -649,6 +706,8 @@ def cmd_board(a):
             warn += " · draft region pack"
         if r.get("founder_resources") == "unknown":
             warn += " · founder resources unknown"
+        if r.get("questions_for_user"):
+            warn += f" · {len(r['questions_for_user'])} question(s) for you"
         checked = r.get("checked_on", "") + (" ⚠ stale" if r.get("stale") else "")
         why = why.replace("|", "/")
         if len(why) > 320:

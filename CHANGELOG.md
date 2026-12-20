@@ -2,6 +2,15 @@
 
 Each version is tagged and listed on the [Releases page](https://github.com/ahmedelakkad/kill-or-build/releases). The version number lives in `skills/kill-or-build/SKILL.md`.
 
+## 0.5.1 (2026-12-20)
+
+UNKNOWN has to be earned, and the skill asks you instead of guessing.
+
+- Gaps the agent can close itself (rivals seen only in snippets, rivals with no independent proof of customers, a flag resting on one source, missing searches) no longer give UNKNOWN. The script returns INCOMPLETE with a plain-language `todo` list until they're researched.
+- New `check.json` `open_questions`: what research couldn't settle, as `ask_user` (only the user knows; the agent asks in one message and waits) or `not_public` (2+ searches tried). UNKNOWN only when every open cause is one of these.
+- `verdict.json` gains `open_questions`, `questions_for_user` (including the founder-resources question when those are unknown) and `todo`.
+- The leaderboard shows UNKNOWN reasons as plain questions and counts questions waiting for you.
+
 ## 0.5.0 (2026-12-20)
 
 Crowded is no longer a kill. Rivals prove people pay for the job; they don't prove there's no room left.

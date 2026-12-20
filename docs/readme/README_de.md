@@ -99,7 +99,7 @@ Der Agent sucht und liest. Das Skript urteilt, deshalb lässt sich das Urteil ni
 | **KILL** | Ein harter Blocker ist mit Quellen bestätigt: Eine Plattform, die der Käufer nutzt, liefert es, ein Anbieter beherrscht die Aufgabe, eine Regel, an der du nicht vorbeikommst, oder es ist Arbeitszeit statt Produkt | Archivieren und notieren, was dich zu einem neuen Blick bewegen würde |
 | **PIVOT** | Überfüllt oder beherrscht, aber ein Segment ist nachweislich unversorgt | Den nächsten Test machen, dann die engere Idee prüfen |
 | **CROWDED** | Genug aktive Konkurrenten mit echten Kunden. Käufer zahlen schon dafür, es gibt also einen Markt, aber es wurde kein unversorgtes Segment gefunden | Nicht tot. Den genannten nächsten Test machen, um zu sehen, ob dein Vorsprung echt ist. Nur bauen, wenn er besteht |
-| **UNKNOWN** | Nicht genug Belege in die eine oder andere Richtung. Das ist kein Bestehen | Die fehlende Recherche nachholen, die aufgelistet wird |
+| **UNKNOWN** | Etwas, das das Urteil entscheidet, ist online nicht zu finden, und du hast es noch nicht gesagt. Das ist kein Bestehen | Beantworte die Fragen, die es dir stellt. Recherche, die es selbst machen kann, landet nie hier |
 | **SURVIVES** | Volle Suchabdeckung, und nichts hat die Idee gekillt | Tiefere Validierung und Gespräche mit Käufern. Es ist kein „Go“ |
 | **INCOMPLETE** | Die Beleg-Dateien fehlen oder sind fehlerhaft | Der Agent korrigiert sie und berechnet das Urteil erneut |
 
@@ -218,7 +218,7 @@ docs/USAGE.md               Nutzungsanleitung
 
 ## Status
 
-**v0.5.0** ([Changelog](../../CHANGELOG.md)) macht die Marktprüfung in den Sprachen der Käufer, das Urteil und das Leaderboard. Jedes Urteil listet die gezählten Konkurrenten mit Link, Preis und Nutzung. Ein überfüllter Markt ist CROWDED, nicht KILL, mit einem nächsten Test und einem optionalen, belegten Gründervorteil. Acht Regionspakete: global, USA, Großbritannien und EU, MENA, Lateinamerika, Indien, Südostasien und Afrika. Installation per `npx skills` oder als Claude-Code-Plugin. Als Nächstes: eine Phase zur tieferen Validierung mit Nachfragebelegen und Zahlungsbereitschaft. Danach eine Testphase in der echten Welt, mit Erfolgskriterien, die vor dem Test feststehen.
+**v0.5.1** ([Changelog](../../CHANGELOG.md)) macht die Marktprüfung in den Sprachen der Käufer, das Urteil und das Leaderboard. Jedes Urteil listet die gezählten Konkurrenten mit Link, Preis und Nutzung. Ein überfüllter Markt ist CROWDED, nicht KILL, mit einem nächsten Test und einem optionalen, belegten Gründervorteil. Es nimmt nie an, was du mitbringst, und fragt dich, statt ein Urteil auf UNKNOWN zu lassen. Acht Regionspakete: global, USA, Großbritannien und EU, MENA, Lateinamerika, Indien, Südostasien und Afrika. Installation per `npx skills` oder als Claude-Code-Plugin. Als Nächstes: eine Phase zur tieferen Validierung mit Nachfragebelegen und Zahlungsbereitschaft. Danach eine Testphase in der echten Welt, mit Erfolgskriterien, die vor dem Test feststehen.
 
 ## Danksagung
 

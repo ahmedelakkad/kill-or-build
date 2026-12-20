@@ -99,7 +99,7 @@ O agente faz a pesquisa e a leitura. O script faz o julgamento, então ninguém 
 | **KILL** | Um bloqueio forte foi confirmado com fontes: uma plataforma que o comprador usa já oferece isso, um player domina o trabalho, uma regra que você não consegue superar, ou é mão de obra, não produto | Arquive e anote o que faria você olhar de novo |
 | **PIVOT** | Lotado ou dominado, mas há evidências de que um segmento não é atendido | Rode o próximo teste e depois verifique a ideia mais específica |
 | **CROWDED** | Concorrentes ativos suficientes com clientes reais. Os compradores já pagam por isso, então existe mercado, mas nenhum segmento não atendido foi encontrado | Não está morta. Rode o próximo teste indicado para ver se o seu diferencial é real. Construa só se passar |
-| **UNKNOWN** | Não há evidências suficientes para nenhum lado. Isso não é uma aprovação | Faça a pesquisa pendente que ele indica |
+| **UNKNOWN** | Algo que decide o veredito não está na internet, e você ainda não contou. Não é aprovação | Responda às perguntas que ele faz. Pesquisa que ele mesmo pode fazer nunca acaba aqui |
 | **SURVIVES** | Cobertura de pesquisa completa e nada a matou | Validação mais profunda e conversas com compradores. Não é um "pode ir" |
 | **INCOMPLETE** | Os arquivos de evidências estão faltando ou malformados | O agente corrige e roda o veredito de novo |
 
@@ -218,7 +218,7 @@ docs/USAGE.md               guia de uso
 
 ## Status
 
-A **v0.5.0** ([mudanças](../../CHANGELOG.md)) faz a verificação de mercado nos idiomas do comprador, o veredito e o ranking. Cada veredito lista os concorrentes contados com link, preço e adoção. Um mercado lotado recebe CROWDED, não KILL, com um próximo teste e um diferencial do fundador opcional, comprovado por evidências. Oito pacotes de região: global, EUA, Reino Unido e UE, MENA, América Latina, Índia, Sudeste Asiático e África. Instala com `npx skills` ou como plugin do Claude Code. Próximo passo: uma etapa de validação profunda, cobrindo evidências de demanda e disposição para pagar. Depois, uma etapa de teste no mundo real, com critérios de aprovação escritos antes do teste.
+A **v0.5.1** ([mudanças](../../CHANGELOG.md)) faz a verificação de mercado nos idiomas do comprador, o veredito e o ranking. Cada veredito lista os concorrentes contados com link, preço e adoção. Um mercado lotado recebe CROWDED, não KILL, com um próximo teste e um diferencial do fundador opcional, comprovado por evidências. Ele nunca supõe o que você tem, e pergunta a você em vez de deixar um veredito em UNKNOWN. Oito pacotes de região: global, EUA, Reino Unido e UE, MENA, América Latina, Índia, Sudeste Asiático e África. Instala com `npx skills` ou como plugin do Claude Code. Próximo passo: uma etapa de validação profunda, cobrindo evidências de demanda e disposição para pagar. Depois, uma etapa de teste no mundo real, com critérios de aprovação escritos antes do teste.
 
 ## Créditos
 

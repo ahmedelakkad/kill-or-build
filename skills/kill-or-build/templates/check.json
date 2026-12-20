@@ -15,6 +15,7 @@
   "wedge": {"segment": "", "evidence": [], "why_unserved": ""},
   "edge": {"claim": "", "evidence": [], "note": ""},
   "next_test": "",
+  "open_questions": [],
   "classification_rule": "",
   "premortem": "",
   "dissent": ""

@@ -12,13 +12,15 @@
 
 **Founder resources:** {{what the user said they have, or "Unknown (not provided)". If unknown, end the report by asking for them}}
 
+**Questions for you:** {{every item in `questions_for_user`, asked directly, or -}}
+
 **Reverse premortem (KILL and PIVOT):** {{the strongest reason we might be wrong}}
 
 **Next:**
 - SURVIVES: deep validation and buyer conversations.
 - CROWDED: not dead. Buyers already pay for this. Run the next test; build only if it passes.
 - PIVOT: run the next test, then re-check the narrowed idea.
-- UNKNOWN: name the missing research.
+- UNKNOWN: list each open question in plain words. Ask the user the ones only they can answer, and wait.
 - KILL: archive it, with a revisit trigger.
 
 Leaderboard: `LEADERBOARD.md`

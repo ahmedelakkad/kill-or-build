@@ -99,7 +99,7 @@ L'agent cherche et lit. Le script juge, donc personne ne peut gonfler le verdict
 | **KILL** | Un blocage fort est confirmé par des sources : une plateforme utilisée par l'acheteur le propose, un acteur domine ce travail, une règle que vous ne pouvez pas contourner, ou c'est de la main-d'œuvre, pas un produit | Archivez l'idée et notez ce qui vous ferait la réexaminer |
 | **PIVOT** | Encombré ou dominé, mais des preuves montrent qu'un segment n'est pas servi | Faites le prochain test, puis vérifiez l'idée resserrée |
 | **CROWDED** | Assez de concurrents actifs avec de vrais clients. Les acheteurs paient déjà pour ça, donc le marché existe, mais aucun segment non servi n'a été trouvé | Pas morte. Faites le prochain test qu'il indique pour voir si votre avantage est réel. Ne construisez que s'il réussit |
-| **UNKNOWN** | Pas assez de preuves dans un sens ou dans l'autre. Ce n'est pas un feu vert | Faites les recherches manquantes qu'il liste |
+| **UNKNOWN** | Un élément qui décide du verdict est introuvable en ligne, et vous ne l'avez pas encore donné. Ce n'est pas une réussite | Répondez aux questions qu'il vous pose. Les recherches qu'il peut faire lui-même ne finissent jamais ici |
 | **SURVIVES** | Couverture de recherche complète et rien ne l'a tuée | Validation plus poussée et échanges avec des acheteurs. Ce n'est pas un « go » |
 | **INCOMPLETE** | Les fichiers de preuves sont absents ou mal formés | L'agent les corrige et relance le verdict |
 
@@ -218,7 +218,7 @@ docs/USAGE.md               guide d'utilisation
 
 ## Statut
 
-La **v0.5.0** ([journal des modifications](../../CHANGELOG.md)) fait la vérification du marché dans les langues de l'acheteur, le verdict et le classement. Chaque verdict liste les concurrents comptés avec lien, prix et adoption. Un marché encombré donne CROWDED, pas KILL, avec un prochain test et un avantage du fondateur facultatif, preuves à l'appui. Huit packs de région : global, États-Unis, Royaume-Uni et UE, MENA, Amérique latine, Inde, Asie du Sud-Est et Afrique. Il s'installe avec `npx skills` ou comme plugin Claude Code. Ensuite : une étape de validation approfondie, qui couvre les preuves de demande et la volonté de payer. Puis une étape de test en conditions réelles, avec des critères de réussite écrits avant le test.
+La **v0.5.1** ([journal des modifications](../../CHANGELOG.md)) fait la vérification du marché dans les langues de l'acheteur, le verdict et le classement. Chaque verdict liste les concurrents comptés avec lien, prix et adoption. Un marché encombré donne CROWDED, pas KILL, avec un prochain test et un avantage du fondateur facultatif, preuves à l'appui. Il ne suppose jamais ce que vous avez, et il vous pose la question au lieu de laisser un verdict en UNKNOWN. Huit packs de région : global, États-Unis, Royaume-Uni et UE, MENA, Amérique latine, Inde, Asie du Sud-Est et Afrique. Il s'installe avec `npx skills` ou comme plugin Claude Code. Ensuite : une étape de validation approfondie, qui couvre les preuves de demande et la volonté de payer. Puis une étape de test en conditions réelles, avec des critères de réussite écrits avant le test.
 
 ## Crédits
 

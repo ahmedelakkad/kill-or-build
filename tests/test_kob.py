@@ -73,7 +73,7 @@ class Base(unittest.TestCase):
             self.add_searches(d, region, lang, "competitor", n=3, prefix="X")
 
     def set_check(self, d, flags=None, wedge=None, premortem="", dissent="", keep_unknown=(), next_test="",
-                  edge=None):
+                  edge=None, open_questions=None):
         c = json.loads((d / "check.json").read_text())
         for k in c["flags"]:
             if k not in keep_unknown:
@@ -87,7 +87,14 @@ class Base(unittest.TestCase):
         c["premortem"] = premortem
         c["dissent"] = dissent
         c["next_test"] = next_test
+        c["open_questions"] = open_questions or []
         (d / "check.json").write_text(json.dumps(c))
+
+    def assertUnearned(self, r, cause=""):
+        """Gaps research could close are INCOMPLETE with a plain to-do, not UNKNOWN."""
+        self.assertEqual(r["verdict"], "INCOMPLETE")
+        self.assertTrue(any("UNKNOWN is not earned" in e and cause in e for e in r["errors"]), r["errors"])
+        self.assertTrue(r["todo"])
 
     def direct_rows(self, n, scale=True, source_type="third_party"):
         return [{"id": f"E{i}", "kind": "direct", "company": f"Rival {i}", "name": f"Rival {i}",
@@ -144,7 +151,7 @@ class VerdictTests(Base):
         self.add_searches(d, "global", "en", "competitor", n=3)
         self.set_check(d, next_test="t")
         r = kob.compute(d, self.ws)
-        self.assertEqual(r["verdict"], "UNKNOWN")
+        self.assertUnearned(r)
         self.assertTrue(any("crowding is not a kill" in n for n in r["notes"]))
 
     def test_founder_edge_needs_an_edge_row_and_never_changes_the_label(self):
@@ -201,6 +208,76 @@ class VerdictTests(Base):
         self.assertEqual(kob.section_text(d / "idea.md", "Founder resources"), "")
         self.set_founder(d, "Unknown (not provided)")
         self.assertEqual(kob.section_text(d / "idea.md", "Founder resources"), "Unknown (not provided)")
+
+    def test_unknown_must_be_earned_then_ask_user_gives_unknown(self):
+        """Regression (v0.5.1): UNKNOWN is only for what research can't settle, and the user gets asked."""
+        d = self.idea()
+        self.add_evidence(d, [{"id": "P1", "kind": "platform_native", "company": "Meta",
+                               "url": "https://business.whatsapp.com/agent", "source_type": "official"}])
+        self.cover_global(d)
+        self.set_check(d, keep_unknown=("platform_native",))
+        r = kob.compute(d, self.ws)
+        self.assertUnearned(r, "flag:platform_native")
+        q = {"cause": "flag:platform_native", "type": "ask_user",
+             "question": "Is your business on WhatsApp Business in Saudi Arabia, and do you see Business Agent there?"}
+        self.set_check(d, keep_unknown=("platform_native",), open_questions=[q])
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "UNKNOWN")
+        self.assertEqual(r["questions_for_user"], [q["question"]])
+        self.assertEqual(r["todo"], [])
+
+    def test_not_public_needs_two_searches_tried(self):
+        d = self.idea()
+        self.cover_global(d)
+        q = {"cause": "flag:regulatory_blocker", "type": "not_public", "question": "Is a licence needed?",
+             "tried": ["S-global-en-competitor-ok-search-0"]}
+        self.set_check(d, keep_unknown=("regulatory_blocker",), open_questions=[q])
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "INCOMPLETE")
+        self.assertTrue(any("not_public needs 2+" in e for e in r["errors"]))
+        q["tried"].append("S-global-en-platform-ok-search-0")
+        self.set_check(d, keep_unknown=("regulatory_blocker",), open_questions=[q])
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "UNKNOWN")
+        self.assertEqual(r["questions_for_user"], [])
+
+    def test_answered_question_must_be_applied(self):
+        d = self.idea()
+        self.cover_global(d)
+        q = {"cause": "flag:regulatory_blocker", "type": "ask_user", "question": "q?", "answer": "no licence"}
+        self.set_check(d, keep_unknown=("regulatory_blocker",), open_questions=[q])
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "INCOMPLETE")
+        self.assertTrue(any("Apply the answer" in e for e in r["errors"]))
+
+    def test_stale_open_question_is_noted_not_counted(self):
+        d = self.idea()
+        self.cover_global(d)
+        self.set_check(d, open_questions=[{"cause": "flag:platform_native", "type": "ask_user", "question": "q?"}])
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "SURVIVES")
+        self.assertTrue(any("no longer matches" in n for n in r["notes"]))
+
+    def test_snippet_rivals_todo_names_them_in_plain_words(self):
+        d = self.idea()
+        self.add_evidence(d, self.direct_rows(2) + [
+            {"id": f"N{i}", "kind": "direct", "company": f"Snip {i}", "url": f"https://snip{i}.io",
+             "claim": "does the job (snippet)"} for i in range(4)])
+        self.cover_global(d)
+        self.set_check(d)
+        r = kob.compute(d, self.ws)
+        self.assertUnearned(r, "flag:saturated")
+        self.assertIn("only seen in search snippets", r["todo"][0])
+        self.assertIn("Snip 0", r["todo"][0])
+
+    def test_unknown_founder_adds_a_question_for_the_user(self):
+        d = self.idea(founder="Unknown (not provided)")
+        self.cover_global(d)
+        self.set_check(d, keep_unknown=("unreachable_buyer",))
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "SURVIVES")
+        self.assertEqual(len(r["questions_for_user"]), 1)
+        self.assertIn("What do you or your company", r["questions_for_user"][0])
 
     def test_weak_edge_is_noted(self):
         d = self.idea()
@@ -261,7 +338,7 @@ class VerdictTests(Base):
         self.cover_global(d)
         self.set_check(d, premortem="p", dissent="d")
         r = kob.compute(d, self.ws)
-        self.assertEqual(r["verdict"], "UNKNOWN")
+        self.assertUnearned(r)
         self.assertIn("saturated", r["unsupported_kill_flags"])
 
     def test_claimed_saturation_below_threshold_is_overridden(self):
@@ -325,7 +402,7 @@ class VerdictTests(Base):
         self.assertEqual(r["direct_same_buyer"], 2)
         self.assertTrue(any("snippets" in n for n in r["notes"]))
         # Unopened rivals that would reach the threshold mean "not proven yet", never SURVIVES.
-        self.assertEqual(r["verdict"], "UNKNOWN")
+        self.assertUnearned(r)
         self.assertEqual(r["flags"]["saturated"]["status"], "unsupported")
 
     def test_log_commands_append_rows_with_ids(self):
@@ -458,7 +535,7 @@ class VerdictTests(Base):
         self.set_check(d, flags={"dominant_incumbent": {"status": "confirmed", "evidence": ["D1"]}},
                        premortem="p", dissent="d")
         r = kob.compute(d, self.ws)
-        self.assertEqual(r["verdict"], "UNKNOWN")
+        self.assertUnearned(r)
         self.assertIn("dominant_incumbent", r["unsupported_kill_flags"])
 
     def test_two_domains_confirm_a_kill(self):
@@ -486,7 +563,7 @@ class VerdictTests(Base):
             self.add_searches(d, "global", "en", layer)
         self.set_check(d)
         r = kob.compute(d, self.ws)
-        self.assertEqual(r["verdict"], "UNKNOWN")
+        self.assertUnearned(r)
         self.assertIn("global layer 'competitor'", r["coverage_missing"])
         self.assertEqual(len(r["failed_searches"]), 3)
 
@@ -495,7 +572,7 @@ class VerdictTests(Base):
         self.add_searches(d, "global", "en", "competitor", n=5)
         self.set_check(d)
         r = kob.compute(d, self.ws)
-        self.assertEqual(r["verdict"], "UNKNOWN")
+        self.assertUnearned(r)
         for layer in ("alternative", "platform", "failure"):
             self.assertIn(f"global layer '{layer}'", r["coverage_missing"])
 
@@ -505,7 +582,7 @@ class VerdictTests(Base):
         self.cover_region(d, "mena", ["en"])
         self.set_check(d)
         r = kob.compute(d, self.ws)
-        self.assertEqual(r["verdict"], "UNKNOWN")
+        self.assertUnearned(r)
         self.assertTrue(any("mena/ar" in m for m in r["coverage_missing"]))
         self.add_searches(d, "mena", "ar", "competitor", n=3, prefix="AR")
         self.assertEqual(kob.compute(d, self.ws)["verdict"], "SURVIVES")
@@ -554,7 +631,7 @@ class VerdictTests(Base):
         self.cover_global(d)
         self.set_check(d, flags={"regulatory_blocker": {"status": "unknown", "evidence": []}})
         r = kob.compute(d, self.ws)
-        self.assertEqual(r["verdict"], "UNKNOWN")
+        self.assertUnearned(r)
         self.assertEqual(r["unknown_kill_flags"], ["regulatory_blocker"])
 
     def test_relative_path_reads_workspace_config(self):
@@ -581,7 +658,7 @@ class VerdictTests(Base):
         self.cover_region(d, "uk-eu", ["de", "en"])
         self.set_check(d)
         r = kob.compute(d, self.ws)
-        self.assertEqual(r["verdict"], "UNKNOWN")  # pack also wants fr and es
+        self.assertUnearned(r)  # pack also wants fr and es
         self.assertTrue(any("uk-eu/fr" in m for m in r["coverage_missing"]))
         p = d / "idea.md"
         p.write_text(p.read_text().replace("languages: []", "languages: [de, en]"))
@@ -711,6 +788,17 @@ class BoardTests(Base):
         self.assertIn("next test: landed-cost sheet", lines[0])
         self.assertIn("crowded (fragmented)", lines[1])
         self.assertIn("status: crowded", (crowded_plain / "idea.md").read_text())
+
+    def test_board_shows_open_questions_for_unknown(self):
+        d = self.idea("Unknown one")
+        self.cover_global(d)
+        self.set_check(d, keep_unknown=("regulatory_blocker",), open_questions=[
+            {"cause": "flag:regulatory_blocker", "type": "ask_user", "question": "Do you hold a lending licence?"}])
+        code, out = run(["board", str(self.ws)])
+        line = [x for x in out.splitlines() if "Unknown one" in x][0]
+        self.assertIn("**UNKNOWN**", line)
+        self.assertIn("ask you: Do you hold a lending licence?", line)
+        self.assertIn("1 question(s) for you", line)
 
 
 if __name__ == "__main__":

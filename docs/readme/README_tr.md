@@ -99,7 +99,7 @@ Arama ve okuma işini ajan yapar. Yargılama işini betik yapar, bu yüzden kara
 | **KILL** | Kesin bir engel kaynaklarla doğrulandı: alıcının kullandığı bir platform bunu sunuyor, işi tek bir oyuncu sahipleniyor, aşamayacağınız bir kural var ya da bu bir ürün değil, emek | Arşivleyin ve sizi yeniden bakmaya neyin yönelteceğini not edin |
 | **PIVOT** | Kalabalık ya da tek bir oyuncunun elinde, ama bir segmentin hizmet almadığı kanıtlandı | Sonraki testi yapın, ardından daha dar fikri kontrol edin |
 | **CROWDED** | Gerçek müşterileri olan yeterince aktif rakip var. Alıcılar bunun için zaten ödüyor, yani bir pazar var, ama hizmet almayan bir segment bulunamadı | Ölü değil. Avantajınızın gerçek olup olmadığını görmek için önerilen sonraki testi yapın. Yalnızca geçerse geliştirin |
-| **UNKNOWN** | Hiçbir yönde yeterli kanıt yok. Bu bir geçiş değildir | Listelenen eksik araştırmayı yapın |
+| **UNKNOWN** | Kararı belirleyen bir şey internette bulunamıyor ve henüz siz de söylemediniz. Bu bir geçiş değil | Size sorduğu soruları yanıtlayın. Kendi yapabileceği araştırma asla burada kalmaz |
 | **SURVIVES** | Arama kapsamı tam ve hiçbir şey fikri öldürmedi | Daha derin doğrulama ve alıcılarla görüşmeler. Bu bir "başla" işareti değildir |
 | **INCOMPLETE** | Kanıt dosyaları eksik ya da hatalı | Ajan bunları düzeltir ve kararı yeniden çalıştırır |
 
@@ -218,7 +218,7 @@ docs/USAGE.md               kullanım kılavuzu
 
 ## Durum
 
-**v0.5.0** ([değişiklik günlüğü](../../CHANGELOG.md)), alıcının dillerinde pazar kontrolünü, kararı ve sıralama tablosunu yapar. Her karar, sayılan rakipleri bağlantı, fiyat ve kullanım kanıtıyla listeler. Kalabalık bir pazar KILL değil, CROWDED alır ve yanında bir sonraki test ile isteğe bağlı, kanıtlı bir kurucu avantajı gelir. Sekiz bölge paketi: global, ABD, Birleşik Krallık ve AB, MENA, Latin Amerika, Hindistan, Güneydoğu Asya ve Afrika. `npx skills` ile ya da Claude Code eklentisi olarak kurulur. Sırada, talep kanıtını ve ödeme isteğini kapsayan bir derin doğrulama aşaması var. Ardından, başarı ölçütleri testten önce yazılan gerçek dünya test aşaması gelecek.
+**v0.5.1** ([değişiklik günlüğü](../../CHANGELOG.md)), alıcının dillerinde pazar kontrolünü, kararı ve sıralama tablosunu yapar. Her karar, sayılan rakipleri bağlantı, fiyat ve kullanım kanıtıyla listeler. Kalabalık bir pazar KILL değil, CROWDED alır ve yanında bir sonraki test ile isteğe bağlı, kanıtlı bir kurucu avantajı gelir. Neye sahip olduğunuzu asla varsaymaz ve bir kararı UNKNOWN bırakmak yerine size sorar. Sekiz bölge paketi: global, ABD, Birleşik Krallık ve AB, MENA, Latin Amerika, Hindistan, Güneydoğu Asya ve Afrika. `npx skills` ile ya da Claude Code eklentisi olarak kurulur. Sırada, talep kanıtını ve ödeme isteğini kapsayan bir derin doğrulama aşaması var. Ardından, başarı ölçütleri testten önce yazılan gerçek dünya test aşaması gelecek.
 
 ## Teşekkürler
 

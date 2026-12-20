@@ -175,6 +175,11 @@
   "wedge": "",
   "no_wedge_reason": "Every segment tried is already served: Imposto Seletivo small-producer paperwork (FazNota NF-e already applies the litres-of-alcohol reduction, E31); contract/cigano brewers (BrewControl sells a Cigano plan at R$129/mo, E6, and MAPA registration sits with the host plant, E33); Decreto 12.709 autocontrole records (Pomum checklist E13, BeerSales 'atenda ao Bloco K e MAPA' E1, Beer Mash 'Rastreabilidade MAPA' E9); nano/free tier (Foambyte free E16, Beer Mash no mandatory fee E9); Portuguese UI (all Brazilian vendors). No empty_verified search, demand row or review complaint was found.",
   "founder_resources": "unknown",
+  "open_questions": [],
+  "questions_for_user": [
+    "What do you or your company already have for this idea: skills, team, budget, customers, supply, audience or partners?"
+  ],
+  "todo": [],
   "edge": "",
   "next_test": "Before building: ask 10 responsaveis tecnicos (via Abracerva or MAPA consultancies) to show the last Decreto 12.709 autocontrole binder they produced and which software made it. Build only if most still assemble it by hand despite BeerSales/ArBrain, and 2+ will pre-pay or refer breweries.",
   "classification_rule": "A rival is direct if it sells brewery production/batch management software to Brazilian craft breweries (Portuguese, Brazil-targeted); it need not generate every MAPA/tax document, because the buyer pays for the production-records job. Generic ERPs without a brewery module are adjacent. Global brewery software counts as same_buyer=yes only with a pt-BR UI or other Brazil targeting (evidence-rules.md), otherwise unclear.",

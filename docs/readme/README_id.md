@@ -99,7 +99,7 @@ Agen yang mencari dan membaca. Skrip yang menilai, jadi putusannya tidak bisa di
 | **KILL** | Sebuah penghalang keras terkonfirmasi dengan sumber: platform yang dipakai pembeli sudah menyediakannya, satu pemain menguasai pekerjaan ini, ada aturan yang tidak bisa Anda lewati, atau ini jasa tenaga kerja, bukan produk | Arsipkan, dan catat apa yang akan membuat Anda melihatnya lagi |
 | **PIVOT** | Ramai atau dikuasai satu pemain, tetapi ada satu segmen yang terbukti belum terlayani | Jalankan uji berikutnya, lalu periksa ide yang lebih sempit |
 | **CROWDED** | Cukup banyak pesaing aktif dengan pelanggan nyata. Pembeli sudah membayar untuk ini, jadi pasarnya ada, tetapi tidak ditemukan segmen yang belum terlayani | Belum mati. Jalankan uji berikutnya yang disebutkan untuk melihat apakah keunggulan Anda nyata. Bangun hanya jika lolos |
-| **UNKNOWN** | Bukti tidak cukup ke arah mana pun. Ini bukan tanda lolos | Lakukan riset yang kurang sesuai daftarnya |
+| **UNKNOWN** | Ada hal penentu putusan yang tidak bisa ditemukan online, dan Anda belum memberitahukannya. Ini bukan lolos | Jawab pertanyaan yang diajukannya kepada Anda. Riset yang bisa dilakukannya sendiri tidak pernah berakhir di sini |
 | **SURVIVES** | Cakupan pencarian lengkap dan tidak ada yang mematikannya | Validasi lebih dalam dan percakapan dengan pembeli. Ini bukan lampu hijau |
 | **INCOMPLETE** | File bukti hilang atau formatnya rusak | Agen memperbaikinya lalu menjalankan putusan lagi |
 
@@ -218,7 +218,7 @@ docs/USAGE.md               panduan penggunaan
 
 ## Status
 
-**v0.5.0** ([catatan perubahan](../../CHANGELOG.md)) menjalankan pemeriksaan pasar dalam bahasa pembeli, putusan, dan papan peringkat. Setiap putusan mencantumkan pesaing yang dihitung beserta tautan, harga, dan bukti penggunaan. Pasar yang ramai mendapat CROWDED, bukan KILL, beserta uji berikutnya dan keunggulan founder opsional yang didukung bukti. Delapan paket wilayah: global, AS, Inggris dan UE, MENA, Amerika Latin, India, Asia Tenggara, dan Afrika. Bisa dipasang dengan `npx skills` atau sebagai plugin Claude Code. Berikutnya: tahap validasi mendalam yang mencakup bukti permintaan dan kesediaan membayar. Setelah itu, tahap uji di dunia nyata, dengan batas lulus yang ditulis sebelum uji.
+**v0.5.1** ([catatan perubahan](../../CHANGELOG.md)) menjalankan pemeriksaan pasar dalam bahasa pembeli, putusan, dan papan peringkat. Setiap putusan mencantumkan pesaing yang dihitung beserta tautan, harga, dan bukti penggunaan. Pasar yang ramai mendapat CROWDED, bukan KILL, beserta uji berikutnya dan keunggulan founder opsional yang didukung bukti. Ia tidak pernah berasumsi tentang apa yang Anda punya, dan bertanya kepada Anda alih-alih membiarkan putusan UNKNOWN. Delapan paket wilayah: global, AS, Inggris dan UE, MENA, Amerika Latin, India, Asia Tenggara, dan Afrika. Bisa dipasang dengan `npx skills` atau sebagai plugin Claude Code. Berikutnya: tahap validasi mendalam yang mencakup bukti permintaan dan kesediaan membayar. Setelah itu, tahap uji di dunia nyata, dengan batas lulus yang ditulis sebelum uji.
 
 ## Kredit
 
