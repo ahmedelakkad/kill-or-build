@@ -8,6 +8,12 @@ ideas/
 !skills/kill-or-build/templates/check.json
 config.json
 LEADERBOARD.md
+# Public worked examples are the one exception.
+!examples/
+!examples/config.json
+!examples/LEADERBOARD.md
+!examples/ideas/
+!examples/ideas/**
 __pycache__/
 *.pyc
 .DS_Store

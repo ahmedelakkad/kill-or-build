@@ -95,6 +95,8 @@ Agen yang mencari dan membaca. Skrip yang menilai, jadi putusannya tidak bisa di
 | **SURVIVES** | Cakupan pencarian lengkap dan tidak ada yang mematikannya | Validasi lebih dalam dan percakapan dengan pembeli. Ini bukan lampu hijau |
 | **INCOMPLETE** | File bukti hilang atau formatnya rusak | Agen memperbaikinya lalu menjalankan putusan lagi |
 
+Lihat tiga run nyata, lengkap dengan semua file yang ditulis agen, di [examples](../../examples/README.md): satu SURVIVES dan dua KILL.
+
 ### Kill flag
 
 | Hard flag (mematikan) | Terkonfirmasi jika |
@@ -187,6 +189,7 @@ skills/kill-or-build/
     evidence-rules.md       apa yang dihitung sebagai bukti dan cara mencatatnya
     regions/                global, us, uk-eu, mena, _template, discovery
 tests/test_kob.py           tes logika putusan
+examples/                   tiga run nyata beserta semua filenya
 docs/INSTALL.md             panduan instalasi untuk setiap agen
 docs/USAGE.md               panduan penggunaan
 ```

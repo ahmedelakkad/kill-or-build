@@ -1,0 +1,147 @@
+{
+  "slug": "brazil-craft-brewery-batch-and-compliance",
+  "title": "Batch tracking and MAPA/tax compliance paperwork for small craft breweries in Brazil",
+  "regions": [
+    "global",
+    "latam"
+  ],
+  "verdict": "KILL",
+  "confirmed_kill_flags": [
+    "saturated"
+  ],
+  "unsupported_kill_flags": [],
+  "unknown_kill_flags": [],
+  "warnings": [],
+  "direct_same_buyer": 12,
+  "direct_with_traction": 1,
+  "direct_names": [
+    "BeerSales",
+    "BierHeld",
+    "ArBrain",
+    "BrewControl",
+    "INEXSIS",
+    "BeerOps",
+    "Beer Mash",
+    "DIV KEG",
+    "CervejariaPro",
+    "Pomum",
+    "Breww",
+    "Foambyte"
+  ],
+  "prelaunch_rivals": [],
+  "platform_native": [],
+  "platform_overlap": [
+    "Bling",
+    "Odoo",
+    "Omie"
+  ],
+  "coverage": {
+    "global/en": 8,
+    "latam/pt": 38,
+    "latam/en": 3
+  },
+  "coverage_missing": [],
+  "failed_searches": [
+    "S92",
+    "S99",
+    "S102",
+    "S106",
+    "S114"
+  ],
+  "wedge": "",
+  "no_wedge_reason": "Every segment tried is already served: Imposto Seletivo small-producer paperwork (FazNota NF-e already applies the litres-of-alcohol reduction, E31); contract/cigano brewers (BrewControl sells a Cigano plan at R$129/mo, E6, and MAPA registration sits with the host plant, E33); Decreto 12.709 autocontrole records (Pomum checklist E13, BeerSales 'atenda ao Bloco K e MAPA' E1, Beer Mash 'Rastreabilidade MAPA' E9); nano/free tier (Foambyte free E16, Beer Mash no mandatory fee E9); Portuguese UI (all Brazilian vendors). No empty_verified search, demand row or review complaint was found.",
+  "classification_rule": "A rival is direct if it sells brewery production/batch management software to Brazilian craft breweries (Portuguese, Brazil-targeted); it need not generate every MAPA/tax document, because the buyer pays for the production-records job. Generic ERPs without a brewery module are adjacent. Global brewery software counts as same_buyer=yes only with a pt-BR UI or other Brazil targeting (evidence-rules.md), otherwise unclear.",
+  "checked_on": "2026-12-20",
+  "stale": false,
+  "errors": [],
+  "notes": [
+    "region pack 'latam' is an unverified draft",
+    "languages for 'latam' set by idea.md: pt, en (pack lists pt, es, en)",
+    "4 rival(s) show adoption only in their own marketing, which does not count: ArBrain, BeerOps, BierHeld, Breww. Find an independent source (reviews, store ratings, funding news) to count them",
+    "2 counted rival(s) have stage=unknown and count as live: DIV KEG, INEXSIS. Mark them prelaunch or dead if that is what they are"
+  ],
+  "flags": {
+    "platform_native": {
+      "status": "not_found",
+      "evidence": [
+        "E19",
+        "E20",
+        "E21"
+      ],
+      "note": "Bling and Omie (common Brazilian SMB ERPs) ship only generic lot fields on production orders, with no brewing records and no MAPA/Bloco K outputs; Odoo has a microbrewery page but is not the majority system. Partial overlap only. The brewery's vertical system of record in Brazil is the brewery ERPs counted as direct rivals."
+    },
+    "saturated": {
+      "status": "confirmed",
+      "evidence": [
+        "E1",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E12",
+        "E14",
+        "E16"
+      ],
+      "note": "12 live same-buyer rivals, 1 with adoption evidence (threshold 5)"
+    },
+    "dominant_incumbent": {
+      "status": "not_found",
+      "evidence": [
+        "E1",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "note": "Split market: BeerSales claims 700-800 businesses (breweries + distributors + brewpubs), BierHeld 400+, ArBrain 300+, against about 1,954 registered breweries (E40). No single player with 10k+ customers or a clear majority."
+    },
+    "done_for_you_labour": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "Idea is software; the paperwork is generated from batch records, not founder hours."
+    },
+    "regulatory_blocker": {
+      "status": "not_found",
+      "evidence": [
+        "E27",
+        "E29"
+      ],
+      "note": "No licence is needed to sell record-keeping/compliance software. Regulation (Decreto 12.709/2025 autocontrole, Imposto Seletivo 2027) forces demand rather than blocking it."
+    },
+    "tarpit": {
+      "status": "not_found",
+      "evidence": [
+        "E27",
+        "E30"
+      ],
+      "note": "Close to 'a feature vertical incumbents already sell rebuilt standalone', but there is an evidenced why-now (Decreto 12.709/2025 autocontrole; Imposto Seletivo from Feb 2027), so the tarpit rule as written is not met."
+    },
+    "precedent_failure": {
+      "status": "not_found",
+      "evidence": [
+        "E34"
+      ],
+      "note": "Craftt (US brewery inventory SaaS) is out of business, reason not found; no Brazilian shutdowns found. Category consolidates by acquisition (Next Glass bought Ekos, E35) rather than dying."
+    },
+    "platform_dependency": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "Depends on government systems (SEFAZ NF-e, SPED, SIPEAGRO) which are mandatory public infrastructure, not a single private platform policy."
+    },
+    "ai_commodity": {
+      "status": "not_found",
+      "evidence": [
+        "E23"
+      ],
+      "note": "ChatGPT/Claude can produce log templates, but cannot be the system of record or issue NF-e/SPED files."
+    },
+    "unreachable_buyer": {
+      "status": "unknown",
+      "evidence": [],
+      "note": "Founder profile in config.json is empty. Channels exist (Abracerva, Brasil Brau with 95 exhibitors) but founder access is unknown."
+    }
+  }
+}

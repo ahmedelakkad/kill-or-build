@@ -94,6 +94,8 @@ The agent does the searching and reading. The script does the judging, so the ve
 | **SURVIVES** | Full search coverage and nothing killed it | Deeper validation and buyer conversations. It is not a "go" |
 | **INCOMPLETE** | The evidence files are missing or malformed | The agent fixes them and runs the verdict again |
 
+See three real runs, with every file the agent wrote, in [examples](examples/README.md): one SURVIVES and two KILLs.
+
 ### Kill flags
 
 | Hard flag (kills) | Confirmed when |
@@ -185,6 +187,7 @@ skills/kill-or-build/
     evidence-rules.md       what counts as evidence and how to record it
     regions/                global, us, uk-eu, mena, _template, discovery
 tests/test_kob.py           verdict logic tests
+examples/                   three real runs with every file
 docs/INSTALL.md             install guide for each agent
 docs/USAGE.md               usage guide
 ```

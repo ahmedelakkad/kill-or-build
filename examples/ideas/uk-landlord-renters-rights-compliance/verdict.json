@@ -1,0 +1,140 @@
+{
+  "slug": "uk-landlord-renters-rights-compliance",
+  "title": "Renters' Rights Act compliance tracker for small UK landlords",
+  "regions": [
+    "global",
+    "uk-eu"
+  ],
+  "verdict": "KILL",
+  "confirmed_kill_flags": [
+    "saturated"
+  ],
+  "unsupported_kill_flags": [],
+  "unknown_kill_flags": [],
+  "warnings": [],
+  "direct_same_buyer": 12,
+  "direct_with_traction": 5,
+  "direct_names": [
+    "Landlord Studio",
+    "August",
+    "TenancyVault",
+    "ComplyWithMe",
+    "Letavo",
+    "The Landlord Association (TLA)",
+    "LetReady",
+    "HomeDash",
+    "Landlord Vision",
+    "PropReady",
+    "Landlord Checkmate",
+    "LetCompliance"
+  ],
+  "prelaunch_rivals": [],
+  "platform_native": [],
+  "platform_overlap": [
+    "OpenRent"
+  ],
+  "coverage": {
+    "global/en": 20,
+    "uk-eu/en": 33
+  },
+  "coverage_missing": [],
+  "failed_searches": [
+    "S68"
+  ],
+  "wedge": "",
+  "no_wedge_reason": "No unserved segment found: RRA-specific obligation checks + evidence packs (TenancyVault, Landlord Studio), 1-5 property self-managers (PropReady, Landlord Checkmate), England-only (ComplyWithMe), all UK nations (Letavo) and overseas landlords (August, PropReady, LetCompliance) are all already served; a Polish-language search (S51) was empty but has no demand or review signal and only one phrasing.",
+  "classification_rule": "A rival is direct if a UK small landlord can sign up (free or paid) for software that tracks their property compliance obligations/certificate deadlines AND stores documents/evidence. Full landlord-management apps aimed at self-managing small UK landlords that include compliance tracking + document storage count as direct. Guidance-only checklists are diy; letting agents/audit services are indirect; accounting-only landlord apps are adjacent.",
+  "checked_on": "2026-12-20",
+  "stale": false,
+  "errors": [],
+  "notes": [
+    "languages for 'uk-eu' set by idea.md: en (pack lists en, de, fr, es)"
+  ],
+  "flags": {
+    "platform_native": {
+      "status": "not_found",
+      "evidence": [
+        "E18",
+        "E19"
+      ],
+      "note": "Partial overlap only: OpenRent's free Landlord Checklist sends certificate-renewal reminders but does not map Renters' Rights Act obligations or hold an evidence trail; no evidence OpenRent is used by a clear majority of small landlords. No accounting platform (Xero/QuickBooks) or general AI ships the job natively (S12-S14)."
+    },
+    "saturated": {
+      "status": "confirmed",
+      "evidence": [
+        "E1",
+        "E4",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E15",
+        "E16",
+        "E17"
+      ],
+      "note": "12 live same-buyer rivals, 5 with adoption evidence (threshold 5)"
+    },
+    "dominant_incumbent": {
+      "status": "not_found",
+      "evidence": [
+        "E2",
+        "E3",
+        "E10"
+      ],
+      "note": "Fragmented market: Landlord Studio claims 80,000+ landlords (vendor claim, global count incl. US) with 181 UK App Store ratings; TLA claims 86,000+ members (vendor claim). No single player shown to own the job for UK small landlords on 2 independent domains."
+    },
+    "done_for_you_labour": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "Idea is software (tracker + evidence store), not founder hours per client."
+    },
+    "regulatory_blocker": {
+      "status": "not_found",
+      "evidence": [
+        "E7",
+        "E8",
+        "E22"
+      ],
+      "note": "No licence needed to sell compliance-tracking software; rivals operate with 'not legal advice' disclaimers (E7, E8). The Act creates demand (E22) rather than blocking it."
+    },
+    "tarpit": {
+      "status": "not_found",
+      "evidence": [
+        "IDEA",
+        "E1",
+        "E4"
+      ],
+      "note": "Pattern partly matches 'feature funded vertical incumbents already sell, rebuilt standalone' (Landlord Studio, August ship compliance tracking inside their main landlord app), but there is an evidenced why-now (RRA phases, E22), so per the rule it is not confirmed. That why-now has already been captured by 12 direct rivals."
+    },
+    "precedent_failure": {
+      "status": "not_found",
+      "evidence": [
+        "E23"
+      ],
+      "note": "Property Hawk's free landlord software closed Aug 2026 (no reason published; it never had certificate tracking). Not a failure of this job."
+    },
+    "platform_dependency": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "Standalone web/mobile app; no single-platform API dependency."
+    },
+    "ai_commodity": {
+      "status": "not_found",
+      "evidence": [
+        "E20"
+      ],
+      "note": "ChatGPT or the free MHCLG checklist can produce a to-do list, but not dated reminders per property or a stored evidence trail."
+    },
+    "unreachable_buyer": {
+      "status": "not_found",
+      "evidence": [
+        "E19",
+        "E24"
+      ],
+      "note": "Small landlords gather in free channels (OpenRent community, r/UKRenting, landlord Facebook groups) where rivals already post; founder profile in config.json is empty."
+    }
+  }
+}

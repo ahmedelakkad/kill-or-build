@@ -95,6 +95,8 @@ kill-or-build: 영국 프리랜서를 위한 미수금 독촉 서비스
 | **SURVIVES** | 검색을 빠짐없이 했고, 아무것도 아이디어를 걸러내지 못함 | 더 깊은 검증과 구매자 인터뷰로 넘어가세요. "진행해도 된다"는 뜻은 아닙니다 |
 | **INCOMPLETE** | 증거 파일이 없거나 형식이 잘못됨 | 에이전트가 파일을 고치고 판정을 다시 실행합니다 |
 
+에이전트가 작성한 모든 파일이 담긴 실제 실행 사례 3개를 [examples](../../examples/README.md)에서 볼 수 있습니다. SURVIVES 1개와 KILL 2개입니다.
+
 ### 킬 플래그
 
 | 하드 플래그 (걸러냄) | 확인 조건 |
@@ -187,6 +189,7 @@ skills/kill-or-build/
     evidence-rules.md       무엇이 증거인지, 어떻게 기록하는지
     regions/                global, us, uk-eu, mena, _template, discovery
 tests/test_kob.py           판정 로직 테스트
+examples/                   실제 실행 사례 3개와 전체 파일
 docs/INSTALL.md             에이전트별 설치 가이드
 docs/USAGE.md               사용 가이드
 ```

@@ -95,6 +95,8 @@ Der Agent sucht und liest. Das Skript urteilt, deshalb lässt sich das Urteil ni
 | **SURVIVES** | Volle Suchabdeckung, und nichts hat die Idee gekillt | Tiefere Validierung und Gespräche mit Käufern. Es ist kein „Go“ |
 | **INCOMPLETE** | Die Beleg-Dateien fehlen oder sind fehlerhaft | Der Agent korrigiert sie und berechnet das Urteil erneut |
 
+Drei echte Durchläufe mit allen Dateien, die der Agent geschrieben hat, findest du unter [examples](../../examples/README.md): einmal SURVIVES und zweimal KILL.
+
 ### Kill-Flags
 
 | Hartes Flag (killt) | Bestätigt, wenn |
@@ -187,6 +189,7 @@ skills/kill-or-build/
     evidence-rules.md       was als Beleg zählt und wie man ihn erfasst
     regions/                global, us, uk-eu, mena, _template, discovery
 tests/test_kob.py           Tests der Urteilslogik
+examples/                   drei echte Durchläufe mit allen Dateien
 docs/INSTALL.md             Installationsanleitung für jeden Agenten
 docs/USAGE.md               Nutzungsanleitung
 ```

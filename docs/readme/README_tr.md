@@ -95,6 +95,8 @@ Arama ve okuma işini ajan yapar. Yargılama işini betik yapar, bu yüzden kara
 | **SURVIVES** | Arama kapsamı tam ve hiçbir şey fikri öldürmedi | Daha derin doğrulama ve alıcılarla görüşmeler. Bu bir "başla" işareti değildir |
 | **INCOMPLETE** | Kanıt dosyaları eksik ya da hatalı | Ajan bunları düzeltir ve kararı yeniden çalıştırır |
 
+Ajanın yazdığı tüm dosyalarla birlikte üç gerçek çalıştırmayı [examples](../../examples/README.md) içinde görebilirsiniz: bir SURVIVES ve iki KILL.
+
 ### Kill bayrakları
 
 | Kesin bayrak (öldürür) | Ne zaman doğrulanır |
@@ -187,6 +189,7 @@ skills/kill-or-build/
     evidence-rules.md       neyin kanıt sayıldığı ve nasıl kaydedileceği
     regions/                global, us, uk-eu, mena, _template, discovery
 tests/test_kob.py           karar mantığı testleri
+examples/                   tüm dosyalarıyla üç gerçek çalıştırma
 docs/INSTALL.md             her ajan için kurulum kılavuzu
 docs/USAGE.md               kullanım kılavuzu
 ```

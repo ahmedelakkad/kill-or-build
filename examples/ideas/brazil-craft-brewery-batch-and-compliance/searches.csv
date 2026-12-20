@@ -1,0 +1,118 @@
+id,region,language,layer,query,tool,status,results_kept
+S1,latam,pt,discovery,portal de compras governo federal licitações,search,ok,0
+S2,latam,pt,discovery,sites de emprego mais usados no Brasil,search,ok,0
+S3,latam,pt,discovery,plataforma freelancer brasileira mais usada,search,ok,0
+S4,latam,pt,discovery,Nuvemshop loja de aplicativos,search,ok,0
+S5,latam,pt,discovery,notícias startups investimento Brasil rodada,search,ok,0
+S6,latam,pt,discovery,site avaliação de software B2B Brasil,search,ok,0
+S7,latam,pt,discovery,sistema de gestão ERP mais usado pequenas empresas Brasil Bling Omie Conta Azul,search,ok,0
+S8,latam,pt,discovery,maior evento de tecnologia do Brasil,search,ok,0
+S9,latam,pt,discovery,anuário da cerveja MAPA número de cervejarias registradas,search,ok,1
+S10,latam,pt,discovery,Brasil Brau feira expositores cervejaria,search,ok,0
+S11,latam,pt,discovery,como empresas pagam software SaaS Brasil boleto Pix cartão,search,ok,0
+S12,latam,es,discovery,portal de compras públicas México CompraNet,search,ok,0
+S13,latam,es,discovery,bolsa de trabajo más usada América Latina Computrabajo,search,ok,0
+S14,latam,pt,discovery,Abracerva associação cervejeiros artesanais,search,ok,1
+S15,latam,pt,competitor,sistema de gestão para cervejaria artesanal,search,ok,0
+S16,latam,pt,competitor,software controle de produção cervejaria lotes,search,ok,4
+S17,latam,pt,competitor,sistema para cervejaria MAPA rastreabilidade lote,search,ok,3
+S18,latam,pt,competitor,ERP para cervejaria artesanal Bloco K SPED,search,ok,0
+S19,latam,pt,competitor,aplicativo cervejaria gestão de brassagem fermentação,search,ok,1
+S20,latam,pt,regulatory,MAPA registros de autocontrole cervejaria obrigatório portaria,search,ok,0
+S21,latam,pt,regulatory,registro de estabelecimento cervejaria MAPA SIPEAGRO exigências,search,ok,0
+S22,latam,pt,regulatory,cervejaria artesanal obrigações fiscais IPI Bloco K Simples Nacional,search,ok,0
+S23,latam,pt,workaround,planilha controle de produção cervejaria excel,search,ok,1
+S24,latam,pt,workaround,consultoria MAPA registro cervejaria responsável técnico,search,ok,2
+S25,latam,pt,alternative,BeerSales alternativa sistema cervejaria,search,ok,2
+S26,latam,pt,alternative,ArBrain vs BeerSales ERP cervejaria,search,ok,1
+S27,latam,pt,alternative,BeerSales preço planos cervejarias clientes,search,ok,0
+S28,latam,pt,marketplace,site:b2bstack.com.br cervejaria,search,ok,0
+S29,latam,pt,marketplace,site:capterra.com.br software cervejaria avaliações,search,ok,0
+S30,latam,pt,funding,startup cervejaria software capta investimento,search,ok,0
+S31,latam,pt,funding,startup gestão cervejaria rodada aporte,search,ok,0
+S32,latam,pt,competitor,software cervejaria Imposto Seletivo apuração litros de álcool,search,ok,0
+S33,latam,pt,competitor,sistema para cervejaria Imposto Seletivo redução pequeno produtor,search,ok,1
+S34,latam,pt,competitor,ERP cervejaria reforma tributária Imposto Seletivo IBS CBS cerveja,search,ok,0
+S35,latam,pt,workaround,controle volume de álcool produzido cervejaria artesanal desconto Imposto Seletivo planilha,search,ok,0
+S36,latam,pt,competitor,sistema para cervejeiro cigano controle de lotes terceirizados,search,ok,1
+S37,latam,pt,competitor,software programa de autocontrole cervejaria Decreto 12.709,search,ok,2
+S38,latam,pt,alternative,BeerSales Imposto Seletivo reforma tributária,search,ok,0
+S39,latam,pt,alternative,ArBrain Imposto Seletivo cervejaria,search,ok,0
+S40,latam,pt,alternative,BierHeld reforma tributária Imposto Seletivo,search,ok,0
+S41,latam,pt,competitor,aplicativo cálculo faixa Imposto Seletivo pequeno produtor cervejaria litros de álcool,search,ok,1
+S42,global,en,competitor,craft brewery production management software batch tracking,search,ok,0
+S43,global,en,alternative,Ekos brewery software alternative,search,ok,0
+S44,global,en,alternative,Ekos vs Orchestrated Beer vs Breww,search,ok,1
+S45,global,en,failure,brewery software startup shut down,search,ok,1
+S46,global,en,failure,craft brewery management software company acquired OR closed,search,ok,1
+S47,global,en,platform,QuickBooks brewery batch tracking feature,search,ok,0
+S48,global,en,platform,Odoo brewery batch tracking MRP lot traceability,search,ok,0
+S49,global,en,platform,ChatGPT brewery batch log template compliance,search,ok,2
+S50,latam,pt,platform,Bling ordem de produção controle de lote rastreabilidade,search,ok,1
+S51,latam,pt,platform,Omie cervejaria controle de produção lote,search,ok,1
+S52,latam,pt,platform,TOTVS cervejaria artesanal sistema,search,ok,0
+S53,latam,en,competitor,brewery management software Brazil,search,ok,1
+S54,latam,en,competitor,Brazil craft brewery MAPA compliance software,search,ok,1
+S55,latam,en,alternative,Brazilian brewery ERP BeerSales alternative,search,ok,1
+S56,latam,pt,alternative,BeerSales reclame aqui,search,ok,0
+S57,latam,pt,demand,site:99freelas.com.br cervejaria sistema OR planilha,search,empty_verified,0
+S58,latam,pt,demand,vaga analista de qualidade cervejaria MAPA registros autocontrole,search,ok,0
+S59,latam,pt,competitor,software para cervejaria cigana,search,ok,1
+S60,latam,pt,competitor,gestão cervejeiro cigano produção terceirizada registro MAPA sistema,search,ok,1
+S61,latam,pt,workaround,cervejaria cigana controle de lotes planilha fábrica parceira,search,ok,0
+S62,latam,pt,marketplace,iTunes Search API term=cervejaria country=br entity=software,search,empty_verified,0
+S63,latam,pt,marketplace,iTunes Search API term=gestão cervejaria country=br entity=software,search,empty_verified,0
+S64,latam,pt,competitor,https://www.brewcontrol.app.br/,fetch,ok,0
+S65,latam,pt,competitor,https://inexsis.com.br/beer,fetch,ok,0
+S66,latam,pt,competitor,https://beerops.com.br/,fetch,ok,0
+S67,latam,pt,competitor,https://beersales.com.br/,fetch,ok,1
+S68,latam,pt,competitor,https://breww.com/pt-br/,fetch,ok,0
+S69,latam,pt,competitor,https://foambyte.com/pt-br/,fetch,ok,0
+S70,latam,pt,competitor,https://pomumrastreabilidade.com.br/segmentos/cervejarias,fetch,ok,0
+S71,latam,pt,competitor,https://www.controle-de-barris.divtechdev.com.br/,fetch,ok,0
+S72,latam,pt,competitor,https://mkt.arbrain.com.br/erp-cervejaria,fetch,ok,1
+S73,latam,pt,competitor,https://webmaissistemas.com.br/erp-para-cervejaria/,fetch,ok,0
+S74,latam,pt,competitor,https://thainanprado.com.br/blog/sistema-para-cervejaria-artesanal,fetch,ok,0
+S75,latam,pt,competitor,https://breww.com/pt-br/pricing/,fetch,ok,0
+S76,latam,pt,regulatory,https://www.agmicrocervejarias.com.br/post/autocontrole-nas-cervejarias-decreto-n%C2%BA-12-709-2025,fetch,ok,0
+S77,latam,pt,regulatory,https://www.allchemyconsultoria.com.br/blog/decreto-12709-2025-o-que-muda-para-as-fabricas-de-bebidas/7,fetch,ok,1
+S78,latam,pt,regulatory,https://soluzzi.com.br/imposto-seletivo-para-cervejaria-artesanal/,fetch,ok,1
+S79,latam,pt,regulatory,https://pomumrastreabilidade.com.br/guias/checklist-mapa-cervejarias,fetch,ok,0
+S80,latam,pt,competitor,https://www.bierheld.com.br/,fetch,ok,1
+S81,latam,pt,competitor,https://beermash.com.br/,fetch,ok,0
+S82,latam,pt,competitor,https://akta.pro/company-profiles/002e8y6/beersales,fetch,ok,0
+S83,latam,pt,competitor,https://blog.simpliza.com.br/ferramentas/sistema-para-cervejaria-precos/,fetch,ok,0
+S84,latam,pt,competitor,https://comunidade.beersales.com.br/site-solicitacao-de-apresentacao,fetch,ok,1
+S85,latam,pt,competitor,https://plataforma360.com.br/imposto-seletivo-bebidas-faixa-pequeno-produtor/,fetch,ok,0
+S86,latam,pt,competitor,https://guidiserp.com.br/guias/imposto-seletivo-bebidas-revenda,fetch,ok,0
+S87,latam,pt,competitor,https://beevix.com.br/segmentos/cervejarias-artesanais,fetch,ok,0
+S88,latam,pt,competitor,https://kirastreio.com/,fetch,ok,0
+S89,latam,pt,competitor,https://faznota.com.br/nota-fiscal-imposto-seletivo.php,fetch,ok,0
+S90,latam,pt,competitor,https://metaempresarial.net/imposto-seletivo-2027/,fetch,ok,0
+S91,latam,pt,competitor,https://guiadacervejabr.com/beersales-gestao-software-cervejarias/,fetch,ok,1
+S92,latam,pt,competitor,https://brewsystem.com.br,fetch,blocked,0
+S93,latam,pt,competitor,https://mjcr.com.br/cervejariapro,fetch,ok,0
+S94,latam,pt,competitor,https://www.odoxtecnologia.com.br/odoo-vs-erp,fetch,ok,0
+S95,latam,pt,competitor,https://www.brewcontrol.app.br/,fetch,ok,0
+S96,latam,pt,competitor,https://arbrain.com.br/,fetch,ok,0
+S97,latam,pt,discovery,curl source check https://compras.gov.br,fetch,ok,0
+S98,latam,pt,discovery,curl source check https://www.gov.br/pncp/pt-br,fetch,ok,0
+S99,latam,pt,discovery,curl source check https://br.indeed.com/,fetch,blocked,0
+S100,latam,pt,discovery,curl source check https://www.vagas.com.br/,fetch,ok,0
+S101,latam,pt,discovery,curl source check https://www.99freelas.com.br/,fetch,ok,0
+S102,latam,pt,discovery,curl source check https://www.workana.com,fetch,blocked,0
+S103,latam,pt,discovery,curl source check https://www.nuvemshop.com.br/loja-aplicativos-nuvem,fetch,ok,0
+S104,latam,pt,discovery,curl source check https://www.bloomberglinea.com.br/startups/,fetch,ok,0
+S105,latam,pt,discovery,curl source check https://b2bstack.com.br,fetch,ok,0
+S106,latam,pt,discovery,curl source check https://capterra.com.br,fetch,blocked,0
+S107,latam,pt,discovery,curl source check https://brasilbrau.com/expositores,fetch,ok,0
+S108,latam,pt,discovery,curl source check https://abracerva.com.br/,fetch,ok,0
+S109,latam,pt,discovery,curl source check https://itunes.apple.com/search?term=cervejaria&country=br&entity=software,fetch,ok,0
+S110,latam,pt,discovery,curl source check https://play.google.com/store/search?q=cervejaria&c=apps&gl=BR&hl=pt,fetch,ok,0
+S111,latam,pt,discovery,curl source check https://comprasmx.buengobierno.gob.mx/,fetch,ok,0
+S112,latam,pt,discovery,curl source check https://computrabajo.com,fetch,ok,0
+S113,latam,pt,discovery,curl source check https://startse.com,fetch,ok,0
+S114,latam,pt,discovery,curl source check https://www.reclameaqui.com.br/,fetch,blocked,0
+S115,latam,pt,discovery,curl source check https://www.linkedin.com/jobs/,fetch,ok,0
+S116,latam,pt,discovery,curl source check https://www.mercadolivre.com.br/,fetch,ok,0
+S117,latam,pt,discovery,curl source check https://distrito.me/,fetch,ok,0

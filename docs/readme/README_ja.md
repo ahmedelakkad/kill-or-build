@@ -95,6 +95,8 @@ kill-or-build: 英国のフリーランス向け請求書督促サービス
 | **SURVIVES** | 検索を一通りカバーし、何も却下に至らなかった | より深い検証と買い手との対話へ進む。「GO」ではない |
 | **INCOMPLETE** | 証拠ファイルが欠けているか、形式が正しくない | エージェントがファイルを直し、判定をやり直す |
 
+エージェントが書いたすべてのファイル付きの実際の実行例を3つ、[examples](../../examples/README.md) に載せています。SURVIVES が1つ、KILL が2つです。
+
 ### キルフラグ
 
 | ハードフラグ（却下になる） | 確認される条件 |
@@ -187,6 +189,7 @@ skills/kill-or-build/
     evidence-rules.md       何が証拠になるか、どう記録するか
     regions/                global, us, uk-eu, mena, _template, discovery
 tests/test_kob.py           判定ロジックのテスト
+examples/                   実際の実行例3つとその全ファイル
 docs/INSTALL.md             エージェントごとのインストールガイド
 docs/USAGE.md               使い方ガイド
 ```

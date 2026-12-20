@@ -1,0 +1,130 @@
+id,region,language,layer,query,tool,status,results_kept
+S1,india,en,discovery,India B2B software buyers search language Hindi English,search,ok,0
+S2,india,en,discovery,India government tender portal GeM,search,ok,0
+S3,india,en,discovery,most popular job sites India,search,ok,0
+S4,india,en,discovery,India freelance platform,search,ok,0
+S5,india,en,discovery,India startup funding news agritech,search,ok,0
+S6,india,en,discovery,India software review site SaaS,search,ok,0
+S7,india,en,discovery,India tech news startups Inc42 YourStory Entrackr,search,ok,0
+S8,india,en,discovery,India business registry MCA company search,search,ok,0
+S9,india,en,discovery,Drone International Expo India exhibitors agriculture,search,ok,0
+S10,india,en,discovery,India Tally accounting software SMB market share billing app Vyapar,search,ok,0
+S11,india,en,discovery,India UPI payments SMB invoicing WhatsApp Business,search,ok,0
+S12,india,hi,discovery,किसान ड्रोन स्प्रे बुकिंग ऐप,search,ok,0
+S13,india,en,discovery,drone spray booking app Hindi kisan,search,ok,1
+S14,india,en,discovery,India B2B buyers pay software UPI invoice GST,search,ok,0
+S15,india,en,discovery,curl source check https://gem.gov.in/,fetch,failed,0
+S16,india,en,discovery,curl source check https://eprocure.gov.in/,fetch,ok,0
+S17,india,en,discovery,curl source check https://www.naukri.com/,fetch,ok,0
+S18,india,en,discovery,curl source check https://in.indeed.com/,fetch,blocked,0
+S19,india,en,discovery,curl source check https://www.capterra.in/,fetch,blocked,0
+S20,india,en,discovery,curl source check https://www.saasworthy.com/,fetch,blocked,0
+S21,india,en,discovery,curl source check https://inc42.com/buzz/,fetch,ok,0
+S22,india,en,discovery,curl source check https://entrackr.com/,fetch,ok,0
+S23,india,en,discovery,curl source check https://yourstory.com/,fetch,ok,0
+S24,india,en,discovery,curl source check https://www.indiamart.com/,fetch,failed,0
+S25,india,en,discovery,curl source check https://droneinternationalexpo.com/,fetch,blocked,0
+S26,india,en,discovery,curl source check https://digitalsky.dgca.gov.in/,fetch,failed,0
+S27,india,en,discovery,curl source check https://itunes.apple.com/search?term=drone%20spray&country=in&entity=software&limit=5,fetch,ok,0
+S28,india,en,discovery,curl source check https://play.google.com/store/search?q=drone%20spraying&c=apps&gl=IN&hl=en,fetch,ok,0
+S29,india,en,discovery,curl source check https://play.google.com/store/search?q=drone%20spraying&c=apps&gl=IN&hl=hi,fetch,ok,0
+S30,india,en,discovery,curl source check https://www.freelancer.in/,fetch,ok,0
+S31,india,en,discovery,curl source check https://www.upwork.com/,fetch,blocked,0
+S32,india,en,discovery,curl source check https://www.mca.gov.in/,fetch,blocked,0
+S33,india,en,discovery,curl source check https://agriwelfare.gov.in/,fetch,blocked,0
+S34,india,en,discovery,curl source check https://www.tofler.in/,fetch,ok,0
+S35,global,en,competitor,spray drone operator business management software,search,ok,1
+S36,global,en,competitor,agricultural drone spraying job management app booking invoicing,search,ok,3
+S37,global,en,competitor,drone spraying service software customer booking billing per acre,search,ok,2
+S38,global,en,competitor,ag drone spray records software chemical application log,search,ok,1
+S39,global,en,competitor,spray drone fleet management software operators,search,ok,0
+S40,india,en,competitor,drone spraying service provider app India booking billing per acre,search,ok,0
+S41,india,en,competitor,agri drone operator management software India,search,ok,3
+S42,india,en,competitor,drone didi app booking farmers spraying operator,search,ok,1
+S43,india,en,competitor,kisan drone service provider app India partner app job orders,search,ok,2
+S44,india,en,competitor,drone spraying business software India GST invoice,search,ok,2
+S45,india,en,competitor,fetch https://bhumeet.app/dsp/,fetch,ok,0
+S46,india,en,competitor,fetch https://play.google.com/store/apps/details?hl=en_US&id=com.pdrl.bhumeetdsp,fetch,ok,0
+S47,india,en,competitor,fetch https://www.dronemissionops.com/agri,fetch,failed,0
+S48,india,en,competitor,fetch https://www.gullysystem.com/product/agri-drone-operator-management-software,fetch,ok,0
+S49,india,en,competitor,fetch https://matruos.com/industries/farming-and-dairy/drone-service-operator,fetch,ok,0
+S50,india,en,competitor,fetch https://drone.dsms.in/,fetch,ok,0
+S51,india,en,competitor,fetch https://apps.odoo.com/apps/modules/17.0/dev_drone_spraying_management,fetch,ok,0
+S52,india,en,competitor,fetch https://droconbharat.com/dcb-os.html,fetch,ok,0
+S53,india,en,competitor,fetch https://kisan.ag/apps.html,fetch,ok,0
+S54,india,en,competitor,fetch https://gyrustech.com/products/droneops/,fetch,ok,0
+S55,india,en,competitor,fetch https://droneproapp.com/en/,fetch,ok,0
+S56,india,en,competitor,fetch https://bhumeet.in/blog/bhumeet-drone-operations-management/,fetch,failed,0
+S57,india,hi,competitor,ड्रोन स्प्रे ऑपरेटर बुकिंग और बिलिंग ऐप,search,ok,0
+S58,india,hi,competitor,ड्रोन छिड़काव सेवा प्रदाता ऐप किसान बुकिंग प्रति एकड़ बिल,search,ok,0
+S59,india,hi,competitor,कृषि ड्रोन पायलट के लिए ऐप ऑर्डर और कमाई,search,ok,2
+S60,india,hi,competitor,ड्रोन दीदी ऐप स्प्रे ऑर्डर,search,ok,0
+S61,india,en,alternative,BhuMeet alternative drone service provider software,search,ok,1
+S62,india,en,alternative,BhuMeet DSP pricing plans,search,ok,1
+S63,india,en,alternative,BhuMeet vs Leher drone partner app,search,ok,2
+S64,global,en,alternative,SprayBooks alternative,search,ok,0
+S65,global,en,alternative,AcreConnect vs AcreKit spray drone software,search,ok,0
+S66,global,en,alternative,AcreConnect pricing,search,ok,1
+S67,india,en,alternative,fetch https://bhumeet.app/product-pricing,fetch,ok,0
+S68,india,en,alternative,fetch https://www.leher.ag/drone-partner,fetch,ok,0
+S69,india,en,alternative,fetch https://play.google.com/store/apps/details?hl=en_US&id=ag.leher.dronewala,fetch,ok,0
+S70,india,en,alternative,fetch https://hadppa.com/drone-spraying-service-booking/,fetch,ok,0
+S71,india,en,alternative,fetch https://play.google.com/store/apps/details?hl=en_US&id=com.pdrl.bhumeet,fetch,ok,0
+S72,india,en,workaround,drone spraying bill format per acre excel,search,ok,1
+S73,india,en,workaround,drone spray record register format farmer name acre chemical,search,ok,0
+S74,india,en,workaround,how do drone didi manage bookings WhatsApp register payment,search,ok,1
+S75,india,hi,workaround,ड्रोन छिड़काव रजिस्टर एक्सेल फॉर्मेट,search,ok,0
+S76,india,hi,workaround,ड्रोन स्प्रे बिल फॉर्मेट प्रति एकड़,search,ok,0
+S77,india,en,marketplace,iTunes Search API country=in term=drone spray,search,ok,0
+S78,india,en,marketplace,iTunes Search API country=in term=drone spraying,search,ok,0
+S79,india,en,marketplace,iTunes Search API country=in term=agri drone,search,ok,0
+S80,india,en,marketplace,site:play.google.com drone spraying service provider app operator orders,search,ok,1
+S81,india,en,marketplace,site:apps.odoo.com drone spraying,search,ok,1
+S82,india,en,marketplace,site:indiamart.com drone spraying management software,search,ok,0
+S83,india,en,competitor,FlyMitra drone app,search,ok,0
+S84,india,en,competitor,URV AURA Ops drone,search,ok,0
+S85,india,en,funding,agri drone software startup raises funding India,search,ok,0
+S86,india,en,funding,PDRL BhuMeet funding raised,search,ok,1
+S87,india,en,funding,drone spraying platform startup raises Inc42 Entrackr agri drone services,search,ok,1
+S88,india,hi,funding,कृषि ड्रोन स्टार्टअप फंडिंग,search,ok,0
+S89,india,en,regulatory,SOP drone pesticide spraying India Ministry of Agriculture record keeping,search,ok,1
+S90,india,en,regulatory,drone pesticide spraying license required India CIB&RC operator,search,ok,1
+S91,india,en,regulatory,DGCA remote pilot certificate agricultural drone rules 2021 spraying requirements,search,ok,0
+S92,india,hi,regulatory,ड्रोन से कीटनाशक छिड़काव एसओपी नियम,search,ok,0
+S93,india,en,regulatory,drone spraying service GST rate SAC 998619 farmers,search,ok,1
+S94,global,en,platform,DJI SmartFarm operation records team management billing spray drone,search,ok,1
+S95,global,en,platform,XAG One app operation records task management orders,search,ok,0
+S96,global,en,platform,ChatGPT spray drone business invoice job log,search,ok,0
+S97,india,en,platform,WhatsApp Business catalog bookings payments service business India features,search,ok,1
+S98,india,en,platform,Vyapar app service invoice per acre agriculture services billing,search,ok,1
+S99,india,en,platform,IoTechWorld Agribot app operator orders spray records Garuda Aerospace app,search,ok,1
+S100,global,en,platform,fetch https://ag.dji.com/ag-platform,fetch,ok,0
+S101,global,en,platform,fetch https://iotechworld.com/agrinet-app,fetch,ok,0
+S102,global,en,failure,spray drone operator software startup shut down,search,ok,1
+S103,global,en,failure,drone services marketplace startup failed agriculture why,search,ok,0
+S104,india,en,failure,agri drone booking app shut down India startup,search,ok,0
+S105,global,en,failure,why drone as a service startups fail agriculture,search,ok,0
+S106,india,en,competitor,GullySystem agri-drone operators India pricing ₹,search,ok,0
+S107,india,en,competitor,fetch https://www.gullysystem.com/industries/agri-drone-operators,fetch,ok,0
+S108,india,en,competitor,fetch https://www.dronemissionops.com/,fetch,ok,0
+S109,india,en,competitor,drone service provider DSP management app India farmers orders pilots invoices,search,ok,0
+S110,india,en,competitor,agri drone entrepreneur app manage customers acres payments India,search,ok,1
+S111,india,en,competitor,Salam Kisan Sarathi app spray orders earnings,search,ok,0
+S112,india,en,competitor,AgriWings Saarthi partner app job management,search,ok,1
+S113,india,en,competitor,fetch https://tatya.app/en/vendor.html,fetch,ok,0
+S114,india,en,competitor,fetch https://play.google.com/store/apps/details?id=com.bestbringer1.agriwingssquad,fetch,ok,0
+S115,india,en,competitor,fetch https://play.google.com/store/apps/details?id=com.spradel.delivery,fetch,ok,0
+S116,india,en,demand,tender drone spraying services per acre agriculture department empanelment agency,search,ok,1
+S117,india,en,demand,Bihar drone spraying subsidy agency empanelment payment claim farmer list geo-tagged photo,search,ok,2
+S118,india,en,demand,naukri drone spraying operations executive job agri drone,search,ok,1
+S119,india,en,alternative,BhuMeet DSP app review problem,search,ok,0
+S120,india,en,competitor,software for drone spraying agencies state subsidy scheme claims farmer DBT records,search,empty_verified,0
+S121,india,en,competitor,drone didi SHG federation spraying accounts app bookings income records,search,ok,0
+S122,india,hi,competitor,ड्रोन दीदी समूह छिड़काव हिसाब किताब ऐप,search,empty_verified,0
+S123,india,en,competitor,GullySystem software company India pricing plans,search,ok,1
+S124,india,en,competitor,fetch https://www.gullysystem.com/solutions/industries/agricultural-drone-service-providers,fetch,ok,0
+S125,india,en,competitor,fetch https://apps.odoo.com/apps/modules/20.0/dev_drone_spraying_management,fetch,ok,0
+S126,india,en,competitor,fetch https://apps.odoo.com/apps/modules/20.0/agri_drone_spraying,fetch,ok,0
+S127,india,en,demand,spot-check fetch https://www.chinimandi.com/bihar-targets-drone-spraying-across-2-85-lakh-acres-in-2026-27-sanctions-rs-11-81-crore-in-subsidy/,fetch,ok,0
+S128,india,en,demand,spot-check fetch https://calcguru.in/how-to-start-an-agri-drone-spraying-service-in-india,fetch,ok,0
+S129,india,en,demand,spot-check fetch https://tribuneindia.com/news/haryana/drone-didis-to-spray-agrochemicals-on-1-lakh-acres-across-the-state,fetch,ok,0

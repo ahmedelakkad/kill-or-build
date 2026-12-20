@@ -1,0 +1,80 @@
+id,region,language,layer,query,tool,status,results_kept
+S1,global,en,competitor,Renters' Rights Act compliance app landlords,search,ok,4
+S2,global,en,competitor,landlord compliance tracking software,search,ok,3
+S3,global,en,competitor,rental property compliance tracker app small landlords,search,ok,1
+S4,global,en,competitor,AI landlord compliance assistant,search,ok,0
+S5,global,en,competitor,landlord certificate expiry reminder app gas safety EICR,search,ok,1
+S6,global,en,competitor,property management software for self-managing landlords,search,ok,0
+S7,global,en,alternative,OpenRent alternative landlord software,search,ok,0
+S8,global,en,alternative,Landlord Studio alternative,search,ok,0
+S9,global,en,alternative,Landlord Vision alternative,search,ok,0
+S10,global,en,alternative,Landlord Studio vs August,search,ok,1
+S11,global,en,alternative,Hammock landlord app compliance pricing,search,ok,1
+S12,global,en,platform,OpenRent landlord compliance certificates reminders feature,search,ok,2
+S13,global,en,platform,ChatGPT Renters Rights Act landlord checklist,search,ok,1
+S14,global,en,platform,Xero QuickBooks landlord property compliance certificate tracking,search,ok,0
+S15,global,en,failure,landlord compliance app startup shut down,search,empty_verified,0
+S16,global,en,failure,why proptech startups for small landlords fail,search,ok,0
+S17,global,en,failure,site:failory.com property management,search,empty_verified,0
+S18,uk-eu,en,competitor,best landlord software UK 2026,search,ok,0
+S19,uk-eu,en,competitor,Renters Rights Act landlord compliance software UK,search,ok,2
+S20,uk-eu,en,competitor,landlord compliance app England PRS database ombudsman,search,ok,1
+S21,uk-eu,en,competitor,landlord app UK compliance documents storage,search,ok,0
+S22,global,en,competitor,Landlord Vision compliance certificate reminders documents,search,ok,1
+S23,uk-eu,en,alternative,Landlord Studio alternatives UK,search,ok,0
+S24,uk-eu,en,alternative,August landlord app alternative UK,search,ok,0
+S25,uk-eu,en,alternative,OpenRent alternatives UK landlords,search,ok,0
+S26,uk-eu,en,workaround,landlord compliance spreadsheet template UK free,search,ok,0
+S27,uk-eu,en,workaround,how do small landlords keep track of compliance certificates UK,search,ok,0
+S28,uk-eu,en,workaround,landlord compliance check service UK self managing landlord,search,ok,1
+S29,uk-eu,en,marketplace,iTunes Search API country=gb term=landlord compliance,search,ok,3
+S30,uk-eu,en,marketplace,iTunes Search API country=gb term=landlord,search,ok,0
+S31,uk-eu,en,marketplace,iTunes Search API country=gb term=rental property manager uk,search,ok,0
+S32,uk-eu,en,marketplace,site:capterra.co.uk landlord software,search,ok,0
+S33,global,en,marketplace,Xero app store landlord property compliance,search,ok,0
+S34,uk-eu,en,marketplace,site:apps.xero.com/uk landlord,search,ok,0
+S35,uk-eu,en,marketplace,Google Play landlord compliance app UK,search,ok,1
+S36,uk-eu,en,funding,landlord software startup raises UK 2026,search,ok,0
+S37,uk-eu,en,funding,site:sifted.eu landlord proptech,search,ok,0
+S38,global,en,funding,August landlord app funding raise,search,ok,1
+S39,uk-eu,en,funding,UK proptech landlord app seed funding 2026,search,ok,0
+S40,uk-eu,en,funding,landlord compliance startup UK raises,search,ok,1
+S41,uk-eu,en,failure,landlord software startup closed down UK,search,ok,1
+S42,uk-eu,en,regulatory,Renters' Rights Act 2025 landlord obligations PRS database ombudsman gov.uk,search,ok,1
+S43,uk-eu,en,regulatory,Renters Rights Act implementation roadmap gov.uk,search,ok,0
+S44,uk-eu,en,regulatory,landlord compliance software regulation legal advice UK unregulated,search,ok,0
+S45,uk-eu,en,platform,NRLA Renters Rights Act compliance tool members,search,empty_verified,0
+S46,uk-eu,en,demand,site:peopleperhour.com landlord compliance,search,empty_verified,0
+S47,uk-eu,en,demand,landlord compliance administrator job part time UK,search,ok,0
+S48,uk-eu,en,competitor,landlord compliance app for overseas landlords UK,search,ok,0
+S49,uk-eu,en,competitor,non-resident landlord UK compliance tracker app,search,ok,0
+S50,uk-eu,en,competitor,expat landlord renting out UK property compliance reminders software,search,ok,1
+S51,uk-eu,en,competitor,Renters Rights Act compliance app Polish landlords UK,search,empty_verified,0
+S52,uk-eu,en,competitor,Landlord Studio review compliance reminders missing UK,search,ok,0
+S53,uk-eu,en,competitor,OpenRent landlord checklist reminders not enough complaint,search,ok,0
+S54,uk-eu,en,competitor,fetch https://www.landlordstudio.com/uk/features/landlord-compliance,fetch,ok,0
+S55,uk-eu,en,competitor,fetch https://www.landlordstudio.com/uk/pricing,fetch,ok,0
+S56,uk-eu,en,competitor,fetch https://www.augustapp.com/features/compliance,fetch,ok,0
+S57,uk-eu,en,competitor,fetch https://www.augustapp.com/pricing,fetch,ok,0
+S58,uk-eu,en,competitor,fetch https://tenancy-vault.co.uk/product/renters-rights-act,fetch,ok,0
+S59,uk-eu,en,competitor,fetch https://complywithme.co/landlord,fetch,ok,0
+S60,uk-eu,en,competitor,fetch https://letavo.co.uk/,fetch,ok,0
+S61,uk-eu,en,competitor,fetch https://landlordassociation.org.uk/renters-rights-compliance-software,fetch,ok,0
+S62,uk-eu,en,competitor,fetch https://getletready.co.uk/,fetch,ok,0
+S63,uk-eu,en,competitor,fetch https://www.homedash.co.uk/features/stay-legal,fetch,ok,0
+S64,uk-eu,en,competitor,fetch https://www.landlordvision.co.uk/compliance-property-management-software.html,fetch,ok,0
+S65,uk-eu,en,competitor,fetch https://play.google.com/store/apps/details?hl=en_US&id=co.uk.landlordvision.app,fetch,ok,0
+S66,uk-eu,en,competitor,fetch https://play.google.com/store/apps/details?id=com.augustapp.august,fetch,ok,0
+S67,uk-eu,en,competitor,fetch https://help.openrent.co.uk/hc/en-gb/articles/9421055517713-Why-should-I-renew-my-gas-safety-certificate-a-few-months-in-advance,fetch,ok,0
+S68,uk-eu,en,competitor,fetch https://www.openrent.co.uk/listingmanager/landlordchecklistinfo,fetch,blocked,0
+S69,uk-eu,en,competitor,fetch https://community.openrent.co.uk/t/comprehensive-accounts-and-certificate-reminders/92377,fetch,ok,0
+S70,uk-eu,en,competitor,fetch https://www.reddit.com/r/UKRenting/comments/1x18o3m/how_are_you_keeping_track_of_your_gas_safety_eicr/,fetch,ok,0
+S71,uk-eu,en,regulatory,fetch https://housinghub.campaign.gov.uk/wp-content/uploads/sites/172/2026/03/503154_MHCLG_PRS_A4_Checklist_HiRes_Web50.pdf,fetch,ok,0
+S72,uk-eu,en,competitor,fetch https://www.augustapp.com/blog/property-hawk-alternative,fetch,ok,0
+S73,uk-eu,en,regulatory,fetch https://www.gov.uk/government/publications/renters-rights-act-2025-implementation-roadmap/implementing-the-renters-rights-act-2025-our-roadmap-for-reforming-the-private-rented-sector,fetch,ok,0
+S74,uk-eu,en,competitor,fetch https://www.usehammock.com/pricing,fetch,ok,0
+S75,uk-eu,en,competitor,fetch https://apps.xero.com/uk/app/landlord-studio/reviews,fetch,ok,0
+S76,uk-eu,en,competitor,fetch https://www.capterra.co.uk/software/182473/landlord-studio,fetch,ok,0
+S77,uk-eu,en,competitor,fetch https://propready.co.uk/,fetch,ok,0
+S78,uk-eu,en,competitor,fetch https://landlordcheckmate.co.uk/,fetch,ok,0
+S79,uk-eu,en,competitor,fetch https://letcompliance.com/landlord-compliance-software-uk,fetch,ok,0

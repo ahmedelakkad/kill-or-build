@@ -1,0 +1,138 @@
+{
+  "slug": "india-spray-drone-operator-jobs",
+  "title": "Spray-drone operator job management, India",
+  "regions": [
+    "global",
+    "india"
+  ],
+  "verdict": "SURVIVES",
+  "confirmed_kill_flags": [],
+  "unsupported_kill_flags": [],
+  "unknown_kill_flags": [],
+  "warnings": [],
+  "direct_same_buyer": 4,
+  "direct_with_traction": 1,
+  "direct_names": [
+    "BhuMeet",
+    "MatruOS",
+    "Drocon Bharat",
+    "GullySystem"
+  ],
+  "prelaunch_rivals": [
+    "Skylark Drones"
+  ],
+  "platform_native": [],
+  "platform_overlap": [
+    "DJI",
+    "IoTechWorld",
+    "Meta",
+    "Vyapar"
+  ],
+  "coverage": {
+    "global/en": 14,
+    "india/en": 42,
+    "india/hi": 9
+  },
+  "coverage_missing": [],
+  "failed_searches": [
+    "S15",
+    "S18",
+    "S19",
+    "S20",
+    "S24",
+    "S25",
+    "S26",
+    "S31",
+    "S32",
+    "S33",
+    "S47",
+    "S56"
+  ],
+  "wedge": "",
+  "no_wedge_reason": "Not needed for the verdict: only 4 live India same-buyer direct rivals (below threshold 5). Candidate segment noted in idea.md: operators doing state-subsidised spraying (Bihar DBT, Haryana Drone Didi) that need per-farmer subsidy-claim records; S120/S122 found no software for it, but no paid request for such software was found.",
+  "classification_rule": "Direct only if an Indian spray-drone operator can buy/use it to manage their OWN farmer bookings/job orders AND per-acre billing or spray records. Lead-supply marketplaces and OEM/aggregator networks whose operator apps only manage jobs the network sends (Leher, Tatya, AgriWings, Salam Kisan, Sky Spray, Spradel, kisan.ag) are adjacent; flight-planning/compliance tools without farmer booking (Drone DSMS, DJI SmartFarm) are adjacent/platform; global tools with US/EU-only signals (FAA Part 137, EPA numbers, USD) are same_buyer=unclear.",
+  "checked_on": "2026-12-20",
+  "stale": false,
+  "errors": [],
+  "notes": [
+    "region pack 'india' is an unverified draft",
+    "close call: 4 same-buyer rivals (threshold 5) plus 5 with same_buyer=unclear. Settling those could flip the verdict"
+  ],
+  "flags": {
+    "platform_native": {
+      "status": "not_found",
+      "evidence": [
+        "E21",
+        "E22",
+        "E23",
+        "E24"
+      ],
+      "note": "Partial overlaps only: DJI SmartFarm does plots/flight plans/operation summaries but no booking or billing, and DJI is not the majority platform for India's type-certified fleet (unverified share; no official India-majority source found); IoTechWorld Agrinet covers farmer booking only; Vyapar and WhatsApp Payments cover generic billing/collection only. No platform the buyer already pays for ships booking + spray log + per-acre billing."
+    },
+    "saturated": {
+      "status": "not_found",
+      "evidence": [
+        "E1",
+        "E6",
+        "E7",
+        "E8"
+      ],
+      "note": "4 live same-buyer rivals (threshold 5)"
+    },
+    "dominant_incumbent": {
+      "status": "not_found",
+      "evidence": [
+        "E2",
+        "E5",
+        "E3"
+      ],
+      "note": "BhuMeet is the most visible Indian operator tool but shows only 500+ DSP-app downloads and $1.96M seed funding; nowhere near 10k+ customers or clear ownership of the job."
+    },
+    "done_for_you_labour": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "Idea is software (booking, field plans, spray log, per-acre billing); value is not delivered by founder hours per client."
+    },
+    "regulatory_blocker": {
+      "status": "not_found",
+      "evidence": [
+        "E31",
+        "E32",
+        "E33"
+      ],
+      "note": "DGCA type certificate/RPC and CIB&RC pesticide rules bind the operator, not a software vendor; SOP and nil-GST rules shape the product (records, simple bills) but block nothing."
+    },
+    "tarpit": {
+      "status": "not_found",
+      "evidence": [
+        "IDEA",
+        "E1",
+        "E34",
+        "E37"
+      ],
+      "note": "Idea as stated resembles a feature BhuMeet (funded) already sells, but there is an evidenced why-now: state-subsidised drone spraying at scale (Bihar 2.85 lakh acres, Haryana 1 lakh acres) and 15,000 Namo Drone Didi drones creating new operators."
+    },
+    "precedent_failure": {
+      "status": "not_found",
+      "evidence": [
+        "E40"
+      ],
+      "note": "No failed ag-drone operator job-management startup found; Skyward (Verizon) was enterprise drone-ops software, different buyer."
+    },
+    "platform_dependency": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "Standalone app; WhatsApp/UPI are integrations with fallbacks (SMS, cash)."
+    },
+    "ai_commodity": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "Job needs persistent field/booking/spray records and billing workflow; a general AI assistant prompt does not replace a system of record (S96 found no ChatGPT-native offering)."
+    },
+    "unreachable_buyer": {
+      "status": "unknown",
+      "evidence": [],
+      "note": "Founder profile in config.json is empty; channels exist (OEM dealer networks, Namo Drone Didi SHG federations, FPO/CHC programmes) but founder access unknown."
+    }
+  }
+}

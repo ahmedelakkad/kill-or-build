@@ -1,0 +1,17 @@
+{
+  "default_regions": [
+    "global"
+  ],
+  "saturation_threshold": 5,
+  "min_traction_rivals": 1,
+  "min_queries_per_language": 3,
+  "stale_days": 30,
+  "timezone": "",
+  "founder": {
+    "skills": [],
+    "assets": [],
+    "rules": [
+      "Products, not done-for-you client labour"
+    ]
+  }
+}

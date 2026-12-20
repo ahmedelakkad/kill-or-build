@@ -95,6 +95,8 @@ kill-or-build: 面向英国自由职业者的发票催款工具
 | **SURVIVES** | 搜索覆盖完整，没有任何东西淘汰它 | 做更深入的验证，并和买家交谈。这不等于“可以开干” |
 | **INCOMPLETE** | 证据文件缺失或格式有误 | 智能体修复文件后重新计算结论 |
 
+在 [examples](../../examples/README.md) 中可以看到三次真实运行，包含智能体写下的所有文件：一个 SURVIVES，两个 KILL。
+
 ### 淘汰标记
 
 | 硬性标记（直接淘汰） | 何时算证实 |
@@ -187,6 +189,7 @@ skills/kill-or-build/
     evidence-rules.md       什么算证据，以及如何记录
     regions/                global, us, uk-eu, mena, _template, discovery
 tests/test_kob.py           结论逻辑测试
+examples/                   三次真实运行及其全部文件
 docs/INSTALL.md             各智能体的安装指南
 docs/USAGE.md               使用指南
 ```

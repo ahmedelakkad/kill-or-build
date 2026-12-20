@@ -95,6 +95,8 @@ O agente faz a pesquisa e a leitura. O script faz o julgamento, então ninguém 
 | **SURVIVES** | Cobertura de pesquisa completa e nada a matou | Validação mais profunda e conversas com compradores. Não é um "pode ir" |
 | **INCOMPLETE** | Os arquivos de evidências estão faltando ou malformados | O agente corrige e roda o veredito de novo |
 
+Veja três execuções reais, com todos os arquivos que o agente escreveu, em [examples](../../examples/README.md): um SURVIVES e dois KILL.
+
 ### Sinais de KILL
 
 | Sinal forte (mata) | Confirmado quando |
@@ -187,6 +189,7 @@ skills/kill-or-build/
     evidence-rules.md       o que conta como evidência e como registrar
     regions/                global, us, uk-eu, mena, _template, discovery
 tests/test_kob.py           testes da lógica do veredito
+examples/                   três execuções reais com todos os arquivos
 docs/INSTALL.md             guia de instalação para cada agente
 docs/USAGE.md               guia de uso
 ```

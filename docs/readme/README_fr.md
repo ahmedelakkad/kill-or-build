@@ -95,6 +95,8 @@ L'agent cherche et lit. Le script juge, donc personne ne peut gonfler le verdict
 | **SURVIVES** | Couverture de recherche complète et rien ne l'a tuée | Validation plus poussée et échanges avec des acheteurs. Ce n'est pas un « go » |
 | **INCOMPLETE** | Les fichiers de preuves sont absents ou mal formés | L'agent les corrige et relance le verdict |
 
+Trois vrais passages, avec tous les fichiers écrits par l'agent, sont dans [examples](../../examples/README.md) : un SURVIVES et deux KILL.
+
 ### Signaux KILL
 
 | Signal fort (tue) | Confirmé quand |
@@ -187,6 +189,7 @@ skills/kill-or-build/
     evidence-rules.md       ce qui compte comme preuve et comment l'enregistrer
     regions/                global, us, uk-eu, mena, _template, discovery
 tests/test_kob.py           tests de la logique du verdict
+examples/                   trois vrais passages avec tous leurs fichiers
 docs/INSTALL.md             guide d'installation pour chaque agent
 docs/USAGE.md               guide d'utilisation
 ```
