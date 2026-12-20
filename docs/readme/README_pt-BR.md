@@ -5,10 +5,10 @@
 
 # kill-or-build
 
-**Mate rápido ideias de negócio saturadas. Ranqueie as sobreviventes.**
+**Sua ideia de negócio vale o seu tempo? Descubra antes de construir.**
 
-Dê ao seu agente de IA uma ideia ou vinte. Ele verifica quem já vende aquilo, no idioma do comprador,<br />
-registra cada concorrente com um link e deixa um script, não a IA, decidir o que morre.
+Ter concorrentes não mata uma ideia. Um mercado saturado mata. Seu agente de IA mapeia o mercado no idioma do comprador,<br />
+registra cada concorrente com um link e um script, não a IA, decide: aprofundar, pivotar para a lacuna ou desistir.
 
 [![Estrelas no GitHub](https://img.shields.io/github/stars/ahmedelakkad/kill-or-build?style=flat-square&logo=github)](https://github.com/ahmedelakkad/kill-or-build/stargazers)
 [![Testes](https://img.shields.io/github/actions/workflow/status/ahmedelakkad/kill-or-build/tests.yml?branch=main&style=flat-square&label=tests)](https://github.com/ahmedelakkad/kill-or-build/actions/workflows/tests.yml)
@@ -22,7 +22,7 @@ registra cada concorrente com um link e deixa um script, não a IA, decidir o qu
 
 </div>
 
-kill-or-build é uma skill para agentes que verifica se uma ideia de negócio já está ocupada, usando apenas evidências. Ele pesquisa o mercado do jeito que alguém local faria e registra cada concorrente com um link. Depois, um pequeno script em Python calcula o veredito. A maioria das ideias morre aqui, e esse é o objetivo. As poucas que sobrevivem vão para o topo de um ranking e merecem o seu tempo.
+kill-or-build é uma skill para agentes que diz se uma ideia de negócio vale o seu tempo, usando apenas evidências. Ter concorrentes não basta para matar uma ideia. Ela só morre quando um bloqueio decisivo é confirmado: o mercado está saturado, uma plataforma que o comprador já usa oferece isso, uma única empresa domina o mercado, na verdade é um negócio de serviços ou a regulação impede. Já um mercado lotado com uma lacuna não atendida, comprovada por evidências, recebe PIVOT. Ele pesquisa o mercado do jeito que alguém local faria e registra cada concorrente com um link. Depois, um pequeno script em Python calcula o veredito. A maioria das ideias morre aqui, e esse é o objetivo. As poucas que sobrevivem vão para o topo de um ranking e merecem o seu tempo.
 
 Funciona com Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot e qualquer outro agente que consiga ler um `SKILL.md`, pesquisar na web e rodar Python.
 
@@ -138,7 +138,7 @@ Você também recebe um relatório curto no chat. Ele traz o veredito e as três
 
 ## Também é útil para
 
-O veredito foi feito para uma pergunta só: essa ideia já está ocupada? Mas a pesquisa por trás dele é uma varredura de mercado com fontes. Ela é feita em idiomas locais, e cada concorrente é registrado com um link, um preço e seus sinais de adoção. Isso a torna útil para mais do que ideias novas:
+O veredito foi feito para uma pergunta só: essa ideia vale o seu tempo? Mas a pesquisa por trás dele é uma varredura de mercado com fontes. Ela é feita em idiomas locais, e cada concorrente é registrado com um link, um preço e seus sinais de adoção. Isso a torna útil para mais do que ideias novas:
 
 | Uso | Peça ao seu agente | O que ler |
 |---|---|---|
@@ -167,7 +167,7 @@ A pasta da skill só contém instruções. Suas ideias, evidências e ranking fi
 ## Limitações
 
 - Ele só é tão bom quanto a ferramenta de busca do seu agente. Uma busca fraca gera mais vereditos UNKNOWN, que é o resultado honesto.
-- Ele verifica se o mercado já está ocupado. Não prova demanda, não mede o tamanho do mercado nem testa a disposição a pagar. SURVIVES significa "vale a pena validar", não "pode construir".
+- Ele verifica se o mercado deixa espaço para você. Não prova demanda, não mede o tamanho do mercado nem testa a disposição a pagar. SURVIVES significa "vale a pena validar", não "pode construir".
 - O que os fornecedores afirmam é registrado como afirmação. Uma página de recurso prova que um produto existe, não que ele funciona.
 
 ## Estrutura do repositório

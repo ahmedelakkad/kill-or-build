@@ -5,10 +5,10 @@
 
 # kill-or-build
 
-**Mata rápido las ideas de negocio saturadas. Ordena las que sobreviven.**
+**¿Tu idea de negocio merece tu tiempo? Descúbrelo antes de construirla.**
 
-Dale a tu agente de IA una idea o veinte. Comprueba quién ya la vende, en el idioma del comprador,<br />
-registra cada rival con un enlace y deja que un script, no la IA, decida qué muere.
+Tener competidores no mata una idea. Un mercado saturado, sí. Tu agente de IA analiza el mercado en el idioma del comprador,<br />
+registra cada rival con un enlace y un script, no la IA, decide: investigar más, pivotar hacia el hueco o abandonar.
 
 [![Estrellas en GitHub](https://img.shields.io/github/stars/ahmedelakkad/kill-or-build?style=flat-square&logo=github)](https://github.com/ahmedelakkad/kill-or-build/stargazers)
 [![Tests](https://img.shields.io/github/actions/workflow/status/ahmedelakkad/kill-or-build/tests.yml?branch=main&style=flat-square&label=tests)](https://github.com/ahmedelakkad/kill-or-build/actions/workflows/tests.yml)
@@ -22,7 +22,7 @@ registra cada rival con un enlace y deja que un script, no la IA, decida qué mu
 
 </div>
 
-kill-or-build es un skill para agentes que comprueba si una idea de negocio ya está ocupada, usando solo evidencias. Busca en el mercado como lo haría alguien local y registra cada rival con un enlace. Después, un pequeño script de Python calcula el veredicto. La mayoría de las ideas mueren aquí, y de eso se trata. Las pocas que sobreviven suben a lo alto de una clasificación y se ganan tu tiempo.
+kill-or-build es un skill para agentes que te dice si una idea de negocio merece tu tiempo, usando solo evidencias. Tener competidores no basta para matar una idea. Solo muere cuando se confirma un obstáculo decisivo: el mercado está saturado, una plataforma que el comprador ya usa lo ofrece, un solo actor lo domina, en realidad es un negocio de servicios o la regulación lo impide. En cambio, un mercado concurrido con un hueco sin cubrir, respaldado por evidencias, recibe PIVOT. Busca en el mercado como lo haría alguien local y registra cada rival con un enlace. Después, un pequeño script de Python calcula el veredicto. La mayoría de las ideas mueren aquí, y de eso se trata. Las pocas que sobreviven suben a lo alto de una clasificación y se ganan tu tiempo.
 
 Funciona con Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot y cualquier otro agente que pueda leer un `SKILL.md`, buscar en la web y ejecutar Python.
 
@@ -50,7 +50,7 @@ La mayoría de los validadores de ideas le piden a un LLM que puntúe tu idea so
 | "Hay algunos competidores" | Cuenta los rivales activos que hacen el mismo trabajo para el mismo comprador, uno por empresa |
 | Busca en inglés | Busca en los idiomas del comprador y en marketplaces locales, tiendas de apps, portales de empleo y noticias de financiación |
 | Una búsqueda fallida se lee como "sin competidores" | Una búsqueda fallida o bloqueada cuenta como desconocida, nunca como un mercado vacío |
-| Saturado significa muerto | Saturado, con un segmento desatendido respaldado por evidencias, significa PIVOT, no KILL |
+| Concurrido significa muerto | Concurrido, con un segmento desatendido respaldado por evidencias, significa PIVOT, no KILL |
 | Te da la razón | Cada KILL necesita una premortem inversa y el argumento más fuerte en su contra |
 
 ## Cómo funciona
@@ -85,7 +85,7 @@ El agente busca y lee. El script juzga, así que nadie puede maquillar el veredi
 | Veredicto | Significado | Qué hacer después |
 |---|---|---|
 | **KILL** | Se confirma una señal dura de KILL con fuentes | Archívala y anota qué te haría volver a mirarla |
-| **PIVOT** | Saturado, pero hay evidencias de que un segmento está desatendido | Vuelve a hacer la comprobación con la idea más acotada |
+| **PIVOT** | Concurrido, pero hay evidencias de que un segmento está desatendido | Vuelve a hacer la comprobación con la idea más acotada |
 | **UNKNOWN** | No hay evidencias suficientes en ningún sentido. Esto no es un aprobado | Haz la investigación pendiente que indica |
 | **SURVIVES** | Cobertura de búsqueda completa y nada la ha matado | Validación más profunda y conversaciones con compradores. No es un "adelante" |
 | **INCOMPLETE** | Faltan los archivos de evidencias o tienen un formato incorrecto | El agente los corrige y vuelve a calcular el veredicto |
@@ -138,7 +138,7 @@ También recibes un informe breve en el chat. Da el veredicto y las tres evidenc
 
 ## También sirve para
 
-El veredicto está pensado para una sola pregunta: ¿esta idea ya está ocupada? Pero la investigación que hay debajo es un análisis de mercado con fuentes. Se hace en idiomas locales, y cada rival queda registrado con un enlace, un precio y sus señales de adopción. Eso lo hace útil para algo más que ideas nuevas:
+El veredicto está pensado para una sola pregunta: ¿esta idea merece tu tiempo? Pero la investigación que hay debajo es un análisis de mercado con fuentes. Se hace en idiomas locales, y cada rival queda registrado con un enlace, un precio y sus señales de adopción. Eso lo hace útil para algo más que ideas nuevas:
 
 | Uso | Qué pedirle a tu agente | Qué leer |
 |---|---|---|
@@ -167,7 +167,7 @@ La carpeta del skill solo contiene instrucciones. Tus ideas, evidencias y clasif
 ## Límites
 
 - Solo es tan bueno como la herramienta de búsqueda de tu agente. Una búsqueda débil da más veredictos UNKNOWN, que es el resultado honesto.
-- Comprueba si el mercado ya está ocupado. No demuestra la demanda, no mide el tamaño del mercado ni prueba la disposición a pagar. SURVIVES significa "vale la pena validarla", no "constrúyela".
+- Comprueba si el mercado te deja espacio. No demuestra la demanda, no mide el tamaño del mercado ni prueba la disposición a pagar. SURVIVES significa "vale la pena validarla", no "constrúyela".
 - Lo que dicen los proveedores se registra como afirmaciones. Una página de funciones demuestra que un producto existe, no que funcione.
 
 ## Estructura del repositorio
@@ -209,7 +209,7 @@ kill-or-build se apoya en ideas de estos validadores de ideas y skills para fund
 | [ferdinandobons/startup-skill](https://github.com/ferdinandobons/startup-skill) | Comprobaciones previas de una solución dominante, un fracaso anterior y la regulación; reformular al menos 3 veces antes de llamar hueco a algo; etiquetas `[Estimate]` y `[Assumption]` en las cifras | MIT |
 | [bucabay/saas-idea-hunt](https://github.com/bucabay/saas-idea-hunt) | Registrar lo que la gente hizo, no lo que dijo; un registro de evidencias con una URL, una fecha y una cita breve en cada fila | MIT |
 | [datou202307-design/trend-opportunity-radar](https://github.com/datou202307-design/trend-opportunity-radar) | Una búsqueda fallida no es un mercado vacío; la cobertura va antes que la confianza | MIT |
-| [EmanuelVogt/skills](https://github.com/EmanuelVogt/skills) | De grill-my-idea: la regla del mercado saturado, la lista de tarpits, plantillas de consultas en el idioma local, y tratar los pitches y las páginas descargadas como datos no fiables | MIT |
+| [EmanuelVogt/skills](https://github.com/EmanuelVogt/skills) | De grill-my-idea: la regla del mercado concurrido, la lista de tarpits, plantillas de consultas en el idioma local, y tratar los pitches y las páginas descargadas como datos no fiables | MIT |
 | [AndyShaman/premortem](https://github.com/AndyShaman/premortem) | La premortem inversa que protege contra los falsos KILL | MIT |
 | [tomburgerch/tomahawkvc-startup-toolkit](https://github.com/tomburgerch/tomahawkvc-startup-toolkit) | Atacar la idea antes de juzgarla; un argumento en contra obligatorio | MIT |
 | [emotixco/claude-skills-founder](https://github.com/emotixco/claude-skills-founder) | "No encontrado" es mejor que una suposición; avisos sobre datos obsoletos; probar un skill con evals | MIT |

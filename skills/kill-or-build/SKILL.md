@@ -1,6 +1,6 @@
 ---
 name: kill-or-build
-description: Kill saturated business ideas fast; rank survivors.
+description: "Use when deciding whether a business or product idea is worth pursuing, checking if a market is saturated, or mapping competitors in a region. Searches in the buyer's languages, logs sourced evidence and computes KILL, PIVOT, UNKNOWN or SURVIVES with a script. Competitors alone never kill an idea; saturation or another hard blocker must be confirmed."
 version: 0.2.0
 author: kill-or-build contributors, Hermes Agent
 license: MIT
@@ -13,7 +13,7 @@ metadata:
 
 # kill-or-build
 
-Runs a fast, evidence-only kill check on business ideas in any market, then ranks every idea on one leaderboard. Its job is to say "no" early. Most ideas die here, and that is the point. A survivor is not a "go": it has earned deeper validation and real customer conversations.
+Runs a fast, evidence-only kill check on business ideas in any market, then ranks every idea on one leaderboard. Its job is to tell the user whether an idea is worth their time, and to say "no" early when it isn't. Having competitors is not a kill: an idea dies only when saturation or another hard blocker is confirmed, and a crowded market with an evidenced gap gets PIVOT. Most ideas still die here, and that is the point. A survivor is not a "go": it has earned deeper validation and real customer conversations.
 
 The verdict is computed by `scripts/kob.py` from the evidence you record. You never type a score or a verdict yourself.
 

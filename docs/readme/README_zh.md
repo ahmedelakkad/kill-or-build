@@ -5,10 +5,10 @@
 
 # kill-or-build
 
-**快速淘汰已经饱和的商业想法，给幸存者排名。**
+**你的商业想法值得你投入时间吗？动手做之前先弄清楚。**
 
-把一个或二十个想法交给你的 AI 智能体。它会用买家自己的语言查清谁已经在卖这个东西，<br />
-为每个竞争对手记录链接，然后由脚本而不是 AI 决定哪些想法出局。
+光有竞争对手不会让一个想法出局，市场饱和才会。你的 AI 智能体会用买家自己的语言摸清市场，<br />
+为每个竞争对手记录链接，然后由脚本而不是 AI 来决定：继续深挖、转向空白点，还是放弃。
 
 [![GitHub stars](https://img.shields.io/github/stars/ahmedelakkad/kill-or-build?style=flat-square&logo=github)](https://github.com/ahmedelakkad/kill-or-build/stargazers)
 [![Tests](https://img.shields.io/github/actions/workflow/status/ahmedelakkad/kill-or-build/tests.yml?branch=main&style=flat-square&label=tests)](https://github.com/ahmedelakkad/kill-or-build/actions/workflows/tests.yml)
@@ -22,7 +22,7 @@
 
 </div>
 
-kill-or-build 是一个智能体技能（agent skill），只凭证据检查一个商业想法是否已经有人在做。它像当地人一样搜索市场，并为每个竞争对手记录链接。然后由一个小小的 Python 脚本算出结论。大多数想法会在这一步被淘汰，这正是它的用意。少数幸存下来的想法会排到排行榜前列，值得你投入时间。
+kill-or-build 是一个智能体技能（agent skill），只凭证据告诉你一个商业想法是否值得你投入时间。有竞争对手并不足以淘汰一个想法。只有确认存在硬性障碍时，它才会被淘汰：市场已经饱和，买家已经在用的平台推出了同样的功能，一家公司独占了市场，它本质上是服务型生意，或者法规不允许。如果市场拥挤，但有证据表明存在未被满足的空白，结论就是 PIVOT。它像当地人一样搜索市场，并为每个竞争对手记录链接。然后由一个小小的 Python 脚本算出结论。大多数想法会在这一步被淘汰，这正是它的用意。少数幸存下来的想法会排到排行榜前列，值得你投入时间。
 
 它支持 Hermes Agent、Claude Code、Codex、OpenCode、Gemini CLI、Cursor、GitHub Copilot，以及任何能读取 `SKILL.md`、搜索网页并运行 Python 的智能体。
 
@@ -138,7 +138,7 @@ ideas-lab/
 
 ## 其他用途
 
-结论只回答一个问题：这个想法是不是已经有人做了？但它背后的调研是一份有来源的市场扫描。调研用当地语言进行，每个竞争对手都记录了链接、价格和采用迹象。所以它不只适用于新想法：
+结论只回答一个问题：这个想法值得你投入时间吗？但它背后的调研是一份有来源的市场扫描。调研用当地语言进行，每个竞争对手都记录了链接、价格和采用迹象。所以它不只适用于新想法：
 
 | 用途 | 对智能体说 | 看什么 |
 |---|---|---|
@@ -167,7 +167,7 @@ ideas-lab/
 ## 局限
 
 - 它的效果取决于你的智能体的搜索工具。搜索能力弱会得到更多 UNKNOWN 结论，这才是诚实的结果。
-- 它检查的是市场是否已被占据。它不证明需求存在，不估算市场规模，也不测试付费意愿。SURVIVES 的意思是“值得验证”，而不是“动手做吧”。
+- 它检查的是市场是否还有你的位置。它不证明需求存在，不估算市场规模，也不测试付费意愿。SURVIVES 的意思是“值得验证”，而不是“动手做吧”。
 - 厂商的说法只按说法记录。功能页面能证明产品存在，但不能证明它好用。
 
 ## 仓库结构

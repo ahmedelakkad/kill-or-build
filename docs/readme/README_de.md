@@ -5,10 +5,10 @@
 
 # kill-or-build
 
-**Geschäftsideen für gesättigte Märkte schnell aussortieren. Die Überlebenden ranken.**
+**Ist deine Geschäftsidee deine Zeit wert? Finde es heraus, bevor du sie baust.**
 
-Gib deinem KI-Agenten eine Idee oder zwanzig. Er prüft, wer sie schon verkauft, in der Sprache der Käufer,<br />
-hält jeden Konkurrenten mit Link fest und lässt ein Skript entscheiden, was stirbt, nicht die KI.
+Konkurrenz allein tötet keine Idee. Ein gesättigter Markt schon. Dein KI-Agent erfasst den Markt in der Sprache der Käufer,<br />
+hält jeden Konkurrenten mit Link fest, und ein Skript entscheidet, nicht die KI: tiefer graben, auf die Lücke umschwenken oder aufhören.
 
 [![GitHub-Sterne](https://img.shields.io/github/stars/ahmedelakkad/kill-or-build?style=flat-square&logo=github)](https://github.com/ahmedelakkad/kill-or-build/stargazers)
 [![Tests](https://img.shields.io/github/actions/workflow/status/ahmedelakkad/kill-or-build/tests.yml?branch=main&style=flat-square&label=tests)](https://github.com/ahmedelakkad/kill-or-build/actions/workflows/tests.yml)
@@ -22,7 +22,7 @@ hält jeden Konkurrenten mit Link fest und lässt ein Skript entscheiden, was st
 
 </div>
 
-kill-or-build ist ein Agent-Skill, der prüft, ob eine Geschäftsidee schon besetzt ist, und sich dabei nur auf Belege stützt. Er durchsucht den Markt so, wie es jemand vor Ort tun würde, und hält jeden Konkurrenten mit Link fest. Danach berechnet ein kleines Python-Skript das Urteil. Die meisten Ideen sterben hier, und genau darum geht es. Die wenigen, die überleben, landen oben auf einem Leaderboard und verdienen deine Zeit.
+kill-or-build ist ein Agent-Skill, der dir sagt, ob eine Geschäftsidee deine Zeit wert ist, und sich dabei nur auf Belege stützt. Konkurrenz allein reicht nicht, um eine Idee zu töten. Sie stirbt nur, wenn ein harter Blocker bestätigt ist: Der Markt ist gesättigt, eine Plattform, die der Käufer schon nutzt, bietet es selbst an, ein einzelner Anbieter beherrscht den Markt, es ist eigentlich ein Dienstleistungsgeschäft, oder Regulierung verhindert es. Ein überfüllter Markt mit einer belegten, unbedienten Lücke bekommt stattdessen PIVOT. Er durchsucht den Markt so, wie es jemand vor Ort tun würde, und hält jeden Konkurrenten mit Link fest. Danach berechnet ein kleines Python-Skript das Urteil. Die meisten Ideen sterben hier, und genau darum geht es. Die wenigen, die überleben, landen oben auf einem Leaderboard und verdienen deine Zeit.
 
 Es funktioniert mit Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot und jedem anderen Agenten, der eine `SKILL.md` lesen, im Web suchen und Python ausführen kann.
 
@@ -138,7 +138,7 @@ Außerdem bekommst du einen kurzen Bericht im Chat. Er nennt das Urteil und die 
 
 ## Auch nützlich für
 
-Das Urteil ist für eine einzige Frage gebaut: Ist diese Idee schon besetzt? Die Recherche dahinter ist aber ein Marktscan mit Quellen. Sie läuft in lokalen Sprachen, und jeder Konkurrent wird mit Link, Preis und Anzeichen von Verbreitung erfasst. Damit taugt sie für mehr als nur neue Ideen:
+Das Urteil ist für eine einzige Frage gebaut: Ist diese Idee deine Zeit wert? Die Recherche dahinter ist aber ein Marktscan mit Quellen. Sie läuft in lokalen Sprachen, und jeder Konkurrent wird mit Link, Preis und Anzeichen von Verbreitung erfasst. Damit taugt sie für mehr als nur neue Ideen:
 
 | Einsatz | Frag deinen Agenten | Was du lesen solltest |
 |---|---|---|
@@ -167,7 +167,7 @@ Der Skill-Ordner enthält nur Anweisungen. Deine Ideen, Belege und dein Leaderbo
 ## Grenzen
 
 - Es ist nur so gut wie das Suchtool deines Agenten. Schwache Suche führt zu mehr UNKNOWN-Urteilen, und das ist das ehrliche Ergebnis.
-- Es prüft, ob der Markt schon besetzt ist. Es beweist keine Nachfrage, schätzt keine Marktgröße und testet keine Zahlungsbereitschaft. SURVIVES heißt „lohnt sich zu validieren“, nicht „bau es“.
+- Es prüft, ob der Markt dir noch Platz lässt. Es beweist keine Nachfrage, schätzt keine Marktgröße und testet keine Zahlungsbereitschaft. SURVIVES heißt „lohnt sich zu validieren“, nicht „bau es“.
 - Herstellerangaben werden als Angaben erfasst. Eine Feature-Seite beweist, dass ein Produkt existiert, nicht dass es funktioniert.
 
 ## Aufbau des Repos

@@ -4,10 +4,10 @@
 
 # kill-or-build
 
-**Kill saturated business ideas fast. Rank the survivors.**
+**Is your business idea worth your time? Find out before you build it.**
 
-Give your AI agent one idea or twenty. It checks who already sells it, in the buyer's own language,<br />
-records every rival with a link, and lets a script, not the AI, decide what dies.
+Competitors alone don't kill an idea. A saturated market does. Your AI agent maps the market in the buyer's own language,<br />
+logs every rival with a link, and a script, not the AI, decides: dig deeper, pivot to the gap, or walk away.
 
 [![GitHub stars](https://img.shields.io/github/stars/ahmedelakkad/kill-or-build?style=flat-square&logo=github)](https://github.com/ahmedelakkad/kill-or-build/stargazers)
 [![Tests](https://img.shields.io/github/actions/workflow/status/ahmedelakkad/kill-or-build/tests.yml?branch=main&style=flat-square&label=tests)](https://github.com/ahmedelakkad/kill-or-build/actions/workflows/tests.yml)
@@ -21,7 +21,7 @@ records every rival with a link, and lets a script, not the AI, decide what dies
 
 </div>
 
-kill-or-build is an agent skill that checks whether a business idea is already taken, using evidence only. It searches the market the way a local would and records every rival with a link. Then a small Python script computes the verdict. Most ideas die here, and that's the point. The few that survive go to the top of a leaderboard and earn your time.
+kill-or-build is an agent skill that tells you whether a business idea is worth your time, using evidence only. Having competitors is not enough to kill an idea. It only dies when a hard blocker is confirmed: the market is saturated, a platform the buyer already uses ships it, one player owns it, it's really a services business, or regulation blocks it. A crowded market with an evidenced, unserved gap gets PIVOT instead. It searches the market the way a local would and records every rival with a link. Then a small Python script computes the verdict. Most ideas die here, and that's the point. The few that survive go to the top of a leaderboard and earn your time.
 
 It works with Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot and any other agent that can read a `SKILL.md`, search the web and run Python.
 
@@ -137,7 +137,7 @@ You also get a short report in chat. It gives the verdict and the three stronges
 
 ## Also useful for
 
-The verdict is built for one question: is this idea already taken? But the research underneath it is a sourced market scan. It's run in local languages, and every rival is logged with a link, a price and its signs of adoption. That makes it useful for more than new ideas:
+The verdict is built for one question: is this idea worth your time? But the research underneath it is a sourced market scan. It's run in local languages, and every rival is logged with a link, a price and its signs of adoption. That makes it useful for more than new ideas:
 
 | Use | Ask your agent | What to read |
 |---|---|---|
@@ -165,7 +165,7 @@ The skill folder only holds instructions. Your ideas, evidence and leaderboard l
 ## Limits
 
 - It is only as good as your agent's search tool. Weak search gives more UNKNOWN verdicts, which is the honest result.
-- It checks whether the market is already taken. It doesn't prove demand, size the market or test willingness to pay. SURVIVES means "worth validating", not "build it".
+- It checks whether the market leaves room for you. It doesn't prove demand, size the market or test willingness to pay. SURVIVES means "worth validating", not "build it".
 - Vendor claims are recorded as claims. A feature page proves a product exists, not that it works.
 
 ## Repository layout

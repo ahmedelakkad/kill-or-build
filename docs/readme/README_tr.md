@@ -5,10 +5,10 @@
 
 # kill-or-build
 
-**Doymuş pazarlara yönelik iş fikirlerini hızla eleyin. Hayatta kalanları sıralayın.**
+**İş fikriniz zamanınıza değer mi? Geliştirmeden önce öğrenin.**
 
-Yapay zeka ajanınıza bir fikir ya da yirmi fikir verin. Ajan, bunu kimin zaten sattığını alıcının kendi dilinde kontrol eder,<br />
-her rakibi bir bağlantıyla kaydeder ve neyin eleneceğine yapay zeka değil, bir betik karar verir.
+Rakiplerin olması tek başına bir fikri öldürmez. Doymuş bir pazar öldürür. Yapay zeka ajanınız pazarı alıcının kendi dilinde haritalar,<br />
+her rakibi bir bağlantıyla kaydeder ve kararı yapay zeka değil, bir betik verir: daha derine inin, boşluğa yönelin ya da vazgeçin.
 
 [![GitHub yıldızları](https://img.shields.io/github/stars/ahmedelakkad/kill-or-build?style=flat-square&logo=github)](https://github.com/ahmedelakkad/kill-or-build/stargazers)
 [![Testler](https://img.shields.io/github/actions/workflow/status/ahmedelakkad/kill-or-build/tests.yml?branch=main&style=flat-square&label=tests)](https://github.com/ahmedelakkad/kill-or-build/actions/workflows/tests.yml)
@@ -22,7 +22,7 @@ her rakibi bir bağlantıyla kaydeder ve neyin eleneceğine yapay zeka değil, b
 
 </div>
 
-kill-or-build, bir iş fikrinin zaten alınıp alınmadığını yalnızca kanıta dayanarak kontrol eden bir ajan becerisidir (skill). Pazarı yerel biri gibi arar ve her rakibi bir bağlantıyla kaydeder. Ardından kararı küçük bir Python betiği hesaplar. Çoğu fikir burada elenir ve amaç da budur. Hayatta kalan az sayıdaki fikir bir sıralama tablosunun en üstüne çıkar ve zamanınızı hak eder.
+kill-or-build, bir iş fikrinin zamanınıza değip değmediğini yalnızca kanıta dayanarak söyleyen bir ajan becerisidir (skill). Rakiplerin olması bir fikri elemek için yeterli değildir. Fikir yalnızca kesin bir engel doğrulandığında elenir: pazar doymuştur, alıcının zaten kullandığı bir platform bunu sunar, pazara tek bir oyuncu hâkimdir, iş aslında bir hizmet işidir ya da düzenlemeler buna engel olur. Kanıtlanmış ve karşılanmamış bir boşluğu olan kalabalık bir pazar ise bunun yerine PIVOT alır. Pazarı yerel biri gibi arar ve her rakibi bir bağlantıyla kaydeder. Ardından kararı küçük bir Python betiği hesaplar. Çoğu fikir burada elenir ve amaç da budur. Hayatta kalan az sayıdaki fikir bir sıralama tablosunun en üstüne çıkar ve zamanınızı hak eder.
 
 Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot ve bir `SKILL.md` dosyasını okuyabilen, web'de arama yapabilen ve Python çalıştırabilen diğer tüm ajanlarla çalışır.
 
@@ -138,7 +138,7 @@ Sohbette kısa bir rapor da alırsınız. Rapor kararı ve en güçlü üç kan�
 
 ## Şunlar için de faydalı
 
-Karar tek bir soru için tasarlandı: Bu fikir zaten alınmış mı? Ama altındaki araştırma, kaynakları belirtilmiş bir pazar taramasıdır. Yerel dillerde yapılır ve her rakip bir bağlantı, bir fiyat ve benimsenme işaretleriyle kaydedilir. Bu da onu yeni fikirlerin ötesinde de kullanışlı kılar:
+Karar tek bir soru için tasarlandı: Bu fikir zamanınıza değer mi? Ama altındaki araştırma, kaynakları belirtilmiş bir pazar taramasıdır. Yerel dillerde yapılır ve her rakip bir bağlantı, bir fiyat ve benimsenme işaretleriyle kaydedilir. Bu da onu yeni fikirlerin ötesinde de kullanışlı kılar:
 
 | Kullanım | Ajanınıza sorun | Neye bakmalı |
 |---|---|---|
@@ -167,7 +167,7 @@ Beceri klasörü yalnızca talimatları barındırır. Fikirleriniz, kanıtları
 ## Sınırlar
 
 - Ancak ajanınızın arama aracı kadar iyidir. Zayıf arama daha fazla UNKNOWN kararı verir ve dürüst sonuç da budur.
-- Pazarın zaten alınıp alınmadığını kontrol eder. Talebi kanıtlamaz, pazar büyüklüğünü ölçmez ve ödeme isteğini test etmez. SURVIVES "doğrulamaya değer" demektir, "geliştirin" değil.
+- Pazarın size yer bırakıp bırakmadığını kontrol eder. Talebi kanıtlamaz, pazar büyüklüğünü ölçmez ve ödeme isteğini test etmez. SURVIVES "doğrulamaya değer" demektir, "geliştirin" değil.
 - Satıcı iddiaları iddia olarak kaydedilir. Bir özellik sayfası bir ürünün var olduğunu kanıtlar, çalıştığını değil.
 
 ## Depo yapısı

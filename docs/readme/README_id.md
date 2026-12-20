@@ -5,10 +5,10 @@
 
 # kill-or-build
 
-**Singkirkan ide bisnis di pasar yang sudah jenuh dengan cepat. Beri peringkat pada ide yang bertahan.**
+**Apakah ide bisnis Anda layak mendapat waktu Anda? Cari tahu sebelum Anda membangunnya.**
 
-Berikan satu ide atau dua puluh ide ke agen AI Anda. Agen memeriksa siapa yang sudah menjualnya, dalam bahasa pembelinya sendiri,<br />
-mencatat setiap pesaing beserta tautannya, lalu membiarkan sebuah skrip, bukan AI, yang memutuskan ide mana yang gugur.
+Adanya pesaing saja tidak membuat sebuah ide gugur. Yang membuatnya gugur adalah pasar yang jenuh. Agen AI Anda memetakan pasar dalam bahasa pembelinya sendiri,<br />
+mencatat setiap pesaing beserta tautannya, lalu sebuah skrip, bukan AI, yang memutuskan: gali lebih dalam, beralih ke celah pasar, atau mundur.
 
 [![GitHub stars](https://img.shields.io/github/stars/ahmedelakkad/kill-or-build?style=flat-square&logo=github)](https://github.com/ahmedelakkad/kill-or-build/stargazers)
 [![Tests](https://img.shields.io/github/actions/workflow/status/ahmedelakkad/kill-or-build/tests.yml?branch=main&style=flat-square&label=tests)](https://github.com/ahmedelakkad/kill-or-build/actions/workflows/tests.yml)
@@ -22,7 +22,7 @@ mencatat setiap pesaing beserta tautannya, lalu membiarkan sebuah skrip, bukan A
 
 </div>
 
-kill-or-build adalah skill untuk agen AI yang memeriksa apakah sebuah ide bisnis sudah diambil orang lain, hanya berdasarkan bukti. Skill ini mencari di pasar seperti cara orang lokal mencari, dan mencatat setiap pesaing beserta tautannya. Setelah itu, sebuah skrip Python kecil menghitung putusannya. Sebagian besar ide gugur di sini, dan memang itu tujuannya. Segelintir ide yang bertahan naik ke puncak papan peringkat dan layak mendapat waktu Anda.
+kill-or-build adalah skill untuk agen AI yang memberi tahu Anda apakah sebuah ide bisnis layak mendapat waktu Anda, hanya berdasarkan bukti. Adanya pesaing saja tidak cukup untuk menggugurkan sebuah ide. Ide hanya gugur jika ada penghalang berat yang terkonfirmasi: pasarnya jenuh, platform yang sudah dipakai pembeli menyediakannya, satu pemain menguasainya, sebenarnya ini bisnis jasa, atau regulasi menghalanginya. Pasar yang ramai tetapi punya celah yang belum terlayani dan didukung bukti mendapat PIVOT sebagai gantinya. Skill ini mencari di pasar seperti cara orang lokal mencari, dan mencatat setiap pesaing beserta tautannya. Setelah itu, sebuah skrip Python kecil menghitung putusannya. Sebagian besar ide gugur di sini, dan memang itu tujuannya. Segelintir ide yang bertahan naik ke puncak papan peringkat dan layak mendapat waktu Anda.
 
 Skill ini bekerja dengan Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot, dan agen lain apa pun yang bisa membaca `SKILL.md`, mencari di web, dan menjalankan Python.
 
@@ -138,7 +138,7 @@ Anda juga mendapat laporan singkat di chat. Laporan itu memberi putusan dan tiga
 
 ## Juga berguna untuk
 
-Putusan dibuat untuk satu pertanyaan: apakah ide ini sudah diambil orang? Tetapi riset di baliknya adalah pemindaian pasar yang bersumber. Riset ini dijalankan dalam bahasa lokal, dan setiap pesaing dicatat dengan tautan, harga, dan tanda-tanda adopsinya. Karena itu, riset ini berguna untuk lebih dari sekadar ide baru:
+Putusan dibuat untuk satu pertanyaan: apakah ide ini layak mendapat waktu Anda? Tetapi riset di baliknya adalah pemindaian pasar yang bersumber. Riset ini dijalankan dalam bahasa lokal, dan setiap pesaing dicatat dengan tautan, harga, dan tanda-tanda adopsinya. Karena itu, riset ini berguna untuk lebih dari sekadar ide baru:
 
 | Penggunaan | Minta agen Anda | Yang perlu dibaca |
 |---|---|---|
@@ -167,7 +167,7 @@ Folder skill hanya berisi instruksi. Ide, bukti, dan papan peringkat Anda disimp
 ## Batasan
 
 - Kualitasnya hanya sebaik tool pencarian agen Anda. Pencarian yang lemah menghasilkan lebih banyak putusan UNKNOWN, dan itu hasil yang jujur.
-- Skill ini memeriksa apakah pasarnya sudah diambil. Skill ini tidak membuktikan permintaan, mengukur pasar, atau menguji kesediaan membayar. SURVIVES berarti "layak divalidasi", bukan "bangun sekarang".
+- Skill ini memeriksa apakah pasarnya masih menyisakan ruang untuk Anda. Skill ini tidak membuktikan permintaan, mengukur pasar, atau menguji kesediaan membayar. SURVIVES berarti "layak divalidasi", bukan "bangun sekarang".
 - Klaim vendor dicatat sebagai klaim. Halaman fitur membuktikan bahwa produknya ada, bukan bahwa produknya berfungsi.
 
 ## Struktur repositori
