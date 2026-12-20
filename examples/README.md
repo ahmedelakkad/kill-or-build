@@ -2,7 +2,7 @@
 
 Three real runs of kill-or-build, with every file the agent wrote. They were test runs to check the skill, not business advice, and the research is dated 2026-12-20. Markets move, so check the evidence again before you rely on any of it.
 
-Each agent got one line, "kill-or-build, just run it: <idea>", and no answers to the intake questions, so the buyer and scope are its best guesses (see each idea's Assumptions).
+Each agent got one line, `kill-or-build, just run it: <idea>`, and no answers to the intake questions, so the buyer and scope are its best guesses (see each idea's Assumptions).
 
 | Idea | Region and languages | Verdict | Why |
 |---|---|---|---|
