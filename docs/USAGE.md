@@ -94,6 +94,7 @@ When two rules collide, the stronger verdict wins, in this order: KILL > UNKNOWN
 - Prelaunch pages (waitlists, "coming soon") don't count.
 - You need at least `saturation_threshold` rivals (default 5), and at least `min_traction_rivals` of them (default 1) must show real adoption in `scale`, such as reviews, funding or customer counts. That proof has to come from someone other than the vendor: a customer count on the vendor's own site doesn't count, and neither does "0 ratings".
 - If rivals marked `same_buyer=unclear` could tip the count over the threshold, the verdict notes call it a close call. Settle those rivals before you trust it.
+- A rival you only saw in a search snippet (`(snippet)` in its claim) doesn't count until its page is opened. If those unopened rivals would reach the threshold, the verdict is UNKNOWN, not SURVIVES.
 
 Twenty landing pages with no customers give UNKNOWN, not KILL.
 
@@ -182,6 +183,8 @@ python3 $SKILL/scripts/kob.py board ./ideas-lab
 |---|---|
 | `init <workspace>` | Creates `ideas/`, `regions/` and a default `config.json`. Safe to run again |
 | `new <workspace> --title T [--regions a,b] [--buyer B] [--slug S]` | Creates an idea folder from the templates. `global` is always included |
+| `log-search <idea_dir> --region R --language L --layer X --query Q --tool T --status S [--results-kept N]` | Appends one row to `searches.csv` and assigns the next `S` id |
+| `log-evidence <idea_dir> --kind K --company C --url U [--same-buyer ...] [--scale ...]` | Appends one row to `evidence.csv`, assigns the next `E` id and fills `checked_on` |
 | `verdict <idea_dir> [--workspace W] [--check]` | Computes the verdict, writes `verdict.json`, sets `status:` in `idea.md` and prints a summary. Exits with code 2 on INCOMPLETE. With `--check` it only prints, so it's safe to run mid-research |
 | `board <workspace>` | Recomputes every idea and writes `LEADERBOARD.md` |
 

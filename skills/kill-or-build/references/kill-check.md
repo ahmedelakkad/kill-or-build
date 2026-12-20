@@ -94,6 +94,8 @@ A wedge is valid only if all of these hold:
   Citing only a competitor row does not count.
 - Incumbents can't close the gap by flipping a setting.
 
+Before writing "no wedge", search for one properly: at least 2 searches for complaints about the main rivals (review sites, app stores, forums), 1 search for demand from a specific segment (paid requests, job ads, tenders), and 1 segment you test with 3 rephrasings. A gap nobody asks for is not a wedge: record it under Adjacent opportunities instead.
+
 No wedge: leave `segment` empty and write one line in `why_unserved` explaining why every segment you tried is already served. It appears on the leaderboard. If no pivotable flag is confirmed (the idea survives), leave the whole wedge block empty.
 
 ## Reverse premortem and dissent (both required for KILL or PIVOT)

@@ -4,7 +4,7 @@ description: "Use when deciding whether a business or product idea is worth purs
 license: MIT
 compatibility: Needs a web search tool and Python 3.8+ (standard library only). Works on Linux, macOS and Windows.
 metadata:
-  version: "0.3.3"
+  version: "0.3.4"
   author: kill-or-build contributors
   tags: startups, idea-validation, market-research, competitor-analysis, market-gaps
 ---
@@ -86,7 +86,7 @@ Done when: every region on the idea resolves to a pack file.
 
 ### 4. Probe, then sweep
 1. Run one test query to confirm search works (skip this if discovery just ran). If it fails, stop and report that the check can't run. Don't guess.
-2. Run the query matrix in `references/kill-check.md`: every required layer for every region, in each of the pack's languages. Log every search and page fetch in `searches.csv`, failures included. Append each row as you go, not in one batch at the end, so a crash doesn't lose the log.
+2. Run the query matrix in `references/kill-check.md`: every required layer for every region, in each of the pack's languages. Log every search and page fetch in `searches.csv`, failures included. Append each row as you go, not in one batch at the end, so a crash doesn't lose the log. The easiest way is `kob.py log-search <idea_dir> --region mena --language ar --layer competitors --query "..." --tool web_search --status ok --results-kept 3` and `kob.py log-evidence <idea_dir> --kind direct --company ... --url ...`: they assign the id, fill `checked_on` and quote the CSV correctly.
 3. Record every relevant product, platform feature, failed startup, regulation, funding round and demand signal in `evidence.csv`. Fill in `company`, `same_buyer`, `stage` and `scale` carefully, because the script counts rivals from them.
 
 You may stop adding competitor queries early once saturation is obvious (see "Early exit" in `kill-check.md`). The required layers still have to run.
@@ -108,7 +108,7 @@ Done when: `premortem` and `dissent` are filled in for any idea with a confirmed
 ### 7. Compute and report
 Run the verdict only after `evidence.csv`, `searches.csv` and `check.json` are all fully written. Running it while files are still being written gives a misleading INCOMPLETE.
 
-Run `kob.py verdict <workspace>/ideas/<slug>`. If it says `INCOMPLETE` (exit code 2), fix the listed errors and run it again. Every other verdict exits 0, including UNKNOWN. It also writes the verdict into `idea.md` `status`. Read its `notes` too: they flag rivals with an unknown stage and kills decided before full coverage. Then run `kob.py board <workspace>` to rebuild `LEADERBOARD.md`.
+Run `kob.py verdict <workspace>/ideas/<slug>`. If it says `INCOMPLETE` (exit code 2), fix the listed errors and run it again. Every other verdict exits 0, including UNKNOWN. It also writes the verdict into `idea.md` `status`. Read its `notes` too: they flag rivals with an unknown stage, rivals seen only in snippets, adoption that only the vendor claims, close calls and kills decided before full coverage. Then run `kob.py board <workspace>` to rebuild `LEADERBOARD.md`. If several runs share the workspace at once, skip `board` and run it once when they have all finished.
 
 Reply with a short table using `templates/report.md`: idea, verdict, the 3 strongest pieces of evidence (named rivals with links and prices), the wedge or the no-wedge reason, and what would change the verdict.
 Done when: every idea has `verdict.json` and the leaderboard is rebuilt.

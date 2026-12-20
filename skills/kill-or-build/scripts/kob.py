@@ -239,13 +239,21 @@ def compute(idea_dir, ws=None, today=None):
         return r.get("company") or r.get("name", "")
 
     direct = {}
+    snippet_only = {}
     for row in evidence:
         if (row.get("kind") == "direct" and row.get("same_buyer") == "yes"
                 and row.get("stage", "unknown") not in ("prelaunch", "dead") and row.get("url", "").startswith("http")):
             key = norm(row.get("company")) or domain_of(row["url"])
+            if "(snippet)" in row.get("claim", "").lower():
+                snippet_only.setdefault(key, row)
+                continue
             prev = direct.get(key)
             if prev is None or (real_scale(row) and not real_scale(prev)):
                 direct[key] = row
+    snippet_only = {k: r for k, r in snippet_only.items() if k not in direct}
+    if snippet_only:
+        notes.append(f"{len(snippet_only)} rival(s) were only seen in search snippets and don't count until you open "
+                     f"their page: {', '.join(sorted(label(r) for r in snippet_only.values()))}")
     traction_ids = {}
     vendor_only = set()
     for row in evidence:
@@ -301,6 +309,10 @@ def compute(idea_dir, ws=None, today=None):
         flags["saturated"] = {"status": "unsupported", "evidence": rival_ids,
                               "note": f"{len(direct)} rivals but none with adoption evidence in 'scale'"}
         notes.append("saturation unsupported: rivals found but none shows adoption (reviews, customers, funding)")
+    elif len(direct) + len(snippet_only) >= thr:
+        flags["saturated"] = {"status": "unsupported", "evidence": rival_ids + [r["id"] for r in snippet_only.values()],
+                              "note": f"{len(direct)} confirmed rivals plus {len(snippet_only)} seen only in snippets "
+                                      f"(threshold {thr}). Open their pages to settle it"}
     else:
         if claimed:
             notes.append(f"saturated was set by hand but only {len(direct)} live same-buyer rivals are on file (threshold {thr})")
@@ -518,6 +530,33 @@ def cmd_board(a):
     print("\n".join(out))
 
 
+def next_id(rows, prefix):
+    nums = [int(m.group(1)) for r in rows for m in [re.fullmatch(prefix + r"(\d+)", r.get("id", ""))] if m]
+    return f"{prefix}{max(nums, default=0) + 1}"
+
+
+def cmd_log(a):
+    """Append one row to searches.csv or evidence.csv with the csv module (safe quoting, consistent line endings)."""
+    d = Path(a.idea_dir)
+    name, cols, prefix = (("searches.csv", SEARCH_COLS, "S") if a.cmd == "log-search"
+                          else ("evidence.csv", EVIDENCE_COLS, "E"))
+    p = d / name
+    if not p.exists():
+        print(json.dumps({"error": f"{p} not found; run `kob.py new` first"}))
+        return 1
+    row = {c: (getattr(a, c, None) or "") for c in cols}
+    if name == "evidence.csv" and not row["checked_on"]:
+        row["checked_on"] = local_today(load_config(d.resolve().parent.parent)).isoformat()
+    row["id"] = row["id"] or next_id(read_csv(p), prefix)
+    if row["id"] in {r.get("id") for r in read_csv(p)}:
+        print(json.dumps({"error": f"id {row['id']} already exists in {name}"}))
+        return 1
+    with p.open("a", encoding="utf-8", newline="") as f:
+        csv.writer(f).writerow([row[c] for c in cols])
+    print(json.dumps({"logged": row["id"], "file": name}))
+    return 0
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -530,6 +569,12 @@ def main(argv=None):
                    help="read-only: print the result without writing verdict.json or idea.md status")
     s.set_defaults(fn=cmd_verdict)
     s = sub.add_parser("board"); s.add_argument("workspace"); s.set_defaults(fn=cmd_board)
+    for cmd, cols in (("log-search", SEARCH_COLS), ("log-evidence", EVIDENCE_COLS)):
+        s = sub.add_parser(cmd, help="append one row; the id is assigned if omitted")
+        s.add_argument("idea_dir")
+        for c in cols:
+            s.add_argument("--" + c.replace("_", "-"), dest=c, default="")
+        s.set_defaults(fn=cmd_log)
     a = p.parse_args(argv)
     return a.fn(a) or 0
 

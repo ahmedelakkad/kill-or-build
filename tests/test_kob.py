@@ -198,6 +198,37 @@ class VerdictTests(Base):
         self.assertEqual(r["verdict"], "SURVIVES")
         self.assertTrue(any("close call" in n for n in r["notes"]))
 
+    def test_snippet_only_rivals_do_not_count(self):
+        d = self.idea()
+        rows = self.direct_rows(6)
+        for r in rows[2:]:
+            r["claim"] = "booking app for salons (snippet)"
+        self.add_evidence(d, rows)
+        self.cover_global(d)
+        self.set_check(d, premortem="p", dissent="d")
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["direct_same_buyer"], 2)
+        self.assertTrue(any("snippets" in n for n in r["notes"]))
+        # Unopened rivals that would reach the threshold mean "not proven yet", never SURVIVES.
+        self.assertEqual(r["verdict"], "UNKNOWN")
+        self.assertEqual(r["flags"]["saturated"]["status"], "unsupported")
+
+    def test_log_commands_append_rows_with_ids(self):
+        d = self.idea()
+        self.assertEqual(kob.main(["log-search", str(d), "--region", "global", "--language", "en",
+                                   "--layer", "competitors", "--query", 'say "hi", ok', "--status", "ok"]), 0)
+        self.assertEqual(kob.main(["log-search", str(d), "--region", "global", "--query", "q2"]), 0)
+        self.assertEqual(kob.main(["log-evidence", str(d), "--kind", "direct", "--company", "Acme",
+                                   "--url", "https://acme.example", "--same-buyer", "yes"]), 0)
+        s = kob.read_csv(d / "searches.csv")
+        self.assertEqual([r["id"] for r in s], ["S1", "S2"])
+        self.assertEqual(s[0]["query"], 'say "hi", ok')
+        e = kob.read_csv(d / "evidence.csv")
+        self.assertEqual(e[-1]["id"], "E1")
+        self.assertTrue(e[-1]["checked_on"])
+        self.assertEqual(e[-1]["same_buyer"], "yes")
+        self.assertEqual(kob.main(["log-search", str(d), "--id", "S1", "--query", "dup"]), 1)
+
     def test_wedge_turns_saturation_kill_into_pivot(self):
         d = self.idea()
         self.add_evidence(d, self.direct_rows(6) + [{"id": "W1", "kind": "demand", "name": "gap",
