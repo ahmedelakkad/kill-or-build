@@ -6,8 +6,8 @@
 
 **Is your business idea worth your time? Find out before you build it.**
 
-Competitors alone don't kill an idea. A saturated market does. Your AI agent maps the market in the buyer's own language,<br />
-logs every rival with a link, and a script, not the AI, decides: dig deeper, pivot to the gap, or walk away.
+Your AI agent researches the market like a local: every competitor with a link and a price, platforms that already do it,<br />
+rules that could block it, and the gaps nobody serves. Then a script, not the AI, makes the call: keep going, pivot to a gap, dig deeper, or walk away.
 
 [![GitHub stars](https://img.shields.io/github/stars/ahmedelakkad/kill-or-build?style=flat-square&logo=github)](https://github.com/ahmedelakkad/kill-or-build/stargazers)
 [![Tests](https://img.shields.io/github/actions/workflow/status/ahmedelakkad/kill-or-build/tests.yml?branch=main&style=flat-square&label=tests)](https://github.com/ahmedelakkad/kill-or-build/actions/workflows/tests.yml)
@@ -22,7 +22,11 @@ logs every rival with a link, and a script, not the AI, decides: dig deeper, piv
 
 </div>
 
-kill-or-build is an agent skill that tells you whether a business idea is worth your time, using evidence only. Having competitors is not enough to kill an idea. It only dies when a hard blocker is confirmed: the market is saturated, a platform the buyer already uses ships it, one player owns it, it's really a services business, or regulation blocks it. A crowded market with an evidenced, unserved gap gets PIVOT instead. It searches the market the way a local would and records every rival with a link. Then a small Python script computes the verdict. Most ideas die here, and that's the point. The few that survive go to the top of a leaderboard and earn your time.
+kill-or-build is an agent skill that does the market research before you commit to an idea. Your agent searches the way local buyers do, in their languages, and logs every competitor with a link, a price and signs of adoption. It checks whether a platform the buyer already uses has the feature, whether one player owns the market, whether rules block it, and where the unserved gaps are. Then a small Python script turns that evidence into a verdict, so the answer doesn't depend on the AI's mood. Every idea lands on one leaderboard, so you can compare several at once.
+
+Use it to vet a new idea, compare a list of ideas, map competitors for a product you already run, find a gap in a crowded market, or check a country before you expand into it. More uses are in "Also useful for" below.
+
+Ideas are only killed on hard evidence. Having competitors is not enough, and a crowded market with an evidenced gap gets PIVOT.
 
 It works with Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot and any other agent that can read a `SKILL.md`, search the web and run Python.
 
@@ -196,7 +200,7 @@ docs/USAGE.md               usage guide
 
 ## Status
 
-v0.3 does the kill check and the leaderboard. Next: a deep-validation stage covering demand evidence and willingness to pay. After that, a real-world test stage, with pass bars written before the test.
+v0.3 does the market check, the verdict and the leaderboard. Next: a deep-validation stage covering demand evidence and willingness to pay. After that, a real-world test stage, with pass bars written before the test.
 
 ## Credits
 

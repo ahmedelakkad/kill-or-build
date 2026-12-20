@@ -232,7 +232,7 @@ Required layers:
 ## FAQ
 
 **Why didn't it give my idea a score?**
-Scores invite arguing over the number. The question here is narrower: is this market already saturated for this buyer, in this region, or is there still room? That question has a checkable answer.
+Scores invite arguing over the number. The question here is narrower: is there still room for this idea, for this buyer, in this region? That question has a checkable answer.
 
 **Most of my ideas got KILL. Is it broken?**
 Probably not. Most obvious ideas are already being built by someone. Look at the evidence: if the rivals are real, live and selling to your buyer, the verdict is doing its job. If a rival is wrong (dead, different buyer, a waitlist), correct the row and run it again.

@@ -1,22 +1,23 @@
 ---
 name: kill-or-build
-description: "Use when deciding whether a business or product idea is worth pursuing, checking if a market is saturated, or mapping competitors in a region. Searches in the buyer's languages, logs sourced evidence and computes KILL, PIVOT, UNKNOWN or SURVIVES with a script. Competitors alone never kill an idea; saturation or another hard blocker must be confirmed."
+description: "Use when deciding whether a business or product idea is worth pursuing, comparing several ideas, mapping competitors for a product or region, or looking for an unserved gap before building. Researches the market in the buyer's languages, logs sourced evidence, computes KILL, PIVOT, UNKNOWN or SURVIVES with a script and ranks ideas on a leaderboard. Competitors alone never kill an idea."
 license: MIT
 compatibility: Needs a web search tool and Python 3.8+ (standard library only). Works on Linux, macOS and Windows.
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
   author: kill-or-build contributors
-  tags: startups, idea-validation, market-research, competitors, saturation
+  tags: startups, idea-validation, market-research, competitor-analysis, market-gaps
 ---
 
 # kill-or-build
 
-Runs a fast, evidence-only kill check on business ideas in any market, then ranks every idea on one leaderboard. Its job is to tell the user whether an idea is worth their time, and to say "no" early when it isn't. Having competitors is not a kill: an idea dies only when saturation or another hard blocker is confirmed, and a crowded market with an evidenced gap gets PIVOT. Most ideas still die here, and that is the point. A survivor is not a "go": it has earned deeper validation and real customer conversations.
+Does evidence-only market research on business ideas in any market, turns it into a verdict with a script, and ranks every idea on one leaderboard. Its job is to tell the user whether an idea is worth their time and where the room is, and to say "no" early when there isn't any. Having competitors is not a kill: an idea dies only when a hard blocker is confirmed, and a crowded market with an evidenced gap gets PIVOT. A survivor is not a "go": it has earned deeper validation and real customer conversations.
 
 The verdict is computed by `scripts/kob.py` from the evidence you record. You never type a score or a verdict yourself.
 
 ## When to Use
 - "Validate / kill-check / is anyone already doing this idea", "should I build X", "is this market saturated".
+- "Map the competitors for X in <region>", "is there a gap in this market", "compare these ideas".
 - The user dumps one or many ideas and wants to know which are worth their time.
 - "Show the idea leaderboard", "re-check stale ideas".
 
