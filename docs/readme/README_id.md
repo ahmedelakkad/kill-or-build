@@ -105,7 +105,7 @@ Agen yang mencari dan membaca. Skrip yang menilai, jadi putusannya tidak bisa di
 | **SURVIVES** | Cakupan pencarian lengkap dan tidak ada yang mematikannya | Validasi lebih dalam dan percakapan dengan pembeli. Ini bukan lampu hijau |
 | **INCOMPLETE** | File bukti hilang atau formatnya rusak | Agen memperbaikinya lalu menjalankan putusan lagi |
 
-Lihat tiga run nyata, lengkap dengan semua file yang ditulis agen, di [examples](../../examples/README.md): satu SURVIVES dan dua CROWDED.
+Lihat tiga run nyata, lengkap dengan semua file yang ditulis agen, di [examples](../../examples/README.md): ketiganya CROWDED, termasuk satu yang tadinya SURVIVES sampai v0.6.0 memeriksa pesaing globalnya dengan benar.
 
 ### Kill flag
 
@@ -220,7 +220,7 @@ docs/USAGE.md               panduan penggunaan
 
 ## Status
 
-**v0.5.1** ([catatan perubahan](../../CHANGELOG.md)) menjalankan pemeriksaan pasar dalam bahasa pembeli, putusan, dan papan peringkat. Setiap putusan mencantumkan pesaing yang dihitung beserta tautan, harga, dan bukti penggunaan. Pasar yang ramai mendapat CROWDED, bukan KILL, beserta uji berikutnya dan keunggulan founder opsional yang didukung bukti. Ia tidak pernah berasumsi tentang apa yang Anda punya, dan bertanya kepada Anda alih-alih membiarkan putusan UNKNOWN. Delapan paket wilayah: global, AS, Inggris dan UE, MENA, Amerika Latin, India, Asia Tenggara, dan Afrika. Bisa dipasang dengan `npx skills`, sebagai plugin Claude Code, atau sebagai ekstensi Gemini CLI. Berikutnya: tahap validasi mendalam yang mencakup bukti permintaan dan kesediaan membayar. Setelah itu, tahap uji di dunia nyata, dengan batas lulus yang ditulis sebelum uji.
+**v0.6.0** ([catatan perubahan](../../CHANGELOG.md)) menjalankan pemeriksaan pasar dalam bahasa pembeli, putusan, dan papan peringkat. Setiap putusan mencantumkan pesaing yang dihitung beserta tautan, harga, dan bukti penggunaan. Pasar yang ramai mendapat CROWDED, bukan KILL, beserta uji berikutnya dan keunggulan founder opsional yang didukung bukti. Ia menanyakan apa yang Anda punya untuk setiap ide, termasuk apakah Anda sudah menjangkau pembeli, dan menandai setiap uji berikutnya yang mengasumsikan hal itu. SURVIVES harus diraih: pesaing yang menjalankan tugas inti tetap dihitung meski tidak punya fitur tambahan Anda, dan alat global dihitung bila pembeli Anda bisa memakainya. Delapan paket wilayah: global, AS, Inggris dan UE, MENA, Amerika Latin, India, Asia Tenggara, dan Afrika. Bisa dipasang dengan `npx skills`, sebagai plugin Claude Code, atau sebagai ekstensi Gemini CLI. Berikutnya: tahap validasi mendalam yang mencakup bukti permintaan dan kesediaan membayar. Setelah itu, tahap uji di dunia nyata, dengan batas lulus yang ditulis sebelum uji.
 
 ## Kredit
 

@@ -105,7 +105,7 @@ El agente busca y lee. El script juzga, así que nadie puede maquillar el veredi
 | **SURVIVES** | Cobertura de búsqueda completa y nada la ha matado | Validación más profunda y conversaciones con compradores. No es un "adelante" |
 | **INCOMPLETE** | Faltan los archivos de evidencias o tienen un formato incorrecto | El agente los corrige y vuelve a calcular el veredicto |
 
-Mira tres ejecuciones reales, con todos los archivos que escribió el agente, en [examples](../../examples/README.md): un SURVIVES y dos CROWDED.
+Mira tres ejecuciones reales, con todos los archivos que escribió el agente, en [examples](../../examples/README.md): las tres son CROWDED, incluida una que era SURVIVES hasta que la v0.6.0 comprobó bien sus rivales globales.
 
 ### Señales de KILL
 
@@ -220,7 +220,7 @@ docs/USAGE.md               guía de uso
 
 ## Estado
 
-La **v0.5.1** ([cambios](../../CHANGELOG.md)) hace la comprobación del mercado en los idiomas del comprador, el veredicto y la clasificación. Cada veredicto lista los rivales contados con enlace, precio y adopción. Un mercado concurrido es CROWDED, no KILL, con una siguiente prueba y una ventaja opcional del fundador respaldada por evidencias. Nunca supone lo que tienes, y te pregunta en lugar de dejar un veredicto en UNKNOWN. Ocho paquetes de región: global, EE. UU., Reino Unido y UE, MENA, América Latina, India, el Sudeste Asiático y África. Se instala con `npx skills`, como plugin de Claude Code o como extensión de Gemini CLI. Lo siguiente: una fase de validación profunda que cubre la evidencia de demanda y la disposición a pagar. Después, una fase de prueba en el mundo real, con criterios de éxito escritos antes de la prueba.
+La **v0.6.0** ([cambios](../../CHANGELOG.md)) hace la comprobación del mercado en los idiomas del comprador, el veredicto y la clasificación. Cada veredicto lista los rivales contados con enlace, precio y adopción. Un mercado concurrido es CROWDED, no KILL, con una siguiente prueba y una ventaja opcional del fundador respaldada por evidencias. Te pregunta qué tienes para cada idea, incluido si ya llegas al comprador, y señala cualquier siguiente prueba que lo dé por hecho. Un SURVIVES hay que ganárselo: los rivales que hacen el trabajo principal cuentan aunque no tengan tu extra, y las herramientas globales cuentan cuando tus compradores pueden usarlas. Ocho paquetes de región: global, EE. UU., Reino Unido y UE, MENA, América Latina, India, el Sudeste Asiático y África. Se instala con `npx skills`, como plugin de Claude Code o como extensión de Gemini CLI. Lo siguiente: una fase de validación profunda que cubre la evidencia de demanda y la disposición a pagar. Después, una fase de prueba en el mundo real, con criterios de éxito escritos antes de la prueba.
 
 ## Créditos
 

@@ -105,7 +105,7 @@ L'agent cherche et lit. Le script juge, donc personne ne peut gonfler le verdict
 | **SURVIVES** | Couverture de recherche complète et rien ne l'a tuée | Validation plus poussée et échanges avec des acheteurs. Ce n'est pas un « go » |
 | **INCOMPLETE** | Les fichiers de preuves sont absents ou mal formés | L'agent les corrige et relance le verdict |
 
-Trois vrais passages, avec tous les fichiers écrits par l'agent, sont dans [examples](../../examples/README.md) : un SURVIVES et deux CROWDED.
+Trois vrais passages, avec tous les fichiers écrits par l'agent, sont dans [examples](../../examples/README.md) : tous les trois CROWDED, dont un qui était SURVIVES jusqu'à ce que la v0.6.0 vérifie correctement ses concurrents mondiaux.
 
 ### Signaux KILL
 
@@ -220,7 +220,7 @@ docs/USAGE.md               guide d'utilisation
 
 ## Statut
 
-La **v0.5.1** ([journal des modifications](../../CHANGELOG.md)) fait la vérification du marché dans les langues de l'acheteur, le verdict et le classement. Chaque verdict liste les concurrents comptés avec lien, prix et adoption. Un marché encombré donne CROWDED, pas KILL, avec un prochain test et un avantage du fondateur facultatif, preuves à l'appui. Il ne suppose jamais ce que vous avez, et il vous pose la question au lieu de laisser un verdict en UNKNOWN. Huit packs de région : global, États-Unis, Royaume-Uni et UE, MENA, Amérique latine, Inde, Asie du Sud-Est et Afrique. Il s'installe avec `npx skills`, comme plugin Claude Code ou comme extension Gemini CLI. Ensuite : une étape de validation approfondie, qui couvre les preuves de demande et la volonté de payer. Puis une étape de test en conditions réelles, avec des critères de réussite écrits avant le test.
+La **v0.6.0** ([journal des modifications](../../CHANGELOG.md)) fait la vérification du marché dans les langues de l'acheteur, le verdict et le classement. Chaque verdict liste les concurrents comptés avec lien, prix et adoption. Un marché encombré donne CROWDED, pas KILL, avec un prochain test et un avantage du fondateur facultatif, preuves à l'appui. Il vous demande ce que vous avez pour chaque idée, y compris si vous atteignez déjà l'acheteur, et signale tout prochain test qui le suppose. Un SURVIVES se mérite : les concurrents qui font le travail principal comptent même s'il leur manque votre petit plus, et les outils mondiaux comptent quand vos acheteurs peuvent les utiliser. Huit packs de région : global, États-Unis, Royaume-Uni et UE, MENA, Amérique latine, Inde, Asie du Sud-Est et Afrique. Il s'installe avec `npx skills`, comme plugin Claude Code ou comme extension Gemini CLI. Ensuite : une étape de validation approfondie, qui couvre les preuves de demande et la volonté de payer. Puis une étape de test en conditions réelles, avec des critères de réussite écrits avant le test.
 
 ## Crédits
 

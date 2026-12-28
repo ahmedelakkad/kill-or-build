@@ -105,7 +105,7 @@ Der Agent sucht und liest. Das Skript urteilt, deshalb lässt sich das Urteil ni
 | **SURVIVES** | Volle Suchabdeckung, und nichts hat die Idee gekillt | Tiefere Validierung und Gespräche mit Käufern. Es ist kein „Go“ |
 | **INCOMPLETE** | Die Beleg-Dateien fehlen oder sind fehlerhaft | Der Agent korrigiert sie und berechnet das Urteil erneut |
 
-Drei echte Durchläufe mit allen Dateien, die der Agent geschrieben hat, findest du unter [examples](../../examples/README.md): einmal SURVIVES und zweimal CROWDED.
+Drei echte Durchläufe mit allen Dateien, die der Agent geschrieben hat, findest du unter [examples](../../examples/README.md): alle drei CROWDED, darunter einer, der SURVIVES war, bis v0.6.0 seine globalen Konkurrenten richtig geprüft hat.
 
 ### Kill-Flags
 
@@ -220,7 +220,7 @@ docs/USAGE.md               Nutzungsanleitung
 
 ## Status
 
-**v0.5.1** ([Changelog](../../CHANGELOG.md)) macht die Marktprüfung in den Sprachen der Käufer, das Urteil und das Leaderboard. Jedes Urteil listet die gezählten Konkurrenten mit Link, Preis und Nutzung. Ein überfüllter Markt ist CROWDED, nicht KILL, mit einem nächsten Test und einem optionalen, belegten Gründervorteil. Es nimmt nie an, was du mitbringst, und fragt dich, statt ein Urteil auf UNKNOWN zu lassen. Acht Regionspakete: global, USA, Großbritannien und EU, MENA, Lateinamerika, Indien, Südostasien und Afrika. Installation per `npx skills`, als Claude-Code-Plugin oder als Gemini-CLI-Erweiterung. Als Nächstes: eine Phase zur tieferen Validierung mit Nachfragebelegen und Zahlungsbereitschaft. Danach eine Testphase in der echten Welt, mit Erfolgskriterien, die vor dem Test feststehen.
+**v0.6.0** ([Changelog](../../CHANGELOG.md)) macht die Marktprüfung in den Sprachen der Käufer, das Urteil und das Leaderboard. Jedes Urteil listet die gezählten Konkurrenten mit Link, Preis und Nutzung. Ein überfüllter Markt ist CROWDED, nicht KILL, mit einem nächsten Test und einem optionalen, belegten Gründervorteil. Es fragt für jede Idee, was du mitbringst, auch ob du die Käufer schon erreichst, und markiert jeden nächsten Test, der das voraussetzt. SURVIVES muss man sich verdienen: Konkurrenten, die die Kernaufgabe erledigen, zählen, auch wenn ihnen dein Extra fehlt, und globale Tools zählen, wenn deine Käufer sie nutzen können. Acht Regionspakete: global, USA, Großbritannien und EU, MENA, Lateinamerika, Indien, Südostasien und Afrika. Installation per `npx skills`, als Claude-Code-Plugin oder als Gemini-CLI-Erweiterung. Als Nächstes: eine Phase zur tieferen Validierung mit Nachfragebelegen und Zahlungsbereitschaft. Danach eine Testphase in der echten Welt, mit Erfolgskriterien, die vor dem Test feststehen.
 
 ## Danksagung
 

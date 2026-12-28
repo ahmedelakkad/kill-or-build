@@ -12,7 +12,7 @@
 
 **Founder resources:** {{what the user said they have, or "Unknown (not provided)". Never write what they lack unless they said so}}
 
-**Rests on the classification rule (SURVIVES only):** {{if the script's notes say so: the rule, and the live rivals that do part of the job, or -}}
+**Same-buyer rivals counted as not direct (SURVIVES only):** {{each entry in `check.json` `not_direct` with its reason, or -}}
 
 **Questions for you:** {{every item in `questions_for_user`, asked directly, or -}}
 

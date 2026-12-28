@@ -104,7 +104,7 @@ The agent does the searching and reading. The script does the judging, so the ve
 | **SURVIVES** | Full search coverage and nothing killed it | Deeper validation and buyer conversations. It is not a "go" |
 | **INCOMPLETE** | The evidence files are missing or malformed | The agent fixes them and runs the verdict again |
 
-See three real runs, with every file the agent wrote, in [examples](examples/README.md): one SURVIVES and two CROWDED.
+See three real runs, with every file the agent wrote, in [examples](examples/README.md): all three CROWDED, including one that was SURVIVES until v0.6.0 checked its global rivals properly.
 
 ### Kill flags
 
@@ -218,7 +218,7 @@ docs/USAGE.md               usage guide
 
 ## Status
 
-**v0.5.1** ([changelog](CHANGELOG.md)) does the market check in the buyer's languages, the verdict and the leaderboard. Each verdict lists the counted rivals with link, price and adoption. A crowded market is CROWDED, not KILL, with a next test and an optional evidenced founder edge. It never assumes what you have, and it asks you instead of leaving a verdict UNKNOWN. Eight region packs: global, US, UK and EU, MENA, Latin America, India, Southeast Asia and Africa. It installs with `npx skills`, as a Claude Code plugin or as a Gemini CLI extension. Next: a deep-validation stage covering demand evidence and willingness to pay. After that, a real-world test stage, with pass bars written before the test.
+**v0.6.0** ([changelog](CHANGELOG.md)) does the market check in the buyer's languages, the verdict and the leaderboard. Each verdict lists the counted rivals with link, price and adoption. A crowded market is CROWDED, not KILL, with a next test and an optional evidenced founder edge. It asks what you have for each idea, including whether you already reach the buyer, and flags any next test that assumes it. A survivor has to earn it: rivals that do the core job count even if they lack your extra, and global tools count when your buyers can use them. Eight region packs: global, US, UK and EU, MENA, Latin America, India, Southeast Asia and Africa. It installs with `npx skills`, as a Claude Code plugin or as a Gemini CLI extension. Next: a deep-validation stage covering demand evidence and willingness to pay. After that, a real-world test stage, with pass bars written before the test.
 
 ## Credits
 

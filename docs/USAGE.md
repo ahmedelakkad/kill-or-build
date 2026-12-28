@@ -33,7 +33,7 @@ Should I build a Spanish-language booking tool for dental clinics in Mexico?
 
 | Step | What the agent does | What you see |
 |---|---|---|
-| 1. Intake | Works out the buyer (who pays), the job, the regions, for combo ideas which part is the core, and what you or your company have for this idea. If any of these is unclear, it asks up to 5 questions in one message | Questions, or a one-line reading: "Checking: chasing unpaid invoices for UK freelancers in global, uk-eu" |
+| 1. Intake | Works out the buyer (who pays), the job, the regions, for combo ideas which part is the core, for physical products how people buy (one-off, subscription, rental), and what you or your company have for this idea, including whether you already reach this buyer. If any of these is unclear, it asks up to 5 questions in one message. A list of ideas gets one set of questions for the whole batch | Questions, or a one-line reading: "Checking: chasing unpaid invoices for UK freelancers in global, uk-eu" |
 | 2. Region packs | Loads `global` plus a pack for each region. For a region with no pack, it drafts one first | Nothing, or a note that a draft pack was created |
 | 3. Probe | Runs one test search. If search is broken, it stops and tells you instead of guessing | Nothing, unless search fails |
 | 4. Sweep | Runs the query matrix: every required layer, in every language of every region. It logs each search and records each relevant rival, platform feature, failure, regulation and funding round with its URL | Progress messages |
@@ -43,7 +43,7 @@ Should I build a Spanish-language booking tool for dental clinics in Mexico?
 
 **Answer the intake questions properly.** A wrong reading wastes the whole run. "AI agents" can mean chatbots, human support staff or sales reps, and each of those has a completely different set of competitors. If you don't care, say "just run it" and the agent goes with its best guesses for those. Either way, they get written under `## Assumptions` in `idea.md`.
 
-**It never guesses what you have.** Your skills, team, budget, customers, supply, audience, and whether you own or work with a company it finds, come only from you (in chat or `config.json`). If it doesn't know, it asks. If you skip the question, it writes `Unknown (not provided)` under `## Founder resources`, judges nothing that depends on it (no edge, no reach), marks the idea `founder resources unknown` on the leaderboard, and asks again in the report.
+**It never guesses what you have.** Your skills, team, budget, customers, supply, audience, licences, and whether you own or work with a company it finds, come only from you (in chat or `config.json`). A general profile in `config.json` doesn't answer "do you already sell to these buyers?" for a new idea, so it asks that per idea. If you skip the question, it writes `Unknown (not provided)` under `## Founder resources`, judges nothing that depends on it (no edge, no reach), marks the idea `founder resources unknown` on the leaderboard, and asks again in the report. It won't guess in the other direction either: "you'd need a network you don't have" is a guess too, and the verdict notes flag a next test or dissent that leans on your network, or says you lack something, when you never said so.
 
 **Your resources matter most in a crowded market.** If you have proof (existing customers, orders, supply, an audience, a partner), it gets logged as an `edge` evidence row. An evidenced edge ranks the idea higher and shapes the next test. It never changes the verdict label, and "cheaper" or "uses AI" doesn't count.
 
@@ -98,11 +98,13 @@ Rivals prove people pay for the job. They don't prove there's no room left. Seve
 
 `saturated` is never typed by the agent. The script counts it from `evidence.csv`:
 
-- Only rows with `kind=direct`, `same_buyer=yes` and `stage=live` count.
+- Only rows with `kind=direct`, `same_buyer=yes` and `stage=live` count. Live means people can buy it now and the business shows activity in the last 12 months; a shop that went quiet a year ago is `dead`.
+- A global tool counts as `same_buyer=yes` when buyers in your region can buy and use it today and nothing in it only works elsewhere, even if it doesn't market to your region.
 - Each company counts once, so one vendor on three marketplaces is one rival.
-- Prelaunch pages (waitlists, "coming soon") don't count.
-- You need at least `saturation_threshold` rivals (default 5), and at least `min_traction_rivals` of them (default 1) must show real adoption in `scale`, such as reviews, funding or customer counts. That proof has to come from someone other than the vendor: a customer count on the vendor's own site doesn't count, and neither does "0 ratings".
-- If rivals marked `same_buyer=unclear` could tip the count over the threshold, the verdict notes call it a close call. Settle those rivals before you trust it.
+- Prelaunch pages (waitlists, "coming soon", invite-only betas) don't count.
+- You need at least `saturation_threshold` rivals (default 5), and at least `min_traction_rivals` of them (default 1) must show real adoption in `scale`, such as reviews, funding or customer counts. That proof has to come from someone other than the vendor: a customer count on the vendor's own site, a press release or reviews the vendor invited don't count, and neither does "0 ratings".
+- If rivals marked `same_buyer=unclear` could tip a SURVIVES over the threshold, the agent has to look each one up (supported countries, terms, shipping) before it can report. Each stays `unclear` only with the reason written down: `countries not stated`, or a `region gap` such as reports built for another country's regulator.
+- A rule like "a rival only counts if it does A and B" can't make an idea survive by definition. Rivals that sell the core job to the same buyer are direct, and the part they lack is your wedge. If enough of them were left out to reach the threshold, the agent has to say in `check.json` `not_direct` why each one isn't a direct rival.
 - A rival you only saw in a search snippet (`(snippet)` in its claim) doesn't count until its page is opened. If those unopened rivals would reach the threshold, the agent has to open their pages before it can report.
 
 Twenty landing pages with no customers don't make a market CROWDED. The agent has to look for real proof of customers first.
@@ -243,7 +245,7 @@ Required layers:
 - `same_buyer` is `yes`, `no` or `unclear`. `stage` is `live`, `prelaunch`, `dead` or `unknown`. An `unknown` stage counts as live, and the verdict notes list those rivals so you can check them.
 - `url` must be the real page, never a search engine redirect.
 
-**`check.json`** holds the ten flags (`status` + `evidence` ids + `note`), the `wedge` (segment, evidence, why_unserved), `classification_rule`, `premortem` and `dissent`. A wedge only counts if it cites a gap signal: a search marked `empty_verified`, a `demand` row, or a `review` row that quotes the specific complaint.
+**`check.json`** holds the ten flags (`status` + `evidence` ids + `note`), the `wedge` (segment, evidence, why_unserved), `classification_rule`, `not_direct` (why same-buyer rivals classed adjacent or indirect aren't direct, when the verdict depends on it), `open_questions` (including `"cause": "founder"` questions, which go to you but never block the verdict), `premortem` and `dissent`. A wedge only counts if it cites a gap signal: a search marked `empty_verified`, a `demand` row, or a `review` row that quotes the specific complaint.
 
 **`verdict.json`** is the script's output. Don't edit it, because the next run overwrites it. Its `direct_rivals` list has one entry per counted rival: `name`, `url`, `price`, `scale`, `adoption_counts` (whether its adoption came from an independent source) and the `evidence_ids` used. Price and adoption are taken from any row for the same company when the rival's own row leaves them empty.
 

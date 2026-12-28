@@ -2,6 +2,34 @@
 
 Each version is tagged and listed on the [Releases page](https://github.com/ahmedelakkad/kill-or-build/releases). The version number lives in `skills/kill-or-build/SKILL.md`.
 
+## 0.6.0 (2026-12-29)
+
+Fewer guesses about you, and SURVIVES has to be earned. These changes came from reviewing past runs for things the skill missed, got wrong or assumed.
+
+**Never assume, in either direction**
+- Intake asks, for each idea, whether you already reach this buyer. A general profile in `config.json` no longer counts as the answer. A list of ideas or a screenshot gets one set of questions for the whole batch, instead of being treated as "just run it".
+- Intake also asks how people buy a physical product (one-off, subscription, rental), and who may hold a licence when that depends on nationality or residency.
+- Lines under `## Founder resources` that say `Unknown` or "not stated" put a founder question in `questions_for_user`, even when the rest of the profile is filled in.
+- Founder questions can go in `open_questions` with `"cause": "founder"`. They reach you and never block the verdict. Before, they were dropped.
+- New verdict notes when `next_test`, `dissent` or `premortem` lean on "your network", "the founder's clients" or "via <agency>/network" without saying the founder reaches this buyer, or claim the founder lacks something the user never said. Writing it as a condition ("if your network includes ...") is fine.
+- Next tests may not invent a budget, a price, a skill or a language.
+
+**SURVIVES has to be earned (stricter)**
+- A global tool is `same_buyer=yes` when buyers in the region can buy and use it today and nothing in it only works elsewhere. `unclear` now needs the reason in the claim: `countries not stated` or `region gap: <what>`.
+- When `unclear` rivals could push a SURVIVES over the threshold, the script returns INCOMPLETE until each is looked up.
+- A classification rule can't push out rivals that sell the core job to the same buyer: the part they lack is the wedge. If a SURVIVES would rest on such a rule, the script returns INCOMPLETE until the new `check.json` `not_direct` says why each same-buyer `adjacent` or `indirect` rival isn't direct.
+- The India drone example was re-checked: its two Odoo modules can be bought and run from India, so it moved from SURVIVES to CROWDED, with a next test.
+
+**Better evidence**
+- `stage=live` now needs activity in the last 12 months. A site that went quiet a year ago is `dead`. Beta and invite-only count as `prelaunch`.
+- Press releases, vendor-written review-site overviews, reviews the vendor invited and round-ups written by a rival are `vendor_claim`. `scale` has to be on the page in `url`.
+- Classify the whole company, apply the rule the same way to every rival, and never downgrade a rival because a fetch failed.
+- Platform features: check both sides of the job (the merchant can switch it on, and the region's buyers can use it), read the feature's verbs, and take "a clear majority" from one market-share source that covers the idea's own countries.
+- A platform's own "Limited" or "Unavailable" is an answer (`not_found`, partial), not `not_public`. One question per open question.
+- `precedent_failure` needs a venture that died or pivoted. `unreachable_buyer` is confirmed only after the user was asked.
+- New guidance for physical and consumer goods: marketplaces as rivals, the origin country's export and foreign-investor rules, the destination's import rules, landed-cost evidence rows, and never swapping the founder's stated model to clear a regulatory flag.
+- Before calling a segment unserved, search that segment's own incumbents in the local language and with the buyer's own words.
+
 ## 0.5.1 (2026-12-20)
 
 UNKNOWN has to be earned, and the skill asks you instead of guessing.

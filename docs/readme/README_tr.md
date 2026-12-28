@@ -105,7 +105,7 @@ Arama ve okuma işini ajan yapar. Yargılama işini betik yapar, bu yüzden kara
 | **SURVIVES** | Arama kapsamı tam ve hiçbir şey fikri öldürmedi | Daha derin doğrulama ve alıcılarla görüşmeler. Bu bir "başla" işareti değildir |
 | **INCOMPLETE** | Kanıt dosyaları eksik ya da hatalı | Ajan bunları düzeltir ve kararı yeniden çalıştırır |
 
-Ajanın yazdığı tüm dosyalarla birlikte üç gerçek çalıştırmayı [examples](../../examples/README.md) içinde görebilirsiniz: bir SURVIVES ve iki CROWDED.
+Ajanın yazdığı tüm dosyalarla birlikte üç gerçek çalıştırmayı [examples](../../examples/README.md) içinde görebilirsiniz: üçü de CROWDED; bunlardan biri, v0.6.0 küresel rakiplerini düzgünce kontrol edene kadar SURVIVES idi.
 
 ### Kill bayrakları
 
@@ -220,7 +220,7 @@ docs/USAGE.md               kullanım kılavuzu
 
 ## Durum
 
-**v0.5.1** ([değişiklik günlüğü](../../CHANGELOG.md)), alıcının dillerinde pazar kontrolünü, kararı ve sıralama tablosunu yapar. Her karar, sayılan rakipleri bağlantı, fiyat ve kullanım kanıtıyla listeler. Kalabalık bir pazar KILL değil, CROWDED alır ve yanında bir sonraki test ile isteğe bağlı, kanıtlı bir kurucu avantajı gelir. Neye sahip olduğunuzu asla varsaymaz ve bir kararı UNKNOWN bırakmak yerine size sorar. Sekiz bölge paketi: global, ABD, Birleşik Krallık ve AB, MENA, Latin Amerika, Hindistan, Güneydoğu Asya ve Afrika. `npx skills` ile, Claude Code eklentisi ya da Gemini CLI uzantısı olarak kurulur. Sırada, talep kanıtını ve ödeme isteğini kapsayan bir derin doğrulama aşaması var. Ardından, başarı ölçütleri testten önce yazılan gerçek dünya test aşaması gelecek.
+**v0.6.0** ([değişiklik günlüğü](../../CHANGELOG.md)), alıcının dillerinde pazar kontrolünü, kararı ve sıralama tablosunu yapar. Her karar, sayılan rakipleri bağlantı, fiyat ve kullanım kanıtıyla listeler. Kalabalık bir pazar KILL değil, CROWDED alır ve yanında bir sonraki test ile isteğe bağlı, kanıtlı bir kurucu avantajı gelir. Her fikir için, alıcıya zaten ulaşıp ulaşmadığınız da dahil olmak üzere neye sahip olduğunuzu sorar ve bunu varsayan her sonraki testi işaretler. SURVIVES hak edilerek alınır: temel işi yapan rakipler sizin ek özelliğiniz olmasa da sayılır, küresel araçlar da alıcılarınız kullanabiliyorsa sayılır. Sekiz bölge paketi: global, ABD, Birleşik Krallık ve AB, MENA, Latin Amerika, Hindistan, Güneydoğu Asya ve Afrika. `npx skills` ile, Claude Code eklentisi ya da Gemini CLI uzantısı olarak kurulur. Sırada, talep kanıtını ve ödeme isteğini kapsayan bir derin doğrulama aşaması var. Ardından, başarı ölçütleri testten önce yazılan gerçek dünya test aşaması gelecek.
 
 ## Teşekkürler
 
