@@ -4,7 +4,7 @@ slug: india-spray-drone-operator-jobs
 regions: [india]
 languages: []
 buyer: Owner-operators and small agri-drone service providers (1-20 drones) in India who sell spraying per acre to farmers
-status: survives
+status: crowded
 created: 2026-12-20
 pivot_of:
 ---
@@ -37,7 +37,7 @@ Unknown (not provided)
 
 ## Notes
 - Region pack `india` did not ship; drafted via discovery and saved to `<workspace>/regions/india.md` (status: draft). Languages: en, hi.
-- Sensitivity: the verdict depends on classification. 4 India same-buyer direct rivals are counted (BhuMeet, MatruOS, Drocon DCB OS, GullySystem); threshold is 5. Leher's Drone Partner app says it manages "orders coming from multiple sources" (E14) and Tatya Mitra has a lead-to-payment "Business OS" (E15); counting either as direct would confirm saturation (BhuMeet carries the adoption evidence). Two Odoo modules (DevIntelle, FlowStack) are `unclear` because they show no India-specific currency, language, or customers.
+- Sensitivity: the verdict depends on classification. 4 India same-buyer direct rivals are counted (BhuMeet, MatruOS, Drocon DCB OS, GullySystem); threshold is 5. Leher's Drone Partner app says it manages "orders coming from multiple sources" (E14) and Tatya Mitra has a lead-to-payment "Business OS" (E15); counting either as direct would confirm saturation (BhuMeet carries the adoption evidence). Two Odoo modules (DevIntelle, FlowStack) were first left `unclear` because they show no India-specific currency, language, or customers. Re-checked 2026-12-29 under the v0.6.0 rule (a global tool the buyer can buy and run from the region is `yes`): DevIntelle is an India/USA-based vendor and both run on Odoo Online, Odoo.sh or on premise (E45, E46), so they count, and the verdict moved from SURVIVES to CROWDED. The three US tools stay `unclear` with the reason in the claim (E47-E49).
 - Global tools (SprayBooks, AcreConnect, AcreKit, AgriFlightLogs, DroneCommand, Hyper Spray Ops, DroneTrax, Recrops, PulveCast) are numerous but US/EU/LatAm-oriented (FAA Part 137, EPA numbers, USD), so they are `unclear` for India.
 - Search problems: the agent's in-memory search log was lost mid-run; S1-S79 were rebuilt from its tool transcript with the same queries and statuses. Fetch failures: gem.gov.in, indiamart.com, digitalsky.dgca.gov.in (failed); Indeed, Capterra India, SaaSworthy, Upwork, MCA, agriwelfare.gov.in, droneinternationalexpo.com (blocked); dronemissionops.com/agri and bhumeet.in blog (extract failed).
 

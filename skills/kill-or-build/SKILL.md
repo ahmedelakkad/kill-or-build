@@ -77,7 +77,7 @@ Record buyer, job, regions and core under `## Assumptions` in `idea.md`, and fou
 Then run `kob.py new <workspace> --title "..." --regions <codes> --buyer "..."` and **edit** (patch, don't rewrite) the created `idea.md`:
 - Paste the user's words verbatim.
 - Write the one-sentence version.
-- Fill in the assumptions. Include any classification rule the intake set, for example "a rival is direct only if it does both halves of the job". Copy that rule into `check.json` `classification_rule` so a reviewer can audit it. A narrow rule can make an idea survive by definition, so still log the live rivals that do the core job alone (as `adjacent` or `indirect`, same buyer). If SURVIVES rests on the rule, the script says so in its notes and the report must too.
+- Fill in the assumptions. Include any classification rule the intake set, for example "a rival is direct only if it does both halves of the job". Copy that rule into `check.json` `classification_rule` so a reviewer can audit it. A rule can't push out rivals that sell the core job to this buyer: they are direct, and the part they lack is your wedge. Log every live rival that does the core job alone. If the idea would survive only because of the rule (as many such rivals as the saturation threshold, classed `adjacent` or `indirect`), the script won't finish until `check.json` `not_direct` says why each one isn't direct, for example `{"Acme Kits": "sells to schools, not parents"}`.
 
 The `global` region is always added by the script. List only the extra regions in `--regions`.
 

@@ -73,7 +73,7 @@ class Base(unittest.TestCase):
             self.add_searches(d, region, lang, "competitor", n=3, prefix="X")
 
     def set_check(self, d, flags=None, wedge=None, premortem="", dissent="", keep_unknown=(), next_test="",
-                  edge=None, open_questions=None):
+                  edge=None, open_questions=None, not_direct=None):
         c = json.loads((d / "check.json").read_text())
         for k in c["flags"]:
             if k not in keep_unknown:
@@ -84,6 +84,8 @@ class Base(unittest.TestCase):
             c["wedge"] = wedge
         if edge:
             c["edge"] = edge
+        if not_direct is not None:
+            c["not_direct"] = not_direct
         c["premortem"] = premortem
         c["dissent"] = dissent
         c["next_test"] = next_test
@@ -322,8 +324,8 @@ class VerdictTests(Base):
         self.assertEqual(r["verdict"], "CROWDED")
         self.assertTrue(any("next_test leans on" in n and "your regional network" in n for n in r["notes"]),
                         r["notes"])
-        self.set_check(d, next_test="10 calls with merchants (via XPV/network); build if 4 agree.")
-        self.assertTrue(any("via XPV/network" in n for n in kob.compute(d, self.ws)["notes"]))
+        self.set_check(d, next_test="10 calls with merchants (via Acme/network); build if 4 agree.")
+        self.assertTrue(any("via Acme/network" in n for n in kob.compute(d, self.ws)["notes"]))
         # Written as a condition, it's fine.
         self.set_check(d, next_test="If your network includes these firms, call 15 of them; if not, cold-call 15.")
         self.assertFalse(any("leans on" in n for n in kob.compute(d, self.ws)["notes"]))
@@ -355,7 +357,7 @@ class VerdictTests(Base):
         self.assertEqual(len(r["questions_for_user"]), 1)
         self.assertTrue(any("dissent says the founder lacks" in n for n in r["notes"]), r["notes"])
 
-    def test_survives_resting_on_a_narrow_rule_is_noted(self):
+    def test_survives_resting_on_a_narrow_rule_needs_each_rival_explained(self):
         """Audit: 'direct only if it does A and B' left 0 direct rivals while many sold A to the same buyer."""
         d = self.idea()
         near = [{"id": f"A{i}", "kind": "adjacent" if i % 2 else "indirect", "company": f"Near {i}",
@@ -364,8 +366,34 @@ class VerdictTests(Base):
         self.cover_global(d)
         self.set_check(d)
         r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "INCOMPLETE")
+        self.assertTrue(any("rests on the classification rule: 5 live" in e and "Near 4" in e for e in r["errors"]),
+                        r["errors"])
+        # Explaining each one (by company or evidence id) keeps SURVIVES, with a note for the report.
+        why = {f"Near {i}": "bookkeeping only, no payroll" for i in range(4)}
+        why["A4"] = "agency that does it by hand"
+        self.set_check(d, not_direct=why)
+        r = kob.compute(d, self.ws)
         self.assertEqual(r["verdict"], "SURVIVES")
-        self.assertTrue(any("depends on the classification rule: 5 live" in n for n in r["notes"]), r["notes"])
+        self.assertTrue(any("explained as not direct" in n for n in r["notes"]))
+
+    def test_close_call_with_unclear_rivals_must_be_settled(self):
+        """Audit: 12 global rivals stayed same_buyer=unclear because they don't market to the region."""
+        d = self.idea()
+        unclear = [{"id": f"U{i}", "kind": "direct", "company": f"Global {i}", "url": f"https://global{i}.com",
+                    "same_buyer": "unclear"} for i in range(3)]
+        self.add_evidence(d, self.direct_rows(2) + unclear)
+        self.cover_global(d)
+        self.set_check(d)
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "INCOMPLETE")
+        self.assertTrue(any("same_buyer=unclear" in e and "Global 2" in e for e in r["errors"]), r["errors"])
+        # Looked it up and the page doesn't say: SURVIVES stands, with the close-call note.
+        self.add_evidence(d, [dict(u, id=f"V{i}", claim="Agent wallets API; countries not stated")
+                              for i, u in enumerate(unclear)])
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "SURVIVES")
+        self.assertTrue(any("close call" in n for n in r["notes"]))
 
     def test_dead_or_other_buyer_neighbours_dont_trigger_the_rule_note(self):
         d = self.idea()
@@ -400,7 +428,8 @@ class VerdictTests(Base):
         rows.append({"id": "E9", "kind": "direct", "company": "Rival 0", "name": "Rival 0 on Salla",
                      "url": "https://apps.salla.sa/app/1", "scale": "3 reviews"})
         rows.append({"id": "E10", "kind": "direct", "company": "Other", "name": "Other",
-                     "url": "https://apps.salla.sa/app/2", "same_buyer": "unclear"})
+                     "url": "https://apps.salla.sa/app/2", "same_buyer": "unclear",
+                     "claim": "Salla app; countries not stated"})
         self.add_evidence(d, rows)
         self.cover_global(d)
         self.set_check(d)
@@ -477,11 +506,13 @@ class VerdictTests(Base):
         for s in ("0.5M users", "136 reviews", "$8M Series A", "10,000+ businesses"):
             self.assertTrue(kob.real_scale({"scale": s}), s)
 
-    def test_close_call_note_when_unclear_rivals_could_flip_it(self):
+    def test_close_call_note_once_unclear_rivals_are_looked_up(self):
         d = self.idea()
         rows = self.direct_rows(4)
         rows += [{"id": f"U{i}", "kind": "direct", "company": f"Maybe {i}", "name": f"Maybe {i}",
-                  "url": f"https://maybe{i}.com", "same_buyer": "unclear"} for i in range(2)]
+                  "url": f"https://maybe{i}.com", "same_buyer": "unclear",
+                  "claim": "Region gap: reports only for another country's regulator" if i else "Countries not stated"}
+                 for i in range(2)]
         self.add_evidence(d, rows)
         self.cover_global(d)
         self.set_check(d, premortem="p", dissent="d")

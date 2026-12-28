@@ -5,20 +5,22 @@
     "global",
     "india"
   ],
-  "verdict": "SURVIVES",
+  "verdict": "CROWDED",
   "confirmed_kill_flags": [],
-  "crowded": false,
-  "market_shape": "",
+  "crowded": true,
+  "market_shape": "fragmented",
   "unsupported_kill_flags": [],
   "unknown_kill_flags": [],
   "warnings": [],
-  "direct_same_buyer": 4,
+  "direct_same_buyer": 6,
   "direct_with_traction": 1,
   "direct_names": [
     "BhuMeet",
     "MatruOS",
     "Drocon Bharat",
-    "GullySystem"
+    "GullySystem",
+    "DevIntelle",
+    "FlowStack apps"
   ],
   "direct_rivals": [
     {
@@ -60,6 +62,26 @@
       "evidence_ids": [
         "E8"
       ]
+    },
+    {
+      "name": "DevIntelle",
+      "url": "https://apps.odoo.com/apps/modules/20.0/dev_drone_spraying_management",
+      "price": "$90.00 one-time (Odoo module)",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E45"
+      ]
+    },
+    {
+      "name": "FlowStack apps",
+      "url": "https://apps.odoo.com/apps/modules/20.0/agri_drone_spraying",
+      "price": "$199.00 one-time (Odoo module)",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E46"
+      ]
     }
   ],
   "prelaunch_rivals": [
@@ -93,7 +115,7 @@
     "S56"
   ],
   "wedge": "",
-  "no_wedge_reason": "Not needed for the verdict: only 4 live India same-buyer direct rivals (below threshold 5). Candidate segment noted in idea.md: operators doing state-subsidised spraying (Bihar DBT, Haryana Drone Didi) that need per-farmer subsidy-claim records; S120/S122 found no software for it, but no paid request for such software was found.",
+  "no_wedge_reason": "Crowded on the core job: 6 live same-buyer rivals after the 2026-12-29 re-check (the two Odoo modules, E45/E46, can be bought and run from India). Candidate segment noted in idea.md: operators doing state-subsidised spraying (Bihar DBT, Haryana Drone Didi) that need per-farmer subsidy-claim records; S120/S122 found no software for it, but no paid request for such software was found, so it is not an evidenced wedge yet.",
   "founder_resources": "unknown",
   "open_questions": [],
   "questions_for_user": [
@@ -101,14 +123,13 @@
   ],
   "todo": [],
   "edge": "",
-  "next_test": "",
-  "classification_rule": "Direct only if an Indian spray-drone operator can buy/use it to manage their OWN farmer bookings/job orders AND per-acre billing or spray records. Lead-supply marketplaces and OEM/aggregator networks whose operator apps only manage jobs the network sends (Leher, Tatya, AgriWings, Salam Kisan, Sky Spray, Spradel, kisan.ag) are adjacent; flight-planning/compliance tools without farmer booking (Drone DSMS, DJI SmartFarm) are adjacent/platform; global tools with US/EU-only signals (FAA Part 137, EPA numbers, USD) are same_buyer=unclear.",
-  "checked_on": "2026-12-20",
+  "next_test": "15 calls with Indian spray-drone operators (1-20 drones) who have tried BhuMeet, MatruOS, Drocon or an Odoo module, found through OEM dealer lists or Namo Drone Didi federations. Build only if 5+ name the same step those tools leave on paper or WhatsApp (for example subsidy-claim records) and 3+ say they would pay for it monthly.",
+  "classification_rule": "Direct only if an Indian spray-drone operator can buy/use it to manage their OWN farmer bookings/job orders AND per-acre billing or spray records. Lead-supply marketplaces and OEM/aggregator networks whose operator apps only manage jobs the network sends (Leher, Tatya, AgriWings, Salam Kisan, Sky Spray, Spradel, kisan.ag) are adjacent; flight-planning/compliance tools without farmer booking (Drone DSMS, DJI SmartFarm) are adjacent/platform; global tools are same_buyer=yes when an Indian operator can buy and run them with nothing tied to another country's rules (the two Odoo modules, E45/E46), and unclear with the reason in the claim otherwise (FAA Part 137 tools E48/E49; SprayBooks E47 states no countries).",
+  "checked_on": "2026-12-29",
   "stale": false,
   "errors": [],
   "notes": [
     "region pack 'india' is an unverified draft",
-    "close call: 4 same-buyer rivals (threshold 5) plus 5 with same_buyer=unclear. Settling those could flip the verdict",
     "founder resources unknown: no edge, reach or capability was judged. Ask the user before acting on this verdict; the next test should start by confirming what they have"
   ],
   "flags": {
@@ -123,14 +144,16 @@
       "note": "Partial overlaps only: DJI SmartFarm does plots/flight plans/operation summaries but no booking or billing, and DJI is not the majority platform for India's type-certified fleet (unverified share; no official India-majority source found); IoTechWorld Agrinet covers farmer booking only; Vyapar and WhatsApp Payments cover generic billing/collection only. No platform the buyer already pays for ships booking + spray log + per-acre billing."
     },
     "saturated": {
-      "status": "not_found",
+      "status": "confirmed",
       "evidence": [
         "E1",
         "E6",
         "E7",
-        "E8"
+        "E8",
+        "E45",
+        "E46"
       ],
-      "note": "4 live same-buyer rivals (threshold 5)"
+      "note": "6 live same-buyer rivals, 1 with adoption evidence (threshold 5)"
     },
     "dominant_incumbent": {
       "status": "not_found",

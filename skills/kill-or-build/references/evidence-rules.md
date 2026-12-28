@@ -31,11 +31,11 @@ Only things that exist and things people did:
 | `query_id` | The `searches.csv` id that found it, if any. |
 
 ### `same_buyer`
-- `yes`: sells this job to the idea's buyer **in the idea's regions**. A global tool counts as `yes` only if it visibly targets that region (local language UI, local pricing or currency, local integrations, local customers named), or if the idea's region is `global`.
-- `unclear`: a horizontal tool with a landing page for this buyer but no sign of serving the region, or you can't tell.
-- `no`: different buyer.
+- `yes`: sells this job to the idea's buyer **in the idea's regions**. A global tool counts as `yes` if it visibly targets that region (local language UI, local pricing or currency, local integrations, local customers named), if the idea's region is `global`, or if its own pages show buyers in the region can sign up, pay and use it today and nothing in it only works elsewhere.
+- `unclear`: you looked and can't tell. Write why in `claim`: `countries not stated` (its pages don't say where it's sold), or `region gap: <what>` when buyers here can sign up but part of the job only works elsewhere (another country's regulator reports, a payment method or language they can't use). A region gap is a wedge candidate: log it.
+- `no`: different buyer, or buyers in the region can't sign up, pay or receive it.
 - Same job and same buyer through a different channel (voice call vs WhatsApp) is still `direct` + `yes`. The buyer is paying for the job, not the channel. So a classification rule that makes a channel part of the job ("direct only if sold through clinics") is not allowed.
-- Before leaving a global tool `unclear`, open its supported-countries, terms or shipping page. If buyers in the idea's regions can't sign up, pay or receive it, it's `no`; say which page in `claim`. If the page doesn't say, keep `unclear` and write "countries not stated" in `claim`.
+- Before leaving a global tool `unclear`, open its supported-countries, terms, pricing or shipping page. When `unclear` rivals could push a SURVIVES over the threshold, the script refuses to finish until each one says `countries not stated` or `region gap:` in a claim, or is settled as `yes` or `no`.
 
 ### Classifying rivals
 - Classify the whole company, not the page you landed on: a training page from a firm whose shop sells the kits is still that firm's shop.

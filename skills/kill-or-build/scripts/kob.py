@@ -594,17 +594,43 @@ def compute(idea_dir, ws=None, today=None):
         verdict = "SURVIVES"
     if verdict == "SURVIVES":
         # A narrow classification rule ("direct only if it does A and B") can make an idea survive by definition.
+        # A rival that sells the core job to this buyer is direct; the add-on it lacks is the wedge.
         near = {}
         for r in evidence:
             key = norm(r.get("company")) or domain_of(r.get("url", ""))
             if (r.get("kind") in ("adjacent", "indirect") and r.get("same_buyer") == "yes"
                     and r.get("stage", "unknown") not in ("prelaunch", "dead") and key not in direct):
-                near.setdefault(key, label(r))
+                near.setdefault(key, []).append(r)
+        not_direct = check.get("not_direct") or {}
+        if not isinstance(not_direct, dict):
+            errors.append("check.json 'not_direct' must be an object: {\"<company or evidence id>\": \"why\"}")
+            not_direct = {}
+        explained = {norm(k): str(v).strip() for k, v in not_direct.items() if str(v).strip()}
         if len(near) >= thr:
-            notes.append(f"SURVIVES depends on the classification rule: {len(near)} live same-buyer rivals were classed "
-                         f"adjacent or indirect ({', '.join(sorted(near.values())[:6])}"
-                         f"{' +' + str(len(near) - 6) + ' more' if len(near) > 6 else ''}). Say so in the report, and "
-                         "check that buyers can't get this job from them by combining what they already sell")
+            missing = sorted(label(rows[0]) for key, rows in near.items()
+                             if key not in explained and not any(norm(r.get("id")) in explained for r in rows))
+            if missing:
+                verdict = "INCOMPLETE"
+                errors.append(f"SURVIVES rests on the classification rule: {len(near)} live same-buyer rivals were "
+                              "classed adjacent or indirect. A rival that sells the core job to this buyer is direct, "
+                              "even without your add-on (that add-on is your wedge). Reclassify those as direct, or "
+                              "say in check.json 'not_direct' why each of these isn't: " + ", ".join(missing))
+            else:
+                notes.append(f"SURVIVES with {len(near)} same-buyer rivals explained as not direct in 'not_direct'. "
+                             "Say so in the report")
+        # Rivals left same_buyer=unclear that could flip the count must be looked up, not left to marketing.
+        if verdict == "SURVIVES" and unclear and len(direct) + len(unclear) >= thr:
+            unsettled = sorted({label(r) for r in evidence
+                                if (norm(r.get("company")) or domain_of(r.get("url", ""))) in unclear
+                                and r.get("kind") == "direct"}
+                               - {label(r) for r in evidence
+                                  if re.search(r"not stated|region gap", r.get("claim") or "", re.I)})
+            if unsettled:
+                verdict = "INCOMPLETE"
+                errors.append("close call: same_buyer=unclear rivals could flip SURVIVES to CROWDED. Open each one's "
+                              "supported-countries, terms or shipping page and set same_buyer yes or no, or write "
+                              "'countries not stated' or 'region gap: <what buyers here can't use>' in its claim: "
+                              + ", ".join(unsettled))
     if verdict == "PIVOT" and crowded and not confirmed_kill and (not premortem or not dissent):
         verdict = "INCOMPLETE"
         errors.append("PIVOT: fill check.json 'premortem' (reverse premortem) and 'dissent'")

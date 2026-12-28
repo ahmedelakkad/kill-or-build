@@ -102,7 +102,7 @@ A wedge is valid only if all of these hold:
 
 Before writing "no wedge", search for one properly: at least 2 searches for complaints about the main rivals (review sites, app stores, forums), 1 search for demand from a specific segment (paid requests, job ads, tenders), and 1 segment you test with 3 rephrasings. A gap nobody asks for is not a wedge: record it under Adjacent opportunities instead.
 
-Before claiming a segment is unserved, search that segment's own incumbents too (the local billers, banks, wallets, marketplaces or system vendors it already uses) for the feature in the local language, and use the buyer's own words: the same person may be a "nanny", "helper", "maid" or "yaya". An incumbent shipping it, even as a vendor claim, means "incumbents can't flip a setting" doesn't hold.
+Before claiming a segment is unserved, search that segment's own incumbents too (the local billers, banks, wallets, marketplaces or system vendors it already uses) for the feature in the local language, and use the buyer's own words: the same person may be a "nanny", "babysitter", "au pair" or "childminder". An incumbent shipping it, even as a vendor claim, means "incumbents can't flip a setting" doesn't hold.
 
 ### Angles on an idea you already checked
 A narrower angle on an idea already in the workspace (a new buyer, channel or add-on found after a CROWDED verdict) is a pivot: set `pivot_of` in `idea.md`, and log the parent's direct rivals again as `adjacent` or `indirect` rows (same buyer) so the new verdict shows what still sells the core job.
@@ -123,7 +123,7 @@ A wedge is a segment nobody serves. An edge is a reason **this founder** wins in
 - "Landed cost of the 50 best-selling items (purchase + freight + duty) vs what buyers pay today; build only if ≥15% cheaper."
 - "Pre-sell 3 annual plans to the segment before writing code."
 
-If founder resources are Unknown, or they don't say the founder reaches this buyer, the test must work for anyone, or be conditional on what they turn out to have: "if your network includes customs brokers, start with 10 of them; if not, ...". A listed asset ("an agency", "a regional network") is not reach to a specific buyer. Don't invent a budget, a price, a skill or a language for the test ("a capped 1,000 ad test", "make the guides in Tagalog"): use what the user stated, or write it as a placeholder for them to fill ("an ad budget you choose"). Don't name a partner the evidence shows is building the same thing.
+If founder resources are Unknown, or they don't say the founder reaches this buyer, the test must work for anyone, or be conditional on what they turn out to have: "if your network includes customs brokers, start with 10 of them; if not, ...". A listed asset ("an agency", "a regional network") is not reach to a specific buyer. Don't invent a budget, a price, a skill or a language for the test ("a capped 1,000 ad test", "make the guides in Spanish"): use what the user stated, or write it as a placeholder for them to fill ("an ad budget you choose"). Don't name a partner the evidence shows is building the same thing.
 
 ## Physical and consumer goods
 The layer matrix above is written for software. For goods (an online shop, a subscription box, imported products), adapt it:
