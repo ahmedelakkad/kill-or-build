@@ -279,6 +279,80 @@ class VerdictTests(Base):
         self.assertEqual(len(r["questions_for_user"]), 1)
         self.assertIn("What do you or your company", r["questions_for_user"][0])
 
+    PARTIAL = ("From config.json: full-stack developer, an agency, a regional network.\n"
+               "- Reach to this buyer, budget, team for this idea: Unknown (not provided)")
+
+    def test_partly_known_founder_still_gets_asked_about_this_idea(self):
+        """Audit: a general profile filled the founder section, so nobody asked whether they reach the buyer."""
+        d = self.idea(founder=self.PARTIAL)
+        self.cover_global(d)
+        self.set_check(d, keep_unknown=("unreachable_buyer",))
+        r = kob.compute(d, self.ws)
+        self.assertEqual((r["verdict"], r["founder_resources"]), ("SURVIVES", "known"))
+        self.assertEqual(len(r["questions_for_user"]), 1)
+        self.assertIn("small UK accountancy firms", r["questions_for_user"][0])
+
+    def test_fully_stated_founder_gets_no_automatic_question(self):
+        d = self.idea(founder="User said in chat: 40 accountancy firms already buy our payroll add-on.")
+        self.cover_global(d)
+        self.set_check(d)
+        self.assertEqual(kob.compute(d, self.ws)["questions_for_user"], [])
+
+    def test_founder_open_question_reaches_the_user_and_never_blocks(self):
+        """Audit: founder questions in open_questions used to be dropped with a 'remove it' note."""
+        d = self.idea(founder=self.PARTIAL)
+        self.cover_global(d)
+        q = "Does your agency already work with UK accountancy firms, and how many?"
+        self.set_check(d, open_questions=[{"cause": "founder", "type": "ask_user", "question": q}])
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "SURVIVES")
+        self.assertEqual(r["questions_for_user"], [q])
+        self.assertFalse(any("remove it" in n for n in r["notes"]))
+        self.set_check(d, open_questions=[{"cause": "founder", "type": "ask_user", "question": q, "answer": "12"}])
+        self.assertEqual(kob.compute(d, self.ws)["verdict"], "INCOMPLETE")
+        self.set_check(d, open_questions=[{"cause": "founder:reach", "type": "not_public", "question": q}])
+        self.assertEqual(kob.compute(d, self.ws)["verdict"], "INCOMPLETE")
+
+    def test_next_test_leaning_on_unconfirmed_founder_reach_is_noted(self):
+        d = self.idea(founder=self.PARTIAL)
+        self.add_evidence(d, self.direct_rows(5))
+        self.cover_global(d)
+        self.set_check(d, next_test="Use your regional network to book 15 calls; build if 5 name the same gap.")
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "CROWDED")
+        self.assertTrue(any("next_test leans on" in n and "your regional network" in n for n in r["notes"]),
+                        r["notes"])
+        # Written as a condition, it's fine.
+        self.set_check(d, next_test="If your network includes these firms, call 15 of them; if not, cold-call 15.")
+        self.assertFalse(any("leans on" in n for n in kob.compute(d, self.ws)["notes"]))
+        # The same sentence is fine when the user said they reach this buyer.
+        self.set_founder(d, "User said in chat: our network includes about 30 of these firms.")
+        self.set_check(d, next_test="Use your regional network to book 15 calls; build if 5 name the same gap.")
+        self.assertFalse(any("leans on" in n for n in kob.compute(d, self.ws)["notes"]))
+
+    def test_survives_resting_on_a_narrow_rule_is_noted(self):
+        """Audit: 'direct only if it does A and B' left 0 direct rivals while many sold A to the same buyer."""
+        d = self.idea()
+        near = [{"id": f"A{i}", "kind": "adjacent" if i % 2 else "indirect", "company": f"Near {i}",
+                 "url": f"https://near{i}.com"} for i in range(5)]
+        self.add_evidence(d, self.direct_rows(1) + near)
+        self.cover_global(d)
+        self.set_check(d)
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "SURVIVES")
+        self.assertTrue(any("depends on the classification rule: 5 live" in n for n in r["notes"]), r["notes"])
+
+    def test_dead_or_other_buyer_neighbours_dont_trigger_the_rule_note(self):
+        d = self.idea()
+        near = [{"id": f"A{i}", "kind": "adjacent", "company": f"Near {i}", "url": f"https://near{i}.com",
+                 "stage": "dead" if i < 2 else "live", "same_buyer": "no" if i == 2 else "yes"} for i in range(6)]
+        self.add_evidence(d, near)
+        self.cover_global(d)
+        self.set_check(d)
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "SURVIVES")
+        self.assertFalse(any("classification rule" in n for n in r["notes"]))
+
     def test_weak_edge_is_noted(self):
         d = self.idea()
         self.add_evidence(d, self.direct_rows(5) + [{"id": "F1", "kind": "edge", "company": "Founder",

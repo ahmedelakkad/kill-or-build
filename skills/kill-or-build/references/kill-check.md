@@ -115,7 +115,15 @@ A wedge is a segment nobody serves. An edge is a reason **this founder** wins in
 - "Landed cost of the 50 best-selling items (purchase + freight + duty) vs what buyers pay today; build only if ≥15% cheaper."
 - "Pre-sell 3 annual plans to the segment before writing code."
 
-If founder resources are Unknown, the test must work for anyone, or be conditional on what they turn out to have.
+If founder resources are Unknown, or they don't say the founder reaches this buyer, the test must work for anyone, or be conditional on what they turn out to have: "if your network includes customs brokers, start with 10 of them; if not, ...". A listed asset ("an agency", "a regional network") is not reach to a specific buyer.
+
+## Physical and consumer goods
+The layer matrix above is written for software. For goods (an online shop, a subscription box, imported products), adapt it:
+- `marketplace` and `platform`: the big marketplaces and quick-commerce apps the buyer already shops on, searched by product. `platform_native` is usually `not_found`: a marketplace selling the same goods is a `direct` or `indirect` rival, depending on the purchase model the intake settled.
+- `workaround`: the DIY version (raw ingredients, a generic product plus a free guide, buying abroad and carrying it home).
+- `regulatory`: both the buyer region's import rules (product registration, labelling language, trade licence for selling goods, and who may hold that licence) and the supply country's export rules. Log both under the buyer's region. A licence the founder can avoid by buying from an already-licensed importer or exporter is a hurdle, not a `regulatory_blocker`.
+- `next_test`: usually a landed-cost and transit sheet (product + freight + duties + taxes, production-to-door days) against the local entry price, with a pass mark.
+- A gap that is empty for a structural reason (the product degrades in transit, the unit economics don't work) is not a wedge. Write the reason and its evidence ids in `why_unserved`.
 
 ## Open questions (the only way to UNKNOWN)
 `check.json` `open_questions` lists what blocks a verdict after research. Each entry:
@@ -126,6 +134,8 @@ If founder resources are Unknown, the test must work for anyone, or be condition
 - `answer`: leave empty. When the user answers, apply the answer and delete the entry.
 
 Snippet-only rivals, missing reviews and missing searches are never open questions: open the pages and run the searches.
+
+Questions about the founder (what they have, who they already reach, budget, team) never block a verdict, so they have no to-do cause. Add them with `"cause": "founder"`, `"type": "ask_user"` and the `question`. They appear in `questions_for_user` and the report must ask them.
 
 ## Reverse premortem and dissent (both required for KILL or PIVOT)
 - `premortem`: 3 strong reasons in past tense: "We skipped this idea. A year later someone else won with it. Why?" Then one line on why the verdict still stands, or change the evidence and run again.

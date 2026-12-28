@@ -37,6 +37,12 @@ PIVOTABLE = {"dominant_incumbent"}
 # Differentiation that does not count as an edge on its own.
 WEAK_EDGE = re.compile(r"\b(cheaper|lower price|better (ui|ux|design)|nicer|cleaner|easier|more features|all-in-one|"
                        r"uses ai|ai-powered|faster)\b", re.I)
+# A next test, dissent or premortem that leans on the founder's own channels. Fine when the user said
+# they reach this buyer; an assumption when it's unknown, unless the sentence is written as a condition.
+FOUNDER_REACH = re.compile(r"\b(?:your|founder'?s?|our)\s+(?:own\s+|existing\s+|personal\s+|informal\s+)?"
+                           r"(?:[\w+&/-]+\s+){0,2}?(?:network|contacts|connections|clients|customers|audience|"
+                           r"agency|partners?|list|community|followers|relationships)\b", re.I)
+CONDITIONAL = re.compile(r"\b(?:if|whether|unless|in case)\b", re.I)
 FLAG_STATUSES = {"confirmed", "not_found", "unknown"}
 OK_SEARCH = {"ok", "empty_verified"}
 SEARCH_STATUSES = OK_SEARCH | {"failed", "blocked"}
@@ -194,6 +200,9 @@ def compute(idea_dir, ws=None, today=None):
                       "(skills, team, budget, customers, supply, audience), or write 'Unknown (not provided)'. "
                       "Never infer it")
     founder_known = bool(founder_text) and not founder_text.lower().startswith("unknown")
+    # Partly known: a profile (config.json) plus lines the user never answered for this idea.
+    founder_gaps = [re.sub(r"^[\s>*-]+", "", ln).strip() for ln in founder_text.splitlines()
+                    if founder_known and re.search(r"\bunknown\b", ln, re.I)]
     regions = meta.get("regions") or cfg["default_regions"]
     if isinstance(regions, str):
         regions = [regions]
@@ -465,6 +474,16 @@ def compute(idea_dir, ws=None, today=None):
     if edge_claim and WEAK_EDGE.search(edge_claim):
         notes.append("edge sounds like weak differentiation (cheaper, nicer, uses AI, more features): "
                      "incumbents can copy it. Name what they can't copy")
+    # Leaning on the founder's channels when the user never said they reach this buyer is an assumption.
+    if not founder_known or founder_gaps:
+        for field in ("next_test", "dissent", "premortem"):
+            text = (check.get(field) or "").strip()
+            hits = [s.strip() for s in re.split(r"(?<=[.;!?])\s+|\n+", text)
+                    if FOUNDER_REACH.search(s) and not CONDITIONAL.search(s)]
+            if hits:
+                quote = FOUNDER_REACH.search(hits[0]).group(0)
+                notes.append(f"{field} leans on \"{quote}\", but '## Founder resources' doesn't say it reaches this "
+                             "buyer: write it as a condition (\"if your network includes ...; if not, ...\") or ask")
 
     # ---- open causes: what stands between this idea and a real verdict, in plain words.
     causes = {}
@@ -486,13 +505,23 @@ def compute(idea_dir, ws=None, today=None):
 
     # check.json open_questions: causes research could not settle. ask_user = only the user knows;
     # not_public = searched for and not findable (cite 2+ searches tried).
-    open_q, resolved = [], set()
+    open_q, resolved, founder_q = [], set(), []
     for i, q in enumerate(check.get("open_questions") or []):
         if not isinstance(q, dict):
             errors.append(f"open_questions[{i}]: must be an object")
             continue
         cause, qtype, text = q.get("cause", ""), q.get("type", ""), (q.get("question") or "").strip()
         tried = [t for t in (q.get("tried") or []) if t in s_by_id]
+        if cause == "founder" or cause.startswith("founder:"):
+            # What the founder has never blocks a verdict, but the user should still be asked.
+            if qtype != "ask_user" or not text:
+                errors.append(f"open_questions[{i}]: a founder question needs type ask_user and one plain sentence")
+            elif (q.get("answer") or "").strip():
+                errors.append(f"open_questions[{i}]: the user answered. Record it under '## Founder resources' "
+                              "and remove the question")
+            else:
+                founder_q.append(text)
+            continue
         if qtype not in ("ask_user", "not_public"):
             errors.append(f"open_questions[{i}]: type must be ask_user or not_public")
         elif not text:
@@ -508,10 +537,14 @@ def compute(idea_dir, ws=None, today=None):
             resolved.add(cause)
             open_q.append({"cause": cause, "type": qtype, "question": text, "tried": tried})
     unresolved = [k for k in causes if k not in resolved]
-    questions_for_user = [q["question"] for q in open_q if q["type"] == "ask_user"]
+    questions_for_user = [q["question"] for q in open_q if q["type"] == "ask_user"] + founder_q
     if not founder_known and founder_text:
         questions_for_user.append("What do you or your company already have for this idea: skills, team, budget, "
                                   "customers, supply, audience or partners?")
+    elif founder_gaps and not founder_q:
+        buyer = (meta.get("buyer") or "these buyers").strip()
+        questions_for_user.append(f"For this idea: do you already sell to or know {buyer} (roughly how many could "
+                                  "you contact directly), and what budget, team, supply or licences do you have for it?")
 
     # ---- verdict: KILL > UNKNOWN > PIVOT > CROWDED > SURVIVES
     if errors:
@@ -540,6 +573,19 @@ def compute(idea_dir, ws=None, today=None):
         verdict = "PIVOT" if wedge_ok else "CROWDED"
     else:
         verdict = "SURVIVES"
+    if verdict == "SURVIVES":
+        # A narrow classification rule ("direct only if it does A and B") can make an idea survive by definition.
+        near = {}
+        for r in evidence:
+            key = norm(r.get("company")) or domain_of(r.get("url", ""))
+            if (r.get("kind") in ("adjacent", "indirect") and r.get("same_buyer") == "yes"
+                    and r.get("stage", "unknown") not in ("prelaunch", "dead") and key not in direct):
+                near.setdefault(key, label(r))
+        if len(near) >= thr:
+            notes.append(f"SURVIVES depends on the classification rule: {len(near)} live same-buyer rivals were classed "
+                         f"adjacent or indirect ({', '.join(sorted(near.values())[:6])}"
+                         f"{' +' + str(len(near) - 6) + ' more' if len(near) > 6 else ''}). Say so in the report, and "
+                         "check that buyers can't get this job from them by combining what they already sell")
     if verdict == "PIVOT" and crowded and not confirmed_kill and (not premortem or not dissent):
         verdict = "INCOMPLETE"
         errors.append("PIVOT: fill check.json 'premortem' (reverse premortem) and 'dissent'")
