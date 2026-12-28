@@ -322,6 +322,8 @@ class VerdictTests(Base):
         self.assertEqual(r["verdict"], "CROWDED")
         self.assertTrue(any("next_test leans on" in n and "your regional network" in n for n in r["notes"]),
                         r["notes"])
+        self.set_check(d, next_test="10 calls with merchants (via XPV/network); build if 4 agree.")
+        self.assertTrue(any("via XPV/network" in n for n in kob.compute(d, self.ws)["notes"]))
         # Written as a condition, it's fine.
         self.set_check(d, next_test="If your network includes these firms, call 15 of them; if not, cold-call 15.")
         self.assertFalse(any("leans on" in n for n in kob.compute(d, self.ws)["notes"]))
@@ -329,6 +331,29 @@ class VerdictTests(Base):
         self.set_founder(d, "User said in chat: our network includes about 30 of these firms.")
         self.set_check(d, next_test="Use your regional network to book 15 calls; build if 5 name the same gap.")
         self.assertFalse(any("leans on" in n for n in kob.compute(d, self.ws)["notes"]))
+
+    def test_dissent_saying_founder_lacks_something_unstated_is_noted(self):
+        """Audit: a dissent said 'the founder has no clinic relationships' when the user never said that."""
+        d = self.idea(founder=self.PARTIAL)
+        self.cover_global(d)
+        self.set_check(d, dissent="It may fail because the founder has no clinic relationships.")
+        r = kob.compute(d, self.ws)
+        self.assertTrue(any("dissent says the founder lacks" in n for n in r["notes"]), r["notes"])
+        self.set_check(d, dissent="If the founder has no clinic relationships, reaching parents is slow.")
+        self.assertFalse(any("lacks" in n for n in kob.compute(d, self.ws)["notes"]))
+        # Fine when the user said they lack it.
+        self.set_founder(d, "User said in chat: no licence, no team; ads skills.\n- Budget: Unknown (not provided)")
+        self.set_check(d, dissent="The founder has no licence or team, so a bank would win.")
+        self.assertFalse(any("lacks" in n for n in kob.compute(d, self.ws)["notes"]))
+
+    def test_not_stated_lines_count_as_gaps(self):
+        """Audit: 'No clinic ties stated' became 'the founder has no clinic relationships' in a dissent."""
+        d = self.idea(founder="User said in chat: ecommerce and ads skills. No supplier or clinic ties stated.")
+        self.cover_global(d)
+        self.set_check(d, dissent="It may fail because the founder has no clinic relationships.")
+        r = kob.compute(d, self.ws)
+        self.assertEqual(len(r["questions_for_user"]), 1)
+        self.assertTrue(any("dissent says the founder lacks" in n for n in r["notes"]), r["notes"])
 
     def test_survives_resting_on_a_narrow_rule_is_noted(self):
         """Audit: 'direct only if it does A and B' left 0 direct rivals while many sold A to the same buyer."""

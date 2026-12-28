@@ -148,7 +148,7 @@ Precedence: KILL > UNKNOWN > PIVOT > CROWDED > SURVIVES. On the leaderboard, ide
 - **Survivorship by bad search:** most false SURVIVES come from searching only in English, or only by category name. Search the buyer's words, the workaround ("excel template for …") and "<incumbent> alternative".
 - **Reporting UNKNOWN without asking.** If the user could answer it, ask. If you could look it up, look it up.
 - **Reporting CROWDED as "dead".** It isn't. Say "crowded, needs an edge" and lead with the next test.
-- **Assuming the founder's position.** A company with the same name, the user's past projects or an earlier session is not proof they own it, can fund it or can reach the buyer. Ask, or write Unknown.
+- **Assuming the founder's position.** A company with the same name, the user's past projects or an earlier session is not proof they own it, can fund it or can reach the buyer. Ask, or write Unknown. The reverse is an assumption too: "you'd need a network you don't have" or "the founder has no clinic ties" when the user never said so. Don't copy founder lines from a sibling idea either: record what the user said for this one.
 - **Counting adjacent tools as direct** inflates crowding. **Counting direct tools as adjacent** hides it. Same job and same buyer means direct, even through a different channel.
 - **Landing-page crowds:** in hot categories many "rivals" are waitlists or thin sites. Mark them `stage=prelaunch`. The script ignores them and needs at least one rival with adoption in `scale` to confirm crowding.
 - **One vendor, many listings:** use the same `company` value on every row for a vendor. The script dedupes on it.

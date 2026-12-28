@@ -34,7 +34,19 @@ Only things that exist and things people did:
 - `yes`: sells this job to the idea's buyer **in the idea's regions**. A global tool counts as `yes` only if it visibly targets that region (local language UI, local pricing or currency, local integrations, local customers named), or if the idea's region is `global`.
 - `unclear`: a horizontal tool with a landing page for this buyer but no sign of serving the region, or you can't tell.
 - `no`: different buyer.
-- Same job and same buyer through a different channel (voice call vs WhatsApp) is still `direct` + `yes`. The buyer is paying for the job, not the channel.
+- Same job and same buyer through a different channel (voice call vs WhatsApp) is still `direct` + `yes`. The buyer is paying for the job, not the channel. So a classification rule that makes a channel part of the job ("direct only if sold through clinics") is not allowed.
+- Before leaving a global tool `unclear`, open its supported-countries, terms or shipping page. If buyers in the idea's regions can't sign up, pay or receive it, it's `no`; say which page in `claim`. If the page doesn't say, keep `unclear` and write "countries not stated" in `claim`.
+
+### Classifying rivals
+- Classify the whole company, not the page you landed on: a training page from a firm whose shop sells the kits is still that firm's shop.
+- Apply the classification rule the same way to every rival, and say why in `claim` when two similar rivals land on different sides ("founded by a therapist" vs "approved by therapists").
+- A failed fetch is never a reason to downgrade a rival. Keep the snippet row, or retry.
+- Re-check stock and activity before citing a rival as out of stock, dead or the main threat. Listings change within weeks.
+
+### Who is speaking
+- A press release (on a newswire or reposted by a news site), a vendor-written overview on a review site, reviews the vendor invited (all 5 stars), and a "best alternatives" round-up written by a rival are all `vendor_claim`, wherever they're hosted.
+- `scale` must be on the page in `url`. A number copied from a third page, or an older count, goes on a row with that page's URL. Use the number shown on the day you checked.
+- `stage=live` needs public signup or purchase. Beta, invite-only or waitlist is `prelaunch`.
 
 ## Searches: `searches.csv` columns
 | Column | Rule |
@@ -60,5 +72,9 @@ An `edge` row proves the founder's own advantage, so it can't be a vendor's clai
 
 ## Labels in reports
 Prefix any number that is not straight from a source with `[Estimate]` and the arithmetic, or with `[Assumption]`. An unlabelled number is treated as a fact, so it must have a source. Write `Not found` when you searched and found nothing. Never fill a gap from memory.
+
+Before using a regional figure (market share, store counts), check which countries it adds up. Don't combine shares from different sources.
+
+In fast-moving categories (AI features, platform rollouts), re-open the deciding platform pages on the day you report. A rollout a week earlier can change a flag.
 
 A duplicate source is not corroboration. Two articles quoting the same press release count once.

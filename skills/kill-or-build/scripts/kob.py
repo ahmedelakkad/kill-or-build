@@ -39,10 +39,14 @@ WEAK_EDGE = re.compile(r"\b(cheaper|lower price|better (ui|ux|design)|nicer|clea
                        r"uses ai|ai-powered|faster)\b", re.I)
 # A next test, dissent or premortem that leans on the founder's own channels. Fine when the user said
 # they reach this buyer; an assumption when it's unknown, unless the sentence is written as a condition.
-FOUNDER_REACH = re.compile(r"\b(?:your|founder'?s?|our)\s+(?:own\s+|existing\s+|personal\s+|informal\s+)?"
-                           r"(?:[\w+&/-]+\s+){0,2}?(?:network|contacts|connections|clients|customers|audience|"
+FOUNDER_REACH = re.compile(r"\b(?:(?:your|founder'?s?|our)\s+(?:own\s+|existing\s+|personal\s+|informal\s+)?"
+                           r"(?:[\w+&/-]+\s+){0,2}?|via\s+(?:[\w+&/-]+?\s*){0,2}?)"
+                           r"(?:network|contacts|connections|clients|customers|audience|"
                            r"agency|partners?|list|community|followers|relationships)\b", re.I)
 CONDITIONAL = re.compile(r"\b(?:if|whether|unless|in case)\b", re.I)
+# "Not stated" is not "doesn't have": a claim that the founder lacks something needs the user to have said so.
+FOUNDER_LACKS = re.compile(r"\b(?:the\s+founder|founders?|you)\s+(?:has|have|had)\s+no\b|"
+                           r"\b(?:the\s+founder|founders?|you)\s+(?:lacks?|do(?:es)?n'?t\s+have)\b", re.I)
 FLAG_STATUSES = {"confirmed", "not_found", "unknown"}
 OK_SEARCH = {"ok", "empty_verified"}
 SEARCH_STATUSES = OK_SEARCH | {"failed", "blocked"}
@@ -200,9 +204,11 @@ def compute(idea_dir, ws=None, today=None):
                       "(skills, team, budget, customers, supply, audience), or write 'Unknown (not provided)'. "
                       "Never infer it")
     founder_known = bool(founder_text) and not founder_text.lower().startswith("unknown")
-    # Partly known: a profile (config.json) plus lines the user never answered for this idea.
-    founder_gaps = [re.sub(r"^[\s>*-]+", "", ln).strip() for ln in founder_text.splitlines()
-                    if founder_known and re.search(r"\bunknown\b", ln, re.I)]
+    # Partly known: a profile (config.json) plus things the user never answered for this idea.
+    unanswered = re.compile(r"\bunknown\b|\bnot (?:stated|provided|known)\b|^\W*no\b.*\bstated\W*$", re.I)
+    sentences = [re.sub(r"^[\s>*-]+", "", s).strip() for s in re.split(r"(?<=[.;])\s+|\n+", founder_text)]
+    founder_gaps = [s for s in sentences if founder_known and (unanswered.search(s) or re.search(r"\bno stated\b", s, re.I))]
+    founder_said = " ".join(s for s in sentences if not unanswered.search(s)).lower()
     regions = meta.get("regions") or cfg["default_regions"]
     if isinstance(regions, str):
         regions = [regions]
@@ -484,6 +490,19 @@ def compute(idea_dir, ws=None, today=None):
                 quote = FOUNDER_REACH.search(hits[0]).group(0)
                 notes.append(f"{field} leans on \"{quote}\", but '## Founder resources' doesn't say it reaches this "
                              "buyer: write it as a condition (\"if your network includes ...; if not, ...\") or ask")
+            def unstated_lack(s):
+                m = FOUNDER_LACKS.search(s)
+                if not m or CONDITIONAL.search(s):
+                    return False
+                # Fine when the user said they lack it ("not really", "no licence"): the thing is in what they said.
+                words = [w for w in re.findall(r"[a-z][a-z-]{2,}", s[m.end():].lower())
+                         if w not in {"and", "the", "any", "for", "with", "beyond", "real", "own", "existing"}][:2]
+                said = set(re.findall(r"[a-z][a-z-]{2,}", founder_said))
+                return not any(w in said or w.rstrip("s") in said for w in words)
+            lacks = [s.strip() for s in re.split(r"(?<=[.;!?])\s+|\n+", text) if unstated_lack(s)]
+            if lacks:
+                notes.append(f"{field} says the founder lacks something (\"{lacks[0][:80]}\"), but the user never said "
+                             "so: 'not stated' is not 'doesn't have'. Ask, or write it as a condition")
 
     # ---- open causes: what stands between this idea and a real verdict, in plain words.
     causes = {}

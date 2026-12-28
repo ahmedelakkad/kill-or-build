@@ -57,6 +57,9 @@ Any confirmed kill flag (`platform_native`, `dominant_incumbent`, `done_for_you_
 | `regulatory_blocker` | A licence, ban or certification the founder cannot realistically obtain stands in the way. If founder resources are Unknown, confirm it only for an outright ban or a licence no newcomer can get; anything that depends on who the founder is stays `unknown`. |
 
 #### Partial platform coverage
+- Check both sides of the job. A feature the merchant can switch on counts only if the idea's buyers (and, for two-sided jobs, their customers) in the idea's regions can use it today. A channel limited to other countries ("you must sell to customers in the United States") is `unknown` or `not_found` for this region, whatever the merchant side says.
+- Read the feature's verbs. "Sets up the cart, the shopper pays on your site" is not checkout; "on by default for new installs" is not on for existing users.
+- "A clear majority" comes from one market-share source that covers the idea's own countries. Check what a regional figure adds up: a "Middle East" total that includes countries outside the pack is the wrong population. Adding several platforms together to reach a majority only works if each one ships the whole job, generally available and free or bundled; otherwise it's a partial case.
 - Ships only part of the job, only for one channel, or only in a top tier most buyers aren't on: `not_found`, explain in `note`, keep the row as `platform_native` evidence. The leaderboard shows it as a partial overlap.
 - Sold as a paid add-on: `not_found` with a note, but treat the platform as a `direct` rival too (`company` = the platform).
 - Ships in a smaller platform the buyer could switch to, but not in the buyer's current platform: `not_found`; record that platform as `direct`. Set `same_buyer` by the normal rules in `evidence-rules.md` (a platform that clearly targets this buyer in this region is `yes`).
@@ -70,10 +73,10 @@ Soft flags never kill, so they need no minimum number of sources. Still cite at 
 | Flag | Confirm when |
 |---|---|
 | `tarpit` | The idea matches the tarpit list below and has no evidenced "why now". Cite `IDEA` plus one or two rival rows that show the pattern. |
-| `precedent_failure` | Startups tried this and died for a reason that still applies. |
+| `precedent_failure` | Startups tried this and died or pivoted away for a reason that still applies. A seller explaining why it avoided the model, or one unhappy buyer, is evidence of kind `other`, not a failure. |
 | `platform_dependency` | The whole product depends on one platform's API or policy (WhatsApp, Instagram, an app store) and there is no fallback. |
 | `ai_commodity` | A **general** AI assistant (ChatGPT, Claude, Gemini, Copilot) does the job well enough with a prompt, and the product adds no data, workflow or distribution advantage. AI inside a tool the buyer already uses (Canva, HubSpot) belongs under `platform_native`. |
-| `unreachable_buyer` | You can't name a channel the founder has that reaches 50 of these buyers without paid ads. Use only `## Founder resources`. |
+| `unreachable_buyer` | You can't name a channel the founder has that reaches 50 of these buyers without paid ads. Use only `## Founder resources`. Confirm it only when the user was asked about their reach to this buyer and named none; "not stated" is not "doesn't have". |
 
 ### Tarpit list (match before anything else)
 - A generic AI wrapper for a vertical ("ChatGPT for X") with no proprietary data or workflow.
@@ -99,6 +102,11 @@ A wedge is valid only if all of these hold:
 
 Before writing "no wedge", search for one properly: at least 2 searches for complaints about the main rivals (review sites, app stores, forums), 1 search for demand from a specific segment (paid requests, job ads, tenders), and 1 segment you test with 3 rephrasings. A gap nobody asks for is not a wedge: record it under Adjacent opportunities instead.
 
+Before claiming a segment is unserved, search that segment's own incumbents too (the local billers, banks, wallets, marketplaces or system vendors it already uses) for the feature in the local language, and use the buyer's own words: the same person may be a "nanny", "helper", "maid" or "yaya". An incumbent shipping it, even as a vendor claim, means "incumbents can't flip a setting" doesn't hold.
+
+### Angles on an idea you already checked
+A narrower angle on an idea already in the workspace (a new buyer, channel or add-on found after a CROWDED verdict) is a pivot: set `pivot_of` in `idea.md`, and log the parent's direct rivals again as `adjacent` or `indirect` rows (same buyer) so the new verdict shows what still sells the core job.
+
 No wedge: leave `segment` empty and write one line in `why_unserved` explaining why every segment you tried is already served. It appears on the leaderboard. "No wedge" is not "no room": a crowded idea with no wedge is CROWDED, and the edge and next test decide it. If the idea is neither crowded nor owned (it survives), leave the whole wedge block empty.
 
 ## Founder edge (crowded ideas)
@@ -115,14 +123,14 @@ A wedge is a segment nobody serves. An edge is a reason **this founder** wins in
 - "Landed cost of the 50 best-selling items (purchase + freight + duty) vs what buyers pay today; build only if ≥15% cheaper."
 - "Pre-sell 3 annual plans to the segment before writing code."
 
-If founder resources are Unknown, or they don't say the founder reaches this buyer, the test must work for anyone, or be conditional on what they turn out to have: "if your network includes customs brokers, start with 10 of them; if not, ...". A listed asset ("an agency", "a regional network") is not reach to a specific buyer.
+If founder resources are Unknown, or they don't say the founder reaches this buyer, the test must work for anyone, or be conditional on what they turn out to have: "if your network includes customs brokers, start with 10 of them; if not, ...". A listed asset ("an agency", "a regional network") is not reach to a specific buyer. Don't invent a budget, a price, a skill or a language for the test ("a capped 1,000 ad test", "make the guides in Tagalog"): use what the user stated, or write it as a placeholder for them to fill ("an ad budget you choose"). Don't name a partner the evidence shows is building the same thing.
 
 ## Physical and consumer goods
 The layer matrix above is written for software. For goods (an online shop, a subscription box, imported products), adapt it:
 - `marketplace` and `platform`: the big marketplaces and quick-commerce apps the buyer already shops on, searched by product. `platform_native` is usually `not_found`: a marketplace selling the same goods is a `direct` or `indirect` rival, depending on the purchase model the intake settled.
 - `workaround`: the DIY version (raw ingredients, a generic product plus a free guide, buying abroad and carrying it home).
-- `regulatory`: both the buyer region's import rules (product registration, labelling language, trade licence for selling goods, and who may hold that licence) and the supply country's export rules. Log both under the buyer's region. A licence the founder can avoid by buying from an already-licensed importer or exporter is a hurdle, not a `regulatory_blocker`.
-- `next_test`: usually a landed-cost and transit sheet (product + freight + duties + taxes, production-to-door days) against the local entry price, with a pass mark.
+- `regulatory`: both the buyer region's import rules (product registration, health or origin certificates, labelling language, trade licence for selling goods, and who may hold that licence) and the supply country's export and foreign-investor rules (some origin countries reserve exporting to local firms or set capital minimums). Prefer the governments' own pages. Log both under the buyer's region. A licence the founder can avoid by buying from an already-licensed importer or exporter is a hurdle, not a `regulatory_blocker`, but only if the user's model allows it: never swap the founder's stated model ("roast there and ship") for an easier one to clear the flag. If the answer depends on the founder's nationality or residency and you don't know it, the flag stays `unknown` and you ask.
+- `next_test`: usually a landed-cost and transit sheet (product + freight + duties + taxes, production-to-door days) against the local entry price, with a pass mark. Log the freight, duty and tax figures as evidence rows.
 - A gap that is empty for a structural reason (the product degrades in transit, the unit economics don't work) is not a wedge. Write the reason and its evidence ids in `why_unserved`.
 
 ## Open questions (the only way to UNKNOWN)
@@ -132,6 +140,8 @@ The layer matrix above is written for software. For goods (an online shop, a sub
 - `question`: one plain sentence a non-expert understands. Good: "Does Meta's WhatsApp Business Agent work for businesses in Saudi Arabia?" Bad: "platform_native unknown".
 - `tried`: for `not_public`, at least 2 search ids that show you looked.
 - `answer`: leave empty. When the user answers, apply the answer and delete the entry.
+
+One question per entry. If the platform's own docs say a feature is "Limited", "pilot" or "Unavailable" in the region, that is the answer: set the flag `not_found` with a partial note, not `not_public`. `not_public` is only for facts nobody publishes.
 
 Snippet-only rivals, missing reviews and missing searches are never open questions: open the pages and run the searches.
 
