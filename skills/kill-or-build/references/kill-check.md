@@ -18,6 +18,7 @@ On top of that, every region/language cell needs `min_queries_per_language` succ
 | `failure` | `<job> startup shut down`, `<idea> startup failed`, `why <category> startups fail` |
 | `regulatory` | `<job> license required <country>`, `<job> regulation <country>`, data-residency or sector rules |
 | `demand` | the pack's tender, job-ad and paid-freelance sources (optional, feeds wedges and dissent) |
+| `pain` | crowded ideas only: what customers still complain about with the rivals. `<rival> reviews`, `<rival> complaints`, `<rival> problems`, `<rival> site:reddit.com`, `<job> frustrating`, `switched from <rival>`, app store reviews, in each language. `pain_searches_per_language` per region/language cell (default 2). See "Pains" below |
 | `discovery` | region discovery only; never counts toward coverage |
 
 Before you declare a gap, rephrase at least 3 times (synonym, buyer's words, workaround words). A competitor known by a brand name is often invisible to category searches, so follow "alternative" and "vs" pages from each competitor you find.
@@ -104,10 +105,42 @@ Before writing "no wedge", search for one properly: at least 2 searches for comp
 
 Before claiming a segment is unserved, search that segment's own incumbents too (the local billers, banks, wallets, marketplaces or system vendors it already uses) for the feature in the local language, and use the buyer's own words: the same person may be a "nanny", "babysitter", "au pair" or "childminder". An incumbent shipping it, even as a vendor claim, means "incumbents can't flip a setting" doesn't hold.
 
-### Angles on an idea you already checked
-A narrower angle on an idea already in the workspace (a new buyer, channel or add-on found after a CROWDED verdict) is a pivot: set `pivot_of` in `idea.md`, and log the parent's direct rivals again as `adjacent` or `indirect` rows (same buyer) so the new verdict shows what still sells the core job.
-
 No wedge: leave `segment` empty and write one line in `why_unserved` explaining why every segment you tried is already served. It appears on the leaderboard. "No wedge" is not "no room": a crowded idea with no wedge is CROWDED, and the edge and next test decide it. If the idea is neither crowded nor owned (it survives), leave the whole wedge block empty.
+
+### Pains (CROWDED and PIVOT)
+A crowded market proves people pay. It doesn't prove they're happy. Before you look for angles, find out what the rivals' customers still struggle with.
+
+- **Where to look:** review sites (G2, Capterra, Trustpilot and local ones), app store reviews (sort by lowest rating and most recent), forums, Reddit, Facebook groups, YouTube comments, "switched from X" posts, and the rivals' own community or feature-request boards. Search in every language of the idea's regions, and in the buyer's words. Log each search with layer `pain`.
+- **What counts:** a review row (`source_type` `review`) whose `claim` quotes the customer, or a `demand` row. Quote the complaint itself ("'It can't send the invoice in Arabic, so we still use Word'"), with the rival in `company`. A rating, a star average or a theme count ("Expensive (39)") is not a pain.
+- **Read the 1 to 3 star reviews of the biggest rivals first.** Prefer complaints from the last 12 months: an old complaint may be fixed. If a rival's changelog or docs show the fix, it's not a pain any more.
+- **List them** in `check.json` `pains`: `[{"pain": "<the complaint in the customers' words>", "evidence": ["R12", "R15"]}]`. A pain cited from two or more rivals' customers is `shared` in `verdict.json`: no one has solved it, so it's the strongest lead.
+- **Not pains:** "it's expensive" alone (every market says it), wishes nobody would pay for, and complaints about support staff. Keep a price complaint only when it names who is priced out ("too expensive for a 2-person firm"): that is a segment.
+- If the searches find no recurring complaint, write what you found in `no_pains`. The pain searches still have to run.
+
+### Angles (CROWDED and PIVOT)
+An angle is a narrower or shifted version of the idea where the room may be. Build angles from the pains first, then from the other leads in the idea's own evidence. Never invent one.
+
+- **Leads the script accepts:** a review row, a `demand` row, a `failure` row (why a venture died points at a different model), an `empty_verified` search, or a row whose claim says `region gap`.
+- **Each angle changes one thing**, set in `change`:
+  - `segment`: a narrower buyer the rivals serve badly ("firms with overseas clients", "operators doing subsidised jobs").
+  - `buyer`: a different payer for the same capability.
+  - `job`: the unsolved job next to this one, for the same buyer (often the pain itself).
+  - `region`: a market the rivals don't reach, or reach with a region gap.
+  - `model`: a different way to buy it (one-off instead of subscription, usage-based, bundled with hardware, marketplace instead of software).
+- **Not angles:** the same product on a new channel (same job for the same buyer is still direct), cheaper, nicer, faster or "with AI" (rivals copy that in a release), and done-for-you labour when the founder's rules say products.
+- **No founder assumptions.** An angle is about the market. Don't pick one because "the founder knows these buyers" unless `## Founder resources` says so.
+- List 3 to 5 in `check.json` `angles`: `{"angle": "...", "change": "segment", "buyer": "...", "evidence": ["R12", "E40"], "why": "...", "slug": ""}`. Put the strongest first: a shared pain beats a single complaint, a demand row beats a review, and an angle that rivals can't close by flipping a setting beats one they can.
+
+**Validate the strongest ones.** The first `angles_to_validate` (default 2) get a full check as ideas of their own:
+1. `kob.py new <workspace> --pivot-of <parent folder> --title "<angle>" --buyer "<angle's buyer>"`. It sets `pivot_of`, uses the parent's regions unless you pass `--regions`, and copies the parent's founder resources with the line "Reach to this angle's buyer: Unknown (not provided)".
+2. In the new `idea.md`, write under "Idea as stated" that this is an angle generated from `<parent>`, which pains or leads it came from, and the evidence ids. Don't stop to ask the user: the angle's buyer and job are your best guesses, recorded under `## Assumptions`.
+3. Run the whole procedure on it: region packs, the full query matrix, flags, wedge, next test, verdict. Re-use the parent's findings, but classify each parent rival again against the angle's job and buyer: a rival that already does the angle's job for that buyer is `direct`; one that sells the parent's job to the same buyer is `adjacent` (it could add this, so say how easily in the note). Log them as new rows with today's `checked_on`.
+4. Put the new folder name in the angle's `slug`, then run the parent's verdict again.
+
+The parent's label never changes: a CROWDED idea stays CROWDED, and `verdict.json` lists each angle with its own verdict. An angle doesn't need angles of its own. Report the best angle first: it's usually the real answer to "what should I build here?".
+
+If there is no lead at all (no complaints, no demand, nothing empty), fill `no_angles` with why and 2+ search ids you tried. That isn't allowed while `pains` lists anything.
+
 
 ## Founder edge (crowded ideas)
 A wedge is a segment nobody serves. An edge is a reason **this founder** wins in a segment others already serve. In a crowded market, the edge is the real question.

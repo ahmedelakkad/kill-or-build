@@ -38,8 +38,9 @@ Should I build a Spanish-language booking tool for dental clinics in Mexico?
 | 3. Probe | Runs one test search. If search is broken, it stops and tells you instead of guessing | Nothing, unless search fails |
 | 4. Sweep | Runs the query matrix: every required layer, in every language of every region. It logs each search and records each relevant rival, platform feature, failure, regulation and funding round with its URL | Progress messages |
 | 5. Judge | Sets each kill flag to confirmed, not found or unknown, citing evidence ids. Looks for an unserved segment (the wedge) and your proven edge. Names the next test for crowded ideas. Writes a reverse premortem and a dissent | Nothing |
-| 6. Compute | Runs `kob.py verdict`. If it returns INCOMPLETE, the agent fixes the files and runs it again | The report |
-| 7. Rank | Runs `kob.py board` to rebuild `LEADERBOARD.md` | Leaderboard updated |
+| 6. Pains and angles (crowded ideas) | Reads the rivals' worst reviews, app store comments and forum posts in every language, lists the complaints customers still have, turns them into 3 to 5 angles (a narrower segment, a different buyer, the unsolved job next door, another region, a different way to buy), and checks the 2 strongest as ideas of their own | Progress messages, then the angles in the report |
+| 7. Compute | Runs `kob.py verdict`. If it returns INCOMPLETE, the agent fixes the files and runs it again | The report |
+| 8. Rank | Runs `kob.py board` to rebuild `LEADERBOARD.md` | Leaderboard updated |
 
 **Answer the intake questions properly.** A wrong reading wastes the whole run. "AI agents" can mean chatbots, human support staff or sales reps, and each of those has a completely different set of competitors. If you don't care, say "just run it" and the agent goes with its best guesses for those. Either way, they get written under `## Assumptions` in `idea.md`.
 
@@ -58,6 +59,7 @@ Should I build a Spanish-language booking tool for dental clinics in Mexico?
 | See the ranking | `show the idea leaderboard` |
 | Re-check old results | `re-check stale ideas`, or `re-check <idea>` |
 | Follow up a PIVOT | `kill-or-build the wedge from <idea>`. The narrower idea gets its own folder, with `pivot_of: <original slug>` |
+| Check another angle | `check the third angle from <idea>`. Crowded ideas list 3 to 5 angles and check the 2 strongest by themselves; this checks one more the same way |
 | Understand a verdict | `why did <idea> get KILL? show the evidence` |
 | Add your edge to a CROWDED idea | `<idea> is crowded, but I already have <customers / supply / audience>: here's the proof`. The agent logs it as an `edge` row and re-runs the verdict |
 
@@ -73,6 +75,7 @@ The chat report is a short table:
 | Strongest evidence | The 3 pieces of evidence that drove the verdict: named rivals with links, prices and adoption |
 | Wedge / edge | The unserved segment, if one is evidenced, otherwise why there isn't one, plus your evidenced edge if any |
 | Next test | For CROWDED and PIVOT: the one cheap test, with a pass mark, to run before building |
+| Pains and angles | For CROWDED and PIVOT, below the table: what the rivals' customers still complain about (with quotes and links), and each angle with its own verdict and next test, best first |
 | What would change it | For example "a paying segment the rivals ignore" or "the platform drops the feature" |
 
 Below the table are the coverage line (regions, languages, number of searches, failures) and, for kills, the reverse premortem.
@@ -83,7 +86,7 @@ Below the table are the coverage line (regions, languages, number of searches, f
 |---|---|---|
 | **KILL** | A hard flag is confirmed with sources: it's already in a platform the buyer uses, there's a dominant incumbent, it's done-for-you labour, or there's a regulatory blocker. A crowded market alone is never a KILL | Archive it. Write down what would make you look again, such as a platform dropping the feature or a new regulation |
 | **PIVOT** | It's crowded or owned by a dominant incumbent, and one segment is evidenced as unserved | Run the next test, then check the narrower idea |
-| **CROWDED** | Every required search ran, nothing killed it, and enough live rivals with real customers sell the same job to the same buyer. `market_shape: fragmented` means no single player owns it | Not dead: demand is proven. Run the next test. It checks whether you have a reason to win, such as buyers who'd switch, a cost or supply edge, or a channel the rivals don't have |
+| **CROWDED** | Every required search ran, nothing killed it, and enough live rivals with real customers sell the same job to the same buyer. `market_shape: fragmented` means no single player owns it | Not dead: demand is proven. Start with the best angle in the report: it comes from a pain customers still have, and it was checked on its own. Then run its next test (or the idea's). It checks whether you have a reason to win, such as buyers who'd switch, a cost or supply edge, or a channel the rivals don't have |
 | **UNKNOWN** | Something that decides the verdict can't be settled by research: only you know it, or it isn't public | Answer the questions it asks you (also in `questions_for_user`). Each `not_public` question says what's missing and how you could find out. UNKNOWN is not a pass |
 | **SURVIVES** | Every required search ran and nothing killed it | Move on to deeper validation: talk to buyers, look for proof they pay for the job today. SURVIVES is not a "go" |
 | **INCOMPLETE** | The files have errors (a bad value, a redirect URL, a missing premortem, missing coverage data) | The agent should fix these itself. If it hands you an INCOMPLETE, ask it to finish |
@@ -93,6 +96,15 @@ When two rules collide, the stronger verdict wins, in this order: KILL > UNKNOWN
 ### Why crowded isn't a kill
 
 Rivals prove people pay for the job. They don't prove there's no room left. Seven parts shops or twelve landlord apps in a big, split market is normal, and plenty of businesses win by doing the same job better for a buyer they can reach. So the script only says KILL when something structural blocks you, and treats crowding as a question: what's your edge, and what's the cheapest way to test it?
+
+A crowded market also tells you where to look. Its customers leave reviews, and the 1 to 3 star ones say what the rivals still get wrong. So for every CROWDED or PIVOT idea the agent has to:
+
+- search for those complaints in every language (`pain_searches_per_language`, default 2 per language) and log each one with a quote and a link;
+- list the ones that keep coming up as `pains`. A pain heard from customers of two or more rivals is marked `shared`: nobody has solved it yet;
+- turn them into 3 to 5 angles. Each changes one thing: a narrower segment, a different buyer, the unsolved job next door, another region, or a different way to buy. A new channel, "cheaper" or "with AI" isn't an angle, because rivals copy those;
+- check the strongest `angles_to_validate` (default 2) as ideas of their own, with the full search. They show on the leaderboard marked "angle of".
+
+The crowded idea keeps its CROWDED label. The report lists each angle with its own verdict, so you can see straight away whether one of them has room.
 
 ### Why crowding is strict
 
@@ -129,7 +141,7 @@ UNKNOWN only appears when every open question is one of these, and the report sp
 | Direct rivals (same buyer) | Count, plus the first few names |
 | Already in a platform | Platforms shipping it natively. `partial:` means a platform covers part of the job, or only in some countries |
 | Warnings | Confirmed soft flags (`tarpit`, `platform_dependency`, ...), plus a note when a draft region pack was used |
-| Why / wedge | The kill flags, `crowded (fragmented)` or `(concentrated)`, your edge, the next test and the wedge; the open questions for UNKNOWN; or the errors for INCOMPLETE |
+| Why / wedge | The kill flags, `crowded (fragmented)` or `(concentrated)`, your edge, each checked angle with its verdict, the top pain customers still have, the next test and the wedge. An angle's own row starts with `angle of <idea>`; the open questions for UNKNOWN; or the errors for INCOMPLETE |
 | Checked | Date of the latest evidence, marked `⚠ stale` after `stale_days` |
 
 Ideas are sorted SURVIVES first, then PIVOT, CROWDED, UNKNOWN, KILL and INCOMPLETE. Within each group, ideas with an evidenced founder edge come first, then fewer direct rivals, then fewer warnings. Your best candidates are always at the top.
@@ -146,6 +158,8 @@ Ideas are sorted SURVIVES first, then PIVOT, CROWDED, UNKNOWN, KILL and INCOMPLE
   "min_queries_per_language": 3,
   "stale_days": 30,
   "timezone": "",
+  "angles_to_validate": 2,
+  "pain_searches_per_language": 2,
   "founder": {
     "skills": [],
     "assets": [],
@@ -161,6 +175,8 @@ Ideas are sorted SURVIVES first, then PIVOT, CROWDED, UNKNOWN, KILL and INCOMPLE
 | `min_traction_rivals` | How many of those must show adoption |
 | `min_queries_per_language` | Minimum searches per region and language before coverage counts |
 | `stale_days` | Evidence older than this is flagged stale on the leaderboard |
+| `angles_to_validate` | How many of a crowded idea's angles get a full check of their own (default 2). `0` lists the angles without checking them |
+| `pain_searches_per_language` | Searches for customer complaints about the rivals, per region and language, for a crowded idea (default 2) |
 | `timezone` | Your IANA zone, such as `Europe/Berlin`, so dates match your calendar. Needs Python 3.9+ |
 | `founder.skills` | What you can build or sell yourself |
 | `founder.assets` | Audience, existing products, client base. Only what you put here counts; the agent never fills it in for you. Used in the dissent, to judge `unreachable_buyer`, and as a source for the founder edge (which still needs an `edge` evidence row). It never softens a verdict |
@@ -206,7 +222,7 @@ python3 $SKILL/scripts/kob.py board ./ideas-lab
 | Command | Does |
 |---|---|
 | `init <workspace>` | Creates `ideas/`, `regions/` and a default `config.json`. Safe to run again |
-| `new <workspace> --title T [--regions a,b] [--buyer B] [--slug S]` | Creates an idea folder from the templates. `global` is always included |
+| `new <workspace> --title T [--regions a,b] [--buyer B] [--slug S] [--pivot-of P]` | Creates an idea folder from the templates. `global` is always included. `--pivot-of` makes it an angle of idea `P`: it sets `pivot_of`, takes `P`'s regions unless you pass `--regions`, and copies `P`'s founder resources with the reach to the new buyer marked Unknown |
 | `log-search <idea_dir> --region R --language L --layer X --query Q --tool T --status S [--results-kept N]` | Appends one row to `searches.csv` and assigns the next `S` id |
 | `log-evidence <idea_dir> --kind K --company C --url U [--same-buyer ...] [--scale ...]` | Appends one row to `evidence.csv`, assigns the next `E` id and fills `checked_on` |
 | `edit <idea_dir> <id> field=value [field=value ...]` | Changes an existing row, for example `edit <idea_dir> S4 results_kept=3` or `edit <idea_dir> E6 kind=adjacent same_buyer=no`. The `S`/`E` prefix picks the file |
@@ -228,7 +244,7 @@ Full rules are in `skills/kill-or-build/references/evidence-rules.md` and `kill-
 
 **`searches.csv`**: `id, region, language, layer, query, tool, status, results_kept`
 
-- `layer` is one of `competitor`, `alternative`, `workaround`, `platform`, `marketplace`, `funding`, `failure`, `regulatory`, `demand` or `discovery`.
+- `layer` is one of `competitor`, `alternative`, `workaround`, `platform`, `marketplace`, `funding`, `failure`, `regulatory`, `demand`, `pain` or `discovery`.
 - `tool` is `search` or `fetch`. Only searches count toward coverage.
 - `status` is `ok`, `empty_verified`, `failed` or `blocked`. Failed and blocked searches count as nothing.
 
@@ -245,7 +261,7 @@ Required layers:
 - `same_buyer` is `yes`, `no` or `unclear`. `stage` is `live`, `prelaunch`, `dead` or `unknown`. An `unknown` stage counts as live, and the verdict notes list those rivals so you can check them.
 - `url` must be the real page, never a search engine redirect.
 
-**`check.json`** holds the ten flags (`status` + `evidence` ids + `note`), the `wedge` (segment, evidence, why_unserved), `classification_rule`, `not_direct` (why same-buyer rivals classed adjacent or indirect aren't direct, when the verdict depends on it), `open_questions` (including `"cause": "founder"` questions, which go to you but never block the verdict), `premortem` and `dissent`. A wedge only counts if it cites a gap signal: a search marked `empty_verified`, a `demand` row, or a `review` row that quotes the specific complaint.
+**`check.json`** holds the ten flags (`status` + `evidence` ids + `note`), the `wedge` (segment, evidence, why_unserved), `classification_rule`, `not_direct` (why same-buyer rivals classed adjacent or indirect aren't direct, when the verdict depends on it), `open_questions` (including `"cause": "founder"` questions, which go to you but never block the verdict), `pains` and `no_pains` (complaints customers still have, citing the review rows that quote them), `angles` and `no_angles` (each angle's change, evidence and the `slug` of its own idea folder), `premortem` and `dissent`. A wedge only counts if it cites a gap signal: a search marked `empty_verified`, a `demand` row, or a `review` row that quotes the specific complaint.
 
 **`verdict.json`** is the script's output. Don't edit it, because the next run overwrites it. Its `direct_rivals` list has one entry per counted rival: `name`, `url`, `price`, `scale`, `adoption_counts` (whether its adoption came from an independent source) and the `evidence_ids` used. Price and adoption are taken from any row for the same company when the rival's own row leaves them empty.
 

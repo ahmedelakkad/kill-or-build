@@ -25,6 +25,14 @@ class Base(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.ws = Path(self.tmp.name) / "lab"
         run(["init", str(self.ws)])
+        # Most tests are about other rules: pain searches are switched on only in the tests about them.
+        self.set_config(pain_searches_per_language=0)
+
+    def set_config(self, **kw):
+        p = self.ws / "config.json"
+        c = json.loads(p.read_text())
+        c.update(kw)
+        p.write_text(json.dumps(c))
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -73,7 +81,7 @@ class Base(unittest.TestCase):
             self.add_searches(d, region, lang, "competitor", n=3, prefix="X")
 
     def set_check(self, d, flags=None, wedge=None, premortem="", dissent="", keep_unknown=(), next_test="",
-                  edge=None, open_questions=None, not_direct=None):
+                  edge=None, open_questions=None, not_direct=None, pains=None, angles=None, no_angles=True):
         c = json.loads((d / "check.json").read_text())
         for k in c["flags"]:
             if k not in keep_unknown:
@@ -86,6 +94,17 @@ class Base(unittest.TestCase):
             c["edge"] = edge
         if not_direct is not None:
             c["not_direct"] = not_direct
+        if pains is not None:
+            c["pains"] = pains
+        if angles is not None:
+            c["angles"] = angles
+        if no_angles is True and pains is None and angles is None:
+            # Fixture default for tests about other rules: the pain searches found nothing to build angles on.
+            ids = [r["id"] for r in csv.DictReader(io.StringIO((d / "searches.csv").read_text(encoding="utf-8")))][:2]
+            c["no_pains"] = "fixture: no complaints found"
+            c["no_angles"] = {"why": "fixture: no leads", "tried": ids}
+        elif isinstance(no_angles, dict):
+            c["no_angles"] = no_angles
         c["premortem"] = premortem
         c["dissent"] = dissent
         c["next_test"] = next_test
@@ -929,6 +948,172 @@ class BoardTests(Base):
         self.assertIn("**UNKNOWN**", line)
         self.assertIn("ask you: Do you hold a lending licence?", line)
         self.assertIn("1 question(s) for you", line)
+
+
+class PainsAndAnglesTests(Base):
+    """A crowded idea digs into what rivals' customers still complain about, turns that into angles,
+    and checks the strongest angles as ideas of their own."""
+
+    def crowded(self, title="Crowded idea", founder="User said in chat: solo developer, no audience."):
+        d = self.idea(title=title, founder=founder)
+        rows = self.direct_rows(6)
+        rows += [{"id": "R1", "kind": "direct", "company": "Rival 0", "url": "https://g2.com/rival0/reviews",
+                  "source_type": "review", "claim": "'It can't produce the bilingual invoice our clients need'"},
+                 {"id": "R2", "kind": "direct", "company": "Rival 1", "url": "https://g2.com/rival1/reviews",
+                  "source_type": "review", "claim": "'No bilingual invoices, so we still use Word'"}]
+        self.add_evidence(d, rows)
+        self.cover_global(d)
+        return d
+
+    PAINS = [{"pain": "Can't produce bilingual invoices", "evidence": ["R1", "R2"]}]
+    ANGLE = {"angle": "Bilingual invoicing for firms with overseas clients", "change": "segment",
+             "buyer": "UK accountancy firms with overseas clients", "evidence": ["R1", "R2"],
+             "why": "Customers of two rivals say they still do it in Word"}
+
+    def angle_child(self, parent, title="Bilingual invoicing", verdict_rivals=1):
+        code, _ = run(["new", str(self.ws), "--title", title, "--buyer", "UK firms with overseas clients",
+                       "--pivot-of", parent.name])
+        self.assertEqual(code, 0)
+        c = self.ws / "ideas" / kob.slugify(title)
+        self.add_evidence(c, self.direct_rows(verdict_rivals))
+        self.cover_global(c)
+        self.set_check(c)
+        return c
+
+    def test_crowded_needs_pain_searches_in_every_language(self):
+        self.set_config(pain_searches_per_language=2)
+        d = self.crowded()
+        self.set_check(d, next_test="15 calls", pains=self.PAINS, angles=[])
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "INCOMPLETE")
+        self.assertTrue(any("pains customers still have" in e and "global/en (0/2)" in e for e in r["errors"]),
+                        r["errors"])
+
+    def test_crowded_needs_pains_listed_from_complaints(self):
+        self.set_config(pain_searches_per_language=2)
+        d = self.crowded()
+        self.add_searches(d, "global", "en", "pain", n=2)
+        self.set_check(d, next_test="15 calls", pains=[], angles=[])
+        r = kob.compute(d, self.ws)
+        self.assertTrue(any("list the pains" in e for e in r["errors"]), r["errors"])
+        # A pain must quote customers: a competitor row is not a complaint.
+        self.set_check(d, next_test="15 calls", pains=[{"pain": "Too slow", "evidence": ["E3"]}], angles=[])
+        r = kob.compute(d, self.ws)
+        self.assertTrue(any("cites no complaint" in e for e in r["errors"]), r["errors"])
+
+    def test_pains_must_become_angles(self):
+        d = self.crowded()
+        self.set_check(d, next_test="15 calls", pains=self.PAINS, angles=[],
+                       no_angles={"why": "none", "tried": ["S-global-en-competitor-ok-search-0",
+                                                           "S-global-en-platform-ok-search-0"]})
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "INCOMPLETE")
+        self.assertTrue(any("turn the pains into angles" in e for e in r["errors"]), r["errors"])
+
+    def test_angle_needs_a_lead_a_real_change_and_no_copyable_tweak(self):
+        d = self.crowded()
+        bad = [{"angle": "Same tool on WhatsApp", "change": "channel", "evidence": ["R1"]},
+               {"angle": "Invoices for overseas clients", "change": "segment", "evidence": ["E2"]},
+               {"angle": "A cheaper invoicing tool", "change": "model", "evidence": ["R1"]}]
+        self.set_check(d, next_test="15 calls", pains=self.PAINS, angles=bad)
+        errs = " | ".join(kob.compute(d, self.ws)["errors"])
+        self.assertIn("a new channel alone is not an angle", errs)
+        self.assertIn("cites no lead", errs)
+        self.assertIn("sounds like cheaper", errs)
+
+    def test_strongest_angles_must_be_checked_as_their_own_ideas(self):
+        d = self.crowded()
+        second = dict(self.ANGLE, angle="Invoicing for firms billing in euros", change="region")
+        self.set_check(d, next_test="15 calls", pains=self.PAINS, angles=[self.ANGLE, second])
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "INCOMPLETE")
+        self.assertTrue(any("validate the 2 strongest angles" in e and "Validated so far: 0" in e
+                            for e in r["errors"]), r["errors"])
+        a = self.angle_child(d, "Bilingual invoicing")
+        b = self.angle_child(d, "Euro invoicing", verdict_rivals=6)
+        self.set_check(d, next_test="15 calls", pains=self.PAINS,
+                       angles=[dict(self.ANGLE, slug=a.name), dict(second, slug=b.name)])
+        b_check = json.loads((b / "check.json").read_text())
+        b_check["next_test"] = "10 calls"
+        (b / "check.json").write_text(json.dumps(b_check))
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "CROWDED", r["errors"])  # the parent's label never changes
+        self.assertEqual({x["slug"]: x["verdict"] for x in r["angles"]}, {a.name: "SURVIVES", b.name: "CROWDED"})
+        self.assertEqual(r["best_angle"], a.name)
+        self.assertEqual(r["pains"][0]["shared"], True)
+
+    def test_unfinished_angle_blocks_the_parent(self):
+        d = self.crowded()
+        a = self.angle_child(d)
+        (a / "check.json").write_text("{}")
+        self.set_check(d, next_test="15 calls", pains=self.PAINS, angles=[dict(self.ANGLE, slug=a.name)])
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "INCOMPLETE")
+        self.assertTrue(any(f"angle '{a.name}' isn't finished" in e for e in r["errors"]), r["errors"])
+
+    def test_angle_must_point_back_to_its_parent(self):
+        d = self.crowded()
+        other = self.idea(title="Unrelated")
+        self.set_check(d, next_test="15 calls", pains=self.PAINS, angles=[dict(self.ANGLE, slug=other.name)])
+        r = kob.compute(d, self.ws)
+        self.assertTrue(any(f"needs 'pivot_of: {d.name}'" in e for e in r["errors"]), r["errors"])
+
+    def test_an_angle_never_needs_angles_of_its_own(self):
+        d = self.crowded()
+        c = self.angle_child(d, verdict_rivals=6)
+        cc = json.loads((c / "check.json").read_text())
+        cc.update(next_test="10 calls", pains=[], angles=[], no_pains="", no_angles={})
+        (c / "check.json").write_text(json.dumps(cc))
+        r = kob.compute(c, self.ws)
+        self.assertEqual(r["verdict"], "CROWDED", r["errors"])
+        self.assertEqual(r["pivot_of"], d.name)
+
+    def test_new_angle_copies_founder_resources_but_never_assumes_reach(self):
+        d = self.crowded(founder="User said in chat: 40 accountancy firms buy our payroll add-on.")
+        c = self.angle_child(d)
+        md = (c / "idea.md").read_text()
+        self.assertIn(f"pivot_of: {d.name}", md)
+        self.assertIn("40 accountancy firms buy our payroll add-on", md)
+        self.assertIn("Reach to this angle's buyer (UK firms with overseas clients): Unknown (not provided)", md)
+        r = kob.compute(c, self.ws)
+        self.assertTrue(any("do you already sell to or know" in q for q in r["questions_for_user"]))
+        # Unknown parent stays plain Unknown, so no edge can be judged on the angle either.
+        u = self.crowded(title="Unknown founder idea", founder="Unknown (not provided)")
+        c2 = self.angle_child(u, title="Angle of unknown")
+        self.assertEqual(kob.compute(c2, self.ws)["founder_resources"], "unknown")
+
+    def test_new_with_missing_parent_fails_cleanly(self):
+        code, out = run(["new", str(self.ws), "--title", "Orphan", "--pivot-of", "no-such-idea"])
+        self.assertEqual(code, 2)
+        self.assertIn("no idea 'no-such-idea'", out)
+        self.assertFalse((self.ws / "ideas" / "orphan").exists())
+
+    def test_angles_to_validate_zero_lists_angles_without_checking(self):
+        self.set_config(angles_to_validate=0)
+        d = self.crowded()
+        self.set_check(d, next_test="15 calls", pains=self.PAINS, angles=[self.ANGLE])
+        r = kob.compute(d, self.ws)
+        self.assertEqual(r["verdict"], "CROWDED", r["errors"])
+        self.assertTrue(any("not validated" in n for n in r["notes"]))
+
+    def test_survives_needs_no_angles(self):
+        d = self.idea()
+        self.add_evidence(d, self.direct_rows(2))
+        self.cover_global(d)
+        self.set_check(d, pains=[], angles=[])
+        self.assertEqual(kob.compute(d, self.ws)["verdict"], "SURVIVES")
+
+    def test_board_shows_angles_pain_and_angle_of(self):
+        d = self.crowded()
+        a = self.angle_child(d)
+        self.set_check(d, next_test="15 calls", pains=self.PAINS, angles=[dict(self.ANGLE, slug=a.name)])
+        self.set_config(angles_to_validate=1)
+        _, out = run(["board", str(self.ws)])
+        parent = next(l for l in out.splitlines() if f"ideas/{d.name}/" in l)
+        child = next(l for l in out.splitlines() if f"ideas/{a.name}/" in l)
+        self.assertIn(f"angles: {a.name} SURVIVES", parent)
+        self.assertIn("top pain: Can't produce bilingual invoices", parent)
+        self.assertIn(f"angle of {d.name}", child)
 
 
 if __name__ == "__main__":

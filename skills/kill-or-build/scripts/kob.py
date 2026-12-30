@@ -7,7 +7,7 @@ A crowded market alone is never a KILL: it gives CROWDED (demand is proven, you 
 
 Usage:
   python3 kob.py init    <workspace>
-  python3 kob.py new     <workspace> --title "..." --regions global,us [--buyer "..."]
+  python3 kob.py new     <workspace> --title "..." --regions global,us [--buyer "..."] [--pivot-of <parent>]
   python3 kob.py verdict <workspace>/ideas/<slug> [--workspace W] [--check]   (--check = read-only progress check)
   python3 kob.py board   <workspace>
   python3 kob.py log-search   <idea_dir> --region R --language L --layer X --query Q --tool search|fetch --status S
@@ -37,6 +37,9 @@ PIVOTABLE = {"dominant_incumbent"}
 # Differentiation that does not count as an edge on its own.
 WEAK_EDGE = re.compile(r"\b(cheaper|lower price|better (ui|ux|design)|nicer|cleaner|easier|more features|all-in-one|"
                        r"uses ai|ai-powered|faster)\b", re.I)
+# Rivals copy these in a release, so they don't make a new angle.
+WEAK_ANGLE = re.compile(r"\b(cheaper|lower[- ]priced?|better (ui|ux|design)|nicer|cleaner|more features|all-in-one|"
+                        r"uses ai|ai-powered|with ai)\b", re.I)
 # A next test, dissent or premortem that leans on the founder's own channels. Fine when the user said
 # they reach this buyer; an assumption when it's unknown, unless the sentence is written as a condition.
 FOUNDER_REACH = re.compile(r"\b(?:(?:your|founder'?s?|our)\s+(?:own\s+|existing\s+|personal\s+|informal\s+)?"
@@ -56,7 +59,7 @@ SAME_BUYER = {"yes", "no", "unclear"}
 STAGES = {"live", "prelaunch", "dead", "unknown"}
 TOOLS = {"search", "fetch"}
 LAYERS = {"competitor", "alternative", "workaround", "platform", "marketplace", "funding", "failure",
-          "regulatory", "demand", "discovery"}
+          "regulatory", "demand", "discovery", "pain"}
 GLOBAL_LAYERS = ["competitor", "alternative", "platform", "failure"]
 REGION_LAYERS = ["competitor", "alternative", "workaround", "marketplace", "funding", "regulatory"]
 REDIRECT_HOSTS = ("google.com/goto", "google.com/url", "bing.com/ck", "duckduckgo.com/l/", "//t.co/", "lnkd.in/")
@@ -68,7 +71,11 @@ DEFAULT_CONFIG = {
     "min_queries_per_language": 3,
     "stale_days": 30,
     "timezone": "",
+    "angles_to_validate": 2,
+    "pain_searches_per_language": 2,
 }
+# How an angle differs from the idea it came from. A channel alone is not an angle: same job, same buyer is direct.
+ANGLE_CHANGES = {"segment", "buyer", "job", "region", "model"}
 EVIDENCE_COLS = ["id", "kind", "company", "name", "url", "region", "same_buyer", "stage", "source_type",
                  "claim", "price", "scale", "checked_on", "query_id"]
 SEARCH_COLS = ["id", "region", "language", "layer", "query", "tool", "status", "results_kept"]
@@ -209,6 +216,10 @@ def compute(idea_dir, ws=None, today=None):
     sentences = [re.sub(r"^[\s>*-]+", "", s).strip() for s in re.split(r"(?<=[.;])\s+|\n+", founder_text)]
     founder_gaps = [s for s in sentences if founder_known and (unanswered.search(s) or re.search(r"\bno stated\b", s, re.I))]
     founder_said = " ".join(s for s in sentences if not unanswered.search(s)).lower()
+    # An angle is a narrower or shifted idea generated from a crowded parent. It never needs angles of its own.
+    pivot_of = str(meta.get("pivot_of") or "").strip()
+    if pivot_of and not (ws / "ideas" / pivot_of / "idea.md").exists():
+        errors.append(f"pivot_of '{pivot_of}' is not an idea in this workspace: use the parent's folder name")
     regions = meta.get("regions") or cfg["default_regions"]
     if isinstance(regions, str):
         regions = [regions]
@@ -267,7 +278,7 @@ def compute(idea_dir, ws=None, today=None):
         return s.get("tool") == "search" and s.get("status") in OK_SEARCH and s.get("layer") != "discovery"
 
     # ---- coverage: per region/language query counts + required layers per region
-    coverage, missing_cells = {}, []
+    coverage, missing_cells, lang_cells = {}, [], []
     for region in regions:
         langs, status, _ = region_languages(ws, region)
         if langs is None:
@@ -281,6 +292,7 @@ def compute(idea_dir, ws=None, today=None):
                              f"(pack lists {', '.join(langs)})")
             langs = lang_override
         for lang in langs:
+            lang_cells.append((region, lang))
             n = sum(1 for s in searches if s.get("region") == region and s.get("language") == lang and counts(s))
             coverage[f"{region}/{lang}"] = n
             if n < cfg["min_queries_per_language"]:
@@ -481,9 +493,10 @@ def compute(idea_dir, ws=None, today=None):
         notes.append("edge sounds like weak differentiation (cheaper, nicer, uses AI, more features): "
                      "incumbents can copy it. Name what they can't copy")
     # Leaning on the founder's channels when the user never said they reach this buyer is an assumption.
+    angle_text = " ".join(str(a.get("why") or "") for a in (check.get("angles") or []) if isinstance(a, dict))
     if not founder_known or founder_gaps:
-        for field in ("next_test", "dissent", "premortem"):
-            text = (check.get(field) or "").strip()
+        for field in ("next_test", "dissent", "premortem", "angles"):
+            text = angle_text.strip() if field == "angles" else (check.get(field) or "").strip()
             hits = [s.strip() for s in re.split(r"(?<=[.;!?])\s+|\n+", text)
                     if FOUNDER_REACH.search(s) and not CONDITIONAL.search(s)]
             if hits:
@@ -639,6 +652,152 @@ def compute(idea_dir, ws=None, today=None):
                       "(e.g. 10 buyer calls, a landed-cost sheet, a pre-sale)")
         verdict = "INCOMPLETE"
 
+    # ---- pains: in a crowded market, what rivals' customers still complain about. Angles grow from these.
+    def is_complaint(i):
+        r = ev_by_id.get(i)
+        return bool(r) and (r.get("source_type") == "review" or r.get("kind") == "demand")
+
+    pains_in = check.get("pains") or []
+    if not isinstance(pains_in, list):
+        errors.append("check.json 'pains' must be a list of objects")
+        pains_in = []
+    pains_out, pain_problems = [], []
+    for i, p in enumerate(pains_in):
+        if not isinstance(p, dict):
+            pain_problems.append(f"pains[{i}] must be an object")
+            continue
+        text = (p.get("pain") or "").strip()
+        ids = p.get("evidence") or []
+        if isinstance(ids, str):
+            ids = [x.strip() for x in ids.split(",") if x.strip()]
+        name = text[:60] or f"pains[{i}]"
+        if not text:
+            pain_problems.append(f"pains[{i}]: say the pain in the customers' words, in one line")
+        bad = [x for x in ids if x not in ev_by_id]
+        if bad:
+            pain_problems.append(f"pain '{name}': unknown ids {bad}")
+        quotes = [x for x in ids if is_complaint(x)]
+        if not quotes:
+            pain_problems.append(f"pain '{name}' cites no complaint: cite review rows (source_type review) whose "
+                                 "claim quotes a customer, or demand rows")
+        about = sorted({norm(ev_by_id[x].get("company")) or domain_of(ev_by_id[x].get("url", "")) for x in quotes})
+        pains_out.append({"pain": text, "evidence": ids, "rivals": [x for x in about if x],
+                          "shared": len([x for x in about if x]) >= 2})
+    pain_cells = []
+    for region, lang in lang_cells:
+        n = sum(1 for s in searches if s.get("region") == region and s.get("language") == lang
+                and s.get("layer") == "pain" and counts(s))
+        if n < cfg.get("pain_searches_per_language", 2):
+            pain_cells.append(f"{region}/{lang} ({n}/{cfg.get('pain_searches_per_language', 2)})")
+
+    # ---- angles: a crowded idea gets new angles drawn from its own gap evidence, and the strongest get checked.
+    def is_lead(i):
+        if i in s_by_id:
+            return s_by_id[i].get("status") == "empty_verified"
+        r = ev_by_id.get(i)
+        return bool(r) and (r.get("kind") in ("demand", "failure") or r.get("source_type") == "review"
+                            or bool(re.search(r"region gap", r.get("claim") or "", re.I)))
+
+    angles_in = check.get("angles") or []
+    if not isinstance(angles_in, list):
+        errors.append("check.json 'angles' must be a list of objects")
+        angles_in = []
+    angles_out, angle_problems = [], []
+    for i, a in enumerate(angles_in):
+        if not isinstance(a, dict):
+            angle_problems.append(f"angles[{i}] must be an object")
+            continue
+        text = (a.get("angle") or "").strip()
+        name = text[:60] or f"angles[{i}]"
+        ids = a.get("evidence") or []
+        if isinstance(ids, str):
+            ids = [x.strip() for x in ids.split(",") if x.strip()]
+        slug = (a.get("slug") or "").strip()
+        if not text:
+            angle_problems.append(f"angles[{i}]: name the angle in one line")
+        if a.get("change") not in ANGLE_CHANGES:
+            angle_problems.append(f"'{name}': 'change' must be one of {sorted(ANGLE_CHANGES)} (a new channel alone is "
+                                  "not an angle: same job for the same buyer is still a direct rival)")
+        bad = [x for x in ids if x not in ev_by_id and x not in s_by_id]
+        if bad:
+            angle_problems.append(f"'{name}': unknown ids {bad}")
+        if not any(is_lead(x) for x in ids):
+            angle_problems.append(f"'{name}' cites no lead from this idea's evidence: a review row quoting a "
+                                  "complaint, a demand row, a failure row, an empty_verified search or a 'region gap' row")
+        if WEAK_ANGLE.search(text):
+            angle_problems.append(f"'{name}' sounds like cheaper, nicer or AI-powered: rivals copy that, so it is "
+                                  "not an angle. Change the buyer, segment, job, region or business model")
+        out = {"angle": text, "change": a.get("change", ""), "buyer": (a.get("buyer") or "").strip(),
+               "evidence": ids, "slug": slug, "verdict": "", "direct_same_buyer": None, "next_test": ""}
+        if slug and not pivot_of:
+            cdir = ws / "ideas" / slug
+            cmeta = read_frontmatter(cdir / "idea.md")[0] if (cdir / "idea.md").exists() else None
+            if cmeta is None:
+                angle_problems.append(f"'{name}': no idea folder '{slug}'. Create it with "
+                                      f"kob.py new <workspace> --pivot-of {idea_dir.name} ...")
+            elif str(cmeta.get("pivot_of") or "").strip() != idea_dir.name:
+                angle_problems.append(f"'{name}': ideas/{slug}/idea.md needs 'pivot_of: {idea_dir.name}'")
+            else:
+                c = compute(cdir, ws, today)
+                out.update(verdict=c["verdict"], direct_same_buyer=c.get("direct_same_buyer"),
+                           next_test=c.get("next_test", ""))
+                if c["verdict"] == "INCOMPLETE":
+                    angle_problems.append(f"angle '{slug}' isn't finished: " + "; ".join(c.get("errors", [])[:2]))
+        angles_out.append(out)
+    no_angles = check.get("no_angles") or {}
+    if not isinstance(no_angles, dict):
+        errors.append("check.json 'no_angles' must be an object: {\"why\": \"...\", \"tried\": [\"S12\", \"S13\"]}")
+        no_angles = {}
+    need_angles = verdict in ("CROWDED", "PIVOT") and not pivot_of
+    if need_angles:
+        # Rivals prove people pay. What their customers still complain about is where the room is.
+        if pain_cells:
+            errors.append(f"{verdict}: look for the pains customers still have with the rivals. Search reviews, app "
+                          "store comments, forums and social posts about the main rivals, in each language, and log "
+                          "them with layer 'pain'. Missing: " + ", ".join(pain_cells))
+        no_pains = (check.get("no_pains") or "").strip() if isinstance(check.get("no_pains"), str) else ""
+        if pain_problems:
+            errors.extend(pain_problems)
+        elif not pains_out and not no_pains:
+            errors.append(f"{verdict}: list the pains in check.json 'pains': each one a complaint that keeps coming "
+                          "up, in the customers' words, citing the review or demand rows that quote it. If the pain "
+                          "searches found none, say so in 'no_pains'")
+        elif pains_out and len({r for p in pains_out for r in p["rivals"]}) < 2 and len(direct) >= 2:
+            notes.append("every pain comes from one rival's customers: check the others' reviews too")
+        want = max(0, int(cfg.get("angles_to_validate", 2) or 0))
+        done = [o for o in angles_out if o["verdict"] and o["verdict"] != "INCOMPLETE"]
+        tried = [t for t in (no_angles.get("tried") or []) if t in s_by_id]
+        if not angles_in:
+            if pains_out:
+                errors.append(f"{verdict}: turn the pains into angles: list 3 to 5 in check.json 'angles' (a segment, "
+                              "buyer, job, region or business model where that pain goes unsolved), citing the "
+                              "pain's evidence ids")
+            elif (no_angles.get("why") or "").strip() and len(tried) >= 2:
+                notes.append("no angles: " + no_angles["why"].strip())
+            else:
+                errors.append(f"{verdict}: come up with angles. From this idea's own evidence (rivals' review "
+                              "complaints, demand rows, failures, empty_verified searches, region gaps), list 3 to 5 "
+                              "in check.json 'angles', each a new segment, buyer, job, region or business model. If "
+                              "there is truly no lead, fill 'no_angles' with why and 2+ search ids you tried")
+        elif angle_problems:
+            errors.extend(angle_problems)
+        elif len(done) < min(want, len(angles_out)):
+            errors.append(f"{verdict}: validate the {min(want, len(angles_out))} strongest angles: for each, run "
+                          f"kob.py new <workspace> --pivot-of {idea_dir.name} --title ... --buyer ..., do the full "
+                          "check on it, and put its folder name in the angle's 'slug'. Validated so far: "
+                          f"{len(done)}")
+        if want == 0 and angles_in:
+            notes.append("angles listed but not validated (config angles_to_validate is 0)")
+        pain_ids = {x for p in pains_out for x in p["evidence"]}
+        if pain_ids and angles_in and not any(set(o["evidence"]) & pain_ids for o in angles_out):
+            notes.append("no angle builds on a listed pain: the pains customers still have are the best leads")
+        if errors:
+            verdict = "INCOMPLETE"
+    elif angle_problems and angles_in:
+        notes.extend(angle_problems)
+    best = sorted((o for o in angles_out if o["verdict"] and o["verdict"] != "INCOMPLETE"),
+                  key=lambda o: (TIER[o["verdict"]], o["direct_same_buyer"] or 0))
+
     dates = [r.get("checked_on") for r in evidence if r.get("checked_on")]
     checked = check.get("checked_on") or (max(dates) if dates else "")
     stale = False
@@ -677,6 +836,10 @@ def compute(idea_dir, ws=None, today=None):
         "edge": edge_claim if edge_ok else "",
         "next_test": next_test,
         "classification_rule": check.get("classification_rule", ""),
+        "pivot_of": pivot_of,
+        "pains": pains_out,
+        "angles": angles_out,
+        "best_angle": best[0]["slug"] if best else "",
         "checked_on": checked,
         "stale": stale,
         "errors": errors,
@@ -704,12 +867,31 @@ def cmd_new(a):
     if d.exists():
         print(json.dumps({"exists": str(d)}))
         return
+    parent = None
+    if getattr(a, "pivot_of", ""):
+        parent = ws / "ideas" / a.pivot_of
+        if not (parent / "idea.md").exists():
+            print(json.dumps({"error": f"no idea '{a.pivot_of}' in {ws / 'ideas'}"}))
+            return 2
+    if a.regions is None:
+        a.regions = ", ".join(read_frontmatter(parent / "idea.md")[0].get("regions") or []) if parent else "global"
     d.mkdir(parents=True)
     regions = [r.strip() for r in a.regions.split(",") if r.strip()]
     tpl = (SKILL_DIR / "templates" / "idea.md").read_text(encoding="utf-8")
     tpl = (tpl.replace("{{title}}", a.title.replace('"', "'")).replace("{{slug}}", slug)
               .replace("{{regions}}", ", ".join(regions)).replace("{{buyer}}", a.buyer or "")
               .replace("{{created}}", local_today(load_config(ws)).isoformat()))
+    if parent:
+        # Same founder, so their stated resources carry over. Reach to this angle's buyer is never assumed.
+        tpl = tpl.replace("pivot_of:\n", f"pivot_of: {a.pivot_of}\n", 1)
+        said = section_text(parent / "idea.md", "Founder resources")
+        if not said or said.lower().startswith("unknown"):
+            block = "Unknown (not provided)"
+        else:
+            block = (f"Copied from {a.pivot_of}:\n{said}\n"
+                     f"Reach to this angle's buyer ({a.buyer or 'see buyer'}): Unknown (not provided)")
+        tpl = re.sub(r"(## Founder resources\n<!--.*?-->\n)", lambda m: m.group(1) + block + "\n", tpl,
+                     count=1, flags=re.S)
     (d / "idea.md").write_text(tpl, encoding="utf-8")
     for name, cols in (("evidence.csv", EVIDENCE_COLS), ("searches.csv", SEARCH_COLS)):
         with (d / name).open("w", encoding="utf-8", newline="") as f:
@@ -768,6 +950,12 @@ def cmd_board(a):
                 why += f" ({r['market_shape']})"
             if r.get("edge"):
                 why += f"; edge: {r['edge']}"
+            checked_angles = [a for a in r.get("angles") or [] if a.get("verdict")]
+            if checked_angles:
+                why += "; angles: " + ", ".join(f"{a['slug']} {a['verdict']}" for a in checked_angles)
+            pains = sorted(r.get("pains") or [], key=lambda p: not p.get("shared"))
+            if pains:
+                why += f"; top pain: {pains[0]['pain'][:90]}"
             if r.get("next_test") and v in ("CROWDED", "PIVOT"):
                 why += f"; next test: {r['next_test']}"
             if r["wedge"]:
@@ -800,6 +988,8 @@ def cmd_board(a):
         if r.get("questions_for_user"):
             warn += f" · {len(r['questions_for_user'])} question(s) for you"
         checked = r.get("checked_on", "") + (" ⚠ stale" if r.get("stale") else "")
+        if r.get("pivot_of"):
+            why = f"angle of {r['pivot_of']}; {why}"
         why = why.replace("|", "/")
         if len(why) > 320:
             why = why[:317] + "..."
@@ -809,7 +999,8 @@ def cmd_board(a):
             "then fewer direct rivals, then fewer warnings.",
             "SURVIVES means no kill flag was confirmed. It is not a GO: it earns deep validation and customer conversations.",
             "CROWDED means buyers already pay rivals for this. Not dead: it only works with an edge, and the next test "
-            "says how to find out cheaply."]
+            "says how to find out cheaply. Its angles (new segments, buyers, jobs, regions or models found in its "
+            "evidence) are checked as their own ideas and marked 'angle of'."]
     (ws / "LEADERBOARD.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print("\n".join(out))
 
@@ -905,7 +1096,11 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("init"); s.add_argument("workspace"); s.set_defaults(fn=cmd_init)
     s = sub.add_parser("new"); s.add_argument("workspace"); s.add_argument("--title", required=True)
-    s.add_argument("--regions", default="global"); s.add_argument("--buyer", default=""); s.add_argument("--slug", default="")
+    s.add_argument("--regions", default=None, help="extra region codes, comma-separated (default: global, "
+                   "or the parent's regions with --pivot-of)")
+    s.add_argument("--buyer", default=""); s.add_argument("--slug", default="")
+    s.add_argument("--pivot-of", dest="pivot_of", default="",
+                   help="folder name of the crowded idea this angle came from; copies its founder resources")
     s.set_defaults(fn=cmd_new)
     s = sub.add_parser("verdict"); s.add_argument("idea_dir"); s.add_argument("--workspace", default=None)
     s.add_argument("--check", action="store_true",

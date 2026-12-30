@@ -18,6 +18,10 @@
   "open_questions": [],
   "classification_rule": "",
   "not_direct": {},
+  "pains": [],
+  "no_pains": "",
+  "angles": [],
+  "no_angles": {"why": "", "tried": []},
   "premortem": "",
   "dissent": ""
 }
