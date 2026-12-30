@@ -2,6 +2,26 @@
 
 Each version is tagged and listed on the [Releases page](https://github.com/ahmedelakkad/kill-or-build/releases). The version number lives in `skills/kill-or-build/SKILL.md`.
 
+## 0.7.0 (2026-12-30)
+
+A crowded market now tells you where the room is. CROWDED used to stop at "buyers already pay for this, run the next test". Now the skill digs into what the rivals' customers still complain about, turns that into new angles, and checks the strongest angles as ideas of their own.
+
+**Pains**
+- For every CROWDED or PIVOT idea, the agent searches the rivals' 1 to 3 star reviews, app store comments, forums and "switched from" posts, in every language of the idea's regions. New search layer `pain`, with `pain_searches_per_language` per language (default 2).
+- Each complaint is logged as a review row that quotes the customer, with the rival in `company`. The recurring ones go in `check.json` `pains`. A pain heard from customers of two or more rivals is marked `shared`: nobody has solved it.
+- Ratings, star averages and "it's expensive" alone are not pains.
+
+**Angles**
+- From the pains first, then the other leads in the evidence (demand, failures, empty searches, region gaps), the agent writes 3 to 5 angles in `check.json` `angles`. Each changes one thing: the segment, the buyer, the job, the region or the business model.
+- An angle must cite a lead from the idea's own evidence. A new channel alone, "cheaper", "nicer" or "with AI" is not an angle.
+- The strongest `angles_to_validate` (default 2) get a full check as ideas of their own. New `kob.py new --pivot-of <idea>` sets `pivot_of`, takes the parent's regions and copies its founder resources, with the reach to the new buyer marked Unknown.
+- The parent keeps its label. `verdict.json` lists its pains, each angle with its own verdict, and `best_angle`. The leaderboard shows the angles and the top pain on the parent's row, and each angle as its own row marked "angle of".
+- Angles don't get angles of their own.
+
+**Gates**
+- A CROWDED or PIVOT idea returns INCOMPLETE until the pain searches ran, the pains are listed (or `no_pains` says none were found), and the strongest angles are checked. With no lead at all, `no_angles` needs the reason and 2+ searches; it isn't accepted while pains are listed.
+- Set `angles_to_validate` to 0 to list angles without checking them.
+
 ## 0.6.0 (2026-12-29)
 
 Fewer guesses about you, and SURVIVES has to be earned. These changes came from reviewing past runs for things the skill missed, got wrong or assumed.

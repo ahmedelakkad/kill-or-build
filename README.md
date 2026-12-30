@@ -28,7 +28,7 @@ kill-or-build is an agent skill that does the market research before you commit 
 
 Use it to vet a new idea, compare a list of ideas, map competitors for a product you already run, find a gap in a crowded market, or check a country before you expand into it. More uses are in "Also useful for" below.
 
-Ideas are only killed on hard evidence. Having competitors is never enough: a crowded market gets CROWDED (people pay for this, you need an edge) with one cheap test to run before building, and a crowded market with an evidenced gap gets PIVOT.
+Ideas are only killed on hard evidence. Having competitors is never enough: a crowded market gets CROWDED (people pay for this, you need an edge or a better angle). It then digs into what the rivals' customers still complain about, turns those pains into new angles, checks the strongest ones as ideas of their own, and names one cheap test to run before building. A crowded market with an evidenced gap gets PIVOT.
 
 It works with Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot and any other agent that can read a `SKILL.md`, search the web and run Python.
 
@@ -62,7 +62,7 @@ Most idea validators ask an LLM to score your idea out of 10. Those scores infla
 | "There are some competitors" | Counts live rivals selling the same job to the same buyer, one per company |
 | Searches in English | Searches in the buyer's languages and on local marketplaces, app stores, job boards and funding news |
 | A failed search reads as "no competitors" | A failed or blocked search counts as unknown, never as an empty market |
-| Crowded means dead | Crowded means CROWDED: demand is proven, you need an edge, and it names the cheap test that settles it. An evidenced unserved segment means PIVOT |
+| Crowded means dead | Crowded means CROWDED: demand is proven, and it shows where the room is. It finds what customers still complain about, checks the angles that come out of it, and names the cheap test that settles it. An evidenced unserved segment means PIVOT |
 | Agrees with you | Every KILL needs a reverse premortem and the strongest case against it |
 | Guesses who you are | Asks what you or your company actually have and never assumes it. A proven advantage (customers, supply, audience) ranks the idea without bending the verdict |
 
@@ -84,6 +84,8 @@ your idea
    ▼
 4. Judge       check.json: kill flags citing evidence ids, wedge,
    │           founder edge, next test, premortem, dissent
+   │           crowded: pains customers still have → 3 to 5 angles
+   │                    → the best 2 checked as ideas of their own
    ▼
 5. Compute     kob.py verdict  →  KILL / PIVOT / CROWDED / UNKNOWN / SURVIVES
    │
@@ -99,7 +101,7 @@ The agent does the searching and reading. The script does the judging, so the ve
 |---|---|---|
 | **KILL** | A hard blocker is confirmed with sources: a platform the buyer uses ships it, one player owns the job, a rule you can't get past, or it's labour, not a product | Archive it, and note what would make you look again |
 | **PIVOT** | Crowded or owned, but one segment is evidenced as unserved | Run the next test, then check the narrower idea |
-| **CROWDED** | Enough live rivals with real customers. Buyers already pay for this, so there's a market, but no unserved segment was found | Not dead. Run the next test it names to see if your edge is real. Build only if it passes |
+| **CROWDED** | Enough live rivals with real customers. Buyers already pay for this, so there's a market, but no unserved segment was found | Not dead. Look at the pains and angles first: each angle comes with its own verdict. Then run the next test to see if your edge or angle is real. Build only if it passes |
 | **UNKNOWN** | Something that decides it can't be found online, and you haven't told it yet. This is not a pass | Answer the questions it asks you. Research it could do itself never ends up here |
 | **SURVIVES** | Full search coverage and nothing killed it | Deeper validation and buyer conversations. It is not a "go" |
 | **INCOMPLETE** | The evidence files are missing or malformed | The agent fixes them and runs the verdict again |
@@ -218,7 +220,7 @@ docs/USAGE.md               usage guide
 
 ## Status
 
-**v0.6.0** ([changelog](CHANGELOG.md)) does the market check in the buyer's languages, the verdict and the leaderboard. Each verdict lists the counted rivals with link, price and adoption. A crowded market is CROWDED, not KILL, with a next test and an optional evidenced founder edge. It asks what you have for each idea, including whether you already reach the buyer, and flags any next test that assumes it. A survivor has to earn it: rivals that do the core job count even if they lack your extra, and global tools count when your buyers can use them. Eight region packs: global, US, UK and EU, MENA, Latin America, India, Southeast Asia and Africa. It installs with `npx skills`, as a Claude Code plugin or as a Gemini CLI extension. Next: a deep-validation stage covering demand evidence and willingness to pay. After that, a real-world test stage, with pass bars written before the test.
+**v0.7.0** ([changelog](CHANGELOG.md)) does the market check in the buyer's languages, the verdict and the leaderboard. Each verdict lists the counted rivals with link, price and adoption. A crowded market is CROWDED, not KILL. It now digs into what the rivals' customers still complain about, turns those pains into angles and checks the best two as ideas of their own, plus a next test and an optional evidenced founder edge. It asks what you have for each idea, including whether you already reach the buyer, and flags any next test that assumes it. A survivor has to earn it: rivals that do the core job count even if they lack your extra, and global tools count when your buyers can use them. Eight region packs: global, US, UK and EU, MENA, Latin America, India, Southeast Asia and Africa. It installs with `npx skills`, as a Claude Code plugin or as a Gemini CLI extension. Next: a deep-validation stage covering demand evidence and willingness to pay. After that, a real-world test stage, with pass bars written before the test.
 
 ## Credits
 
