@@ -29,7 +29,7 @@ kill-or-build adalah skill untuk agen AI yang melakukan riset pasar sebelum Anda
 
 Gunakan untuk menguji ide baru, membandingkan daftar ide, memetakan pesaing untuk produk yang sudah Anda jalankan, menemukan celah di pasar yang ramai, atau memeriksa sebuah negara sebelum Anda berekspansi ke sana. Kegunaan lainnya ada di bagian "Juga berguna untuk" di bawah.
 
-Ide hanya digugurkan berdasarkan bukti kuat. Adanya pesaing saja tidak pernah cukup: pasar yang ramai mendapat CROWDED (orang mau membayar untuk ini, Anda butuh keunggulan) beserta satu uji murah yang perlu dijalankan sebelum membangun, dan pasar yang ramai dengan celah yang didukung bukti mendapat PIVOT.
+Ide hanya digugurkan berdasarkan bukti kuat. Adanya pesaing saja tidak pernah cukup: pasar yang ramai mendapat CROWDED (orang mau membayar untuk ini, Anda butuh keunggulan atau sudut pandang yang lebih baik). Lalu skill ini menggali apa yang masih dikeluhkan pelanggan para pesaing, mengubah masalah itu menjadi sudut pandang baru, memeriksa yang terkuat sebagai ide tersendiri, dan menyebut satu uji murah yang perlu dijalankan sebelum membangun. Pasar yang ramai dengan celah yang didukung bukti mendapat PIVOT.
 
 Skill ini bekerja dengan Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot, dan agen lain apa pun yang bisa membaca `SKILL.md`, mencari di web, dan menjalankan Python.
 
@@ -63,7 +63,7 @@ Sebagian besar validator ide meminta LLM memberi skor 1 sampai 10 untuk ide Anda
 | "Ada beberapa pesaing" | Menghitung pesaing aktif yang menjual solusi untuk pekerjaan yang sama ke pembeli yang sama, satu per perusahaan |
 | Mencari dalam bahasa Inggris | Mencari dalam bahasa pembeli dan di marketplace lokal, toko aplikasi, situs lowongan kerja, serta berita pendanaan |
 | Pencarian yang gagal dibaca sebagai "tidak ada pesaing" | Pencarian yang gagal atau diblokir dihitung sebagai tidak diketahui, tidak pernah sebagai pasar kosong |
-| Pasar ramai berarti mati | Pasar ramai berarti CROWDED: permintaan sudah terbukti, Anda butuh keunggulan, dan skill ini menyebut uji murah yang bisa memastikannya. Segmen yang belum terlayani dan didukung bukti berarti PIVOT |
+| Pasar ramai berarti mati | Pasar ramai berarti CROWDED: permintaan sudah terbukti, dan skill ini menunjukkan di mana masih ada ruang. Ia menemukan apa yang masih dikeluhkan pelanggan, memeriksa sudut pandang yang muncul dari situ, dan menyebut uji murah yang bisa memastikannya. Segmen yang belum terlayani dan didukung bukti berarti PIVOT |
 | Setuju dengan Anda | Setiap KILL membutuhkan premortem terbalik dan argumen terkuat yang menentangnya |
 | Menebak siapa Anda | Menanyakan apa yang benar-benar dimiliki Anda atau perusahaan Anda, dan tidak pernah berasumsi. Keunggulan yang terbukti (pelanggan, pasokan, audiens) ikut menentukan peringkat ide tanpa membelokkan putusan |
 
@@ -85,6 +85,8 @@ ide Anda
    ▼
 4. Nilai       check.json: kill flag yang merujuk id bukti, wedge,
    │           keunggulan founder, uji berikutnya, premortem, pendapat berbeda
+   │           ramai: masalah yang masih dialami pelanggan → 3 sampai 5 sudut pandang
+   │                  → 2 terbaik diperiksa sebagai ide tersendiri
    ▼
 5. Hitung      kob.py verdict  →  KILL / PIVOT / CROWDED / UNKNOWN / SURVIVES
    │
@@ -100,12 +102,12 @@ Agen yang mencari dan membaca. Skrip yang menilai, jadi putusannya tidak bisa di
 |---|---|---|
 | **KILL** | Sebuah penghalang keras terkonfirmasi dengan sumber: platform yang dipakai pembeli sudah menyediakannya, satu pemain menguasai pekerjaan ini, ada aturan yang tidak bisa Anda lewati, atau ini jasa tenaga kerja, bukan produk | Arsipkan, dan catat apa yang akan membuat Anda melihatnya lagi |
 | **PIVOT** | Ramai atau dikuasai satu pemain, tetapi ada satu segmen yang terbukti belum terlayani | Jalankan uji berikutnya, lalu periksa ide yang lebih sempit |
-| **CROWDED** | Cukup banyak pesaing aktif dengan pelanggan nyata. Pembeli sudah membayar untuk ini, jadi pasarnya ada, tetapi tidak ditemukan segmen yang belum terlayani | Belum mati. Jalankan uji berikutnya yang disebutkan untuk melihat apakah keunggulan Anda nyata. Bangun hanya jika lolos |
+| **CROWDED** | Cukup banyak pesaing aktif dengan pelanggan nyata. Pembeli sudah membayar untuk ini, jadi pasarnya ada, tetapi tidak ditemukan segmen yang belum terlayani | Belum mati. Lihat dulu masalah dan sudut pandangnya: setiap sudut pandang punya putusannya sendiri. Lalu jalankan uji berikutnya untuk melihat apakah keunggulan atau sudut pandang Anda nyata. Bangun hanya jika lolos |
 | **UNKNOWN** | Ada hal penentu putusan yang tidak bisa ditemukan online, dan Anda belum memberitahukannya. Ini bukan lolos | Jawab pertanyaan yang diajukannya kepada Anda. Riset yang bisa dilakukannya sendiri tidak pernah berakhir di sini |
 | **SURVIVES** | Cakupan pencarian lengkap dan tidak ada yang mematikannya | Validasi lebih dalam dan percakapan dengan pembeli. Ini bukan lampu hijau |
 | **INCOMPLETE** | File bukti hilang atau formatnya rusak | Agen memperbaikinya lalu menjalankan putusan lagi |
 
-Lihat tiga run nyata, lengkap dengan semua file yang ditulis agen, di [examples](../../examples/README.md): ketiganya CROWDED, termasuk satu yang tadinya SURVIVES sampai v0.6.0 memeriksa pesaing globalnya dengan benar.
+Lihat tiga run nyata, lengkap dengan semua file yang ditulis agen, di [examples](../../examples/README.md): ketiganya CROWDED, masing-masing dengan masalah yang masih dialami pelanggannya dan dua sudut pandang yang diperiksa sebagai ide tersendiri.
 
 ### Kill flag
 
@@ -220,7 +222,7 @@ docs/USAGE.md               panduan penggunaan
 
 ## Status
 
-**v0.6.0** ([catatan perubahan](../../CHANGELOG.md)) menjalankan pemeriksaan pasar dalam bahasa pembeli, putusan, dan papan peringkat. Setiap putusan mencantumkan pesaing yang dihitung beserta tautan, harga, dan bukti penggunaan. Pasar yang ramai mendapat CROWDED, bukan KILL, beserta uji berikutnya dan keunggulan founder opsional yang didukung bukti. Ia menanyakan apa yang Anda punya untuk setiap ide, termasuk apakah Anda sudah menjangkau pembeli, dan menandai setiap uji berikutnya yang mengasumsikan hal itu. SURVIVES harus diraih: pesaing yang menjalankan tugas inti tetap dihitung meski tidak punya fitur tambahan Anda, dan alat global dihitung bila pembeli Anda bisa memakainya. Delapan paket wilayah: global, AS, Inggris dan UE, MENA, Amerika Latin, India, Asia Tenggara, dan Afrika. Bisa dipasang dengan `npx skills`, sebagai plugin Claude Code, atau sebagai ekstensi Gemini CLI. Berikutnya: tahap validasi mendalam yang mencakup bukti permintaan dan kesediaan membayar. Setelah itu, tahap uji di dunia nyata, dengan batas lulus yang ditulis sebelum uji.
+**v0.7.0** ([catatan perubahan](../../CHANGELOG.md)) menjalankan pemeriksaan pasar dalam bahasa pembeli, putusan, dan papan peringkat. Setiap putusan mencantumkan pesaing yang dihitung beserta tautan, harga, dan bukti penggunaan. Pasar yang ramai mendapat CROWDED, bukan KILL. Kini ia menggali apa yang masih dikeluhkan pelanggan para pesaing, mengubah masalah itu menjadi sudut pandang, dan memeriksa dua yang terbaik sebagai ide tersendiri, beserta uji berikutnya dan keunggulan founder opsional yang didukung bukti. Ia menanyakan apa yang Anda punya untuk setiap ide, termasuk apakah Anda sudah menjangkau pembeli, dan menandai setiap uji berikutnya yang mengasumsikan hal itu. SURVIVES harus diraih: pesaing yang menjalankan tugas inti tetap dihitung meski tidak punya fitur tambahan Anda, dan alat global dihitung bila pembeli Anda bisa memakainya. Delapan paket wilayah: global, AS, Inggris dan UE, MENA, Amerika Latin, India, Asia Tenggara, dan Afrika. Bisa dipasang dengan `npx skills`, sebagai plugin Claude Code, atau sebagai ekstensi Gemini CLI. Berikutnya: tahap validasi mendalam yang mencakup bukti permintaan dan kesediaan membayar. Setelah itu, tahap uji di dunia nyata, dengan batas lulus yang ditulis sebelum uji.
 
 ## Kredit
 

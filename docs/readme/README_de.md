@@ -29,7 +29,7 @@ kill-or-build ist ein Agent-Skill, der die Marktrecherche erledigt, bevor du dic
 
 Nutze es, um eine neue Idee zu prüfen, eine Liste von Ideen zu vergleichen, die Konkurrenz für ein Produkt zu erfassen, das du schon betreibst, eine Lücke in einem überfüllten Markt zu finden oder ein Land zu prüfen, bevor du dorthin expandierst. Weitere Einsatzmöglichkeiten findest du unten unter „Auch nützlich für“.
 
-Ideen werden nur bei harten Belegen getötet. Konkurrenz allein reicht nie: Ein überfüllter Markt bekommt CROWDED (Leute zahlen dafür, du brauchst einen Vorsprung) plus einen günstigen Test, den du vor dem Bauen machst, und ein überfüllter Markt mit einer belegten Lücke bekommt PIVOT.
+Ideen werden nur bei harten Belegen getötet. Konkurrenz allein reicht nie: Ein überfüllter Markt bekommt CROWDED (Leute zahlen dafür, du brauchst einen Vorsprung oder einen besseren Ansatz). Dann gräbt es nach dem, worüber sich die Kunden der Konkurrenz noch beschweren, macht aus diesen Problemen neue Ansätze, prüft die stärksten als eigene Ideen und nennt einen günstigen Test, den du vor dem Bauen machst. Ein überfüllter Markt mit einer belegten Lücke bekommt PIVOT.
 
 Es funktioniert mit Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot und jedem anderen Agenten, der eine `SKILL.md` lesen, im Web suchen und Python ausführen kann.
 
@@ -63,7 +63,7 @@ Die meisten Ideen-Validatoren lassen ein LLM deine Idee mit einer Note bis 10 be
 | „Es gibt einige Konkurrenten“ | Zählt aktive Konkurrenten, die dieselbe Aufgabe an denselben Käufer verkaufen, einen pro Firma |
 | Sucht auf Englisch | Sucht in den Sprachen der Käufer und auf lokalen Marktplätzen, in App-Stores, Jobbörsen und Finanzierungsnews |
 | Eine gescheiterte Suche gilt als „keine Konkurrenz“ | Eine gescheiterte oder blockierte Suche zählt als unbekannt, nie als leerer Markt |
-| Überfüllt heißt tot | Überfüllt heißt CROWDED: Die Nachfrage ist belegt, du brauchst einen Vorsprung, und es nennt den günstigen Test, der das klärt. Ein belegtes unversorgtes Segment heißt PIVOT |
+| Überfüllt heißt tot | Überfüllt heißt CROWDED: Die Nachfrage ist belegt, und es zeigt, wo noch Platz ist. Es findet, worüber sich Kunden noch beschweren, prüft die Ansätze, die daraus entstehen, und nennt den günstigen Test, der das klärt. Ein belegtes unversorgtes Segment heißt PIVOT |
 | Gibt dir recht | Jedes KILL braucht ein umgekehrtes Premortem und das stärkste Argument dagegen |
 | Rät, wer du bist | Fragt, was du oder deine Firma wirklich mitbringen, und nimmt nie etwas an. Ein belegter Vorteil (Kunden, Bezugsquellen, Publikum) hebt die Idee im Ranking, ohne das Urteil zu verbiegen |
 
@@ -85,6 +85,8 @@ deine Idee
    ▼
 4. Bewerten    check.json: Kill-Flags mit Verweis auf Beleg-IDs, Einstiegsnische,
    │           Gründervorteil, nächster Test, Premortem, Gegenrede
+   │           überfüllt: Probleme, die Kunden noch haben → 3 bis 5 Ansätze
+   │                      → die besten 2 als eigene Ideen geprüft
    ▼
 5. Berechnen   kob.py verdict  →  KILL / PIVOT / CROWDED / UNKNOWN / SURVIVES
    │
@@ -100,12 +102,12 @@ Der Agent sucht und liest. Das Skript urteilt, deshalb lässt sich das Urteil ni
 |---|---|---|
 | **KILL** | Ein harter Blocker ist mit Quellen bestätigt: Eine Plattform, die der Käufer nutzt, liefert es, ein Anbieter beherrscht die Aufgabe, eine Regel, an der du nicht vorbeikommst, oder es ist Arbeitszeit statt Produkt | Archivieren und notieren, was dich zu einem neuen Blick bewegen würde |
 | **PIVOT** | Überfüllt oder beherrscht, aber ein Segment ist nachweislich unversorgt | Den nächsten Test machen, dann die engere Idee prüfen |
-| **CROWDED** | Genug aktive Konkurrenten mit echten Kunden. Käufer zahlen schon dafür, es gibt also einen Markt, aber es wurde kein unversorgtes Segment gefunden | Nicht tot. Den genannten nächsten Test machen, um zu sehen, ob dein Vorsprung echt ist. Nur bauen, wenn er besteht |
+| **CROWDED** | Genug aktive Konkurrenten mit echten Kunden. Käufer zahlen schon dafür, es gibt also einen Markt, aber es wurde kein unversorgtes Segment gefunden | Nicht tot. Zuerst die Probleme und Ansätze ansehen: Jeder Ansatz bekommt sein eigenes Urteil. Dann den nächsten Test machen, um zu sehen, ob dein Vorsprung oder Ansatz echt ist. Nur bauen, wenn er besteht |
 | **UNKNOWN** | Etwas, das das Urteil entscheidet, ist online nicht zu finden, und du hast es noch nicht gesagt. Das ist kein Bestehen | Beantworte die Fragen, die es dir stellt. Recherche, die es selbst machen kann, landet nie hier |
 | **SURVIVES** | Volle Suchabdeckung, und nichts hat die Idee gekillt | Tiefere Validierung und Gespräche mit Käufern. Es ist kein „Go“ |
 | **INCOMPLETE** | Die Beleg-Dateien fehlen oder sind fehlerhaft | Der Agent korrigiert sie und berechnet das Urteil erneut |
 
-Drei echte Durchläufe mit allen Dateien, die der Agent geschrieben hat, findest du unter [examples](../../examples/README.md): alle drei CROWDED, darunter einer, der SURVIVES war, bis v0.6.0 seine globalen Konkurrenten richtig geprüft hat.
+Drei echte Durchläufe mit allen Dateien, die der Agent geschrieben hat, findest du unter [examples](../../examples/README.md): alle drei CROWDED, jeder mit den Problemen, die seine Kunden noch haben, und zwei Ansätzen, die als eigene Ideen geprüft wurden.
 
 ### Kill-Flags
 
@@ -220,7 +222,7 @@ docs/USAGE.md               Nutzungsanleitung
 
 ## Status
 
-**v0.6.0** ([Changelog](../../CHANGELOG.md)) macht die Marktprüfung in den Sprachen der Käufer, das Urteil und das Leaderboard. Jedes Urteil listet die gezählten Konkurrenten mit Link, Preis und Nutzung. Ein überfüllter Markt ist CROWDED, nicht KILL, mit einem nächsten Test und einem optionalen, belegten Gründervorteil. Es fragt für jede Idee, was du mitbringst, auch ob du die Käufer schon erreichst, und markiert jeden nächsten Test, der das voraussetzt. SURVIVES muss man sich verdienen: Konkurrenten, die die Kernaufgabe erledigen, zählen, auch wenn ihnen dein Extra fehlt, und globale Tools zählen, wenn deine Käufer sie nutzen können. Acht Regionspakete: global, USA, Großbritannien und EU, MENA, Lateinamerika, Indien, Südostasien und Afrika. Installation per `npx skills`, als Claude-Code-Plugin oder als Gemini-CLI-Erweiterung. Als Nächstes: eine Phase zur tieferen Validierung mit Nachfragebelegen und Zahlungsbereitschaft. Danach eine Testphase in der echten Welt, mit Erfolgskriterien, die vor dem Test feststehen.
+**v0.7.0** ([Changelog](../../CHANGELOG.md)) macht die Marktprüfung in den Sprachen der Käufer, das Urteil und das Leaderboard. Jedes Urteil listet die gezählten Konkurrenten mit Link, Preis und Nutzung. Ein überfüllter Markt ist CROWDED, nicht KILL. Jetzt gräbt es nach dem, worüber sich die Kunden der Konkurrenz noch beschweren, macht aus diesen Problemen Ansätze und prüft die besten zwei als eigene Ideen, dazu kommen ein nächster Test und ein optionaler, belegter Gründervorteil. Es fragt für jede Idee, was du mitbringst, auch ob du die Käufer schon erreichst, und markiert jeden nächsten Test, der das voraussetzt. SURVIVES muss man sich verdienen: Konkurrenten, die die Kernaufgabe erledigen, zählen, auch wenn ihnen dein Extra fehlt, und globale Tools zählen, wenn deine Käufer sie nutzen können. Acht Regionspakete: global, USA, Großbritannien und EU, MENA, Lateinamerika, Indien, Südostasien und Afrika. Installation per `npx skills`, als Claude-Code-Plugin oder als Gemini-CLI-Erweiterung. Als Nächstes: eine Phase zur tieferen Validierung mit Nachfragebelegen und Zahlungsbereitschaft. Danach eine Testphase in der echten Welt, mit Erfolgskriterien, die vor dem Test feststehen.
 
 ## Danksagung
 

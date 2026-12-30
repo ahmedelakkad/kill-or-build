@@ -29,7 +29,7 @@ kill-or-build é uma skill para agentes que faz a pesquisa de mercado antes de v
 
 Use para avaliar uma ideia nova, comparar uma lista de ideias, mapear concorrentes de um produto que você já tem, encontrar uma lacuna em um mercado lotado ou analisar um país antes de expandir para ele. Há mais usos em "Também é útil para", mais abaixo.
 
-Uma ideia só é descartada com evidências sólidas. Ter concorrentes nunca basta: um mercado lotado recebe CROWDED (as pessoas pagam por isso, você precisa de um diferencial) com um teste barato para fazer antes de construir, e um mercado lotado com uma lacuna comprovada recebe PIVOT.
+Uma ideia só é descartada com evidências sólidas. Ter concorrentes nunca basta: um mercado lotado recebe CROWDED (as pessoas pagam por isso, você precisa de um diferencial ou de um ângulo melhor). Depois ele investiga do que os clientes dos concorrentes ainda reclamam, transforma essas dores em novos ângulos, checa os mais fortes como ideias próprias e indica um teste barato para fazer antes de construir. Um mercado lotado com uma lacuna comprovada recebe PIVOT.
 
 Funciona com Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot e qualquer outro agente que consiga ler um `SKILL.md`, pesquisar na web e rodar Python.
 
@@ -63,7 +63,7 @@ A maioria dos validadores de ideias pede a um LLM que dê uma nota de 0 a 10 par
 | "Existem alguns concorrentes" | Conta os concorrentes ativos que fazem o mesmo trabalho para o mesmo comprador, um por empresa |
 | Pesquisa em inglês | Pesquisa nos idiomas do comprador e em marketplaces locais, lojas de apps, sites de vagas e notícias de investimento |
 | Uma pesquisa que falhou é lida como "sem concorrentes" | Uma pesquisa que falhou ou foi bloqueada conta como desconhecida, nunca como mercado vazio |
-| Lotado significa morto | Lotado significa CROWDED: a demanda está comprovada, você precisa de um diferencial, e ele indica o teste barato que resolve a questão. Um segmento não atendido comprovado por evidências significa PIVOT |
+| Lotado significa morto | Lotado significa CROWDED: a demanda está comprovada, e ele mostra onde há espaço. Ele descobre do que os clientes ainda reclamam, checa os ângulos que saem disso e indica o teste barato que resolve a questão. Um segmento não atendido comprovado por evidências significa PIVOT |
 | Concorda com você | Todo KILL precisa de um premortem reverso e do argumento mais forte contra ele |
 | Adivinha quem você é | Pergunta o que você ou sua empresa realmente têm e nunca supõe. Uma vantagem comprovada (clientes, fornecimento, audiência) sobe a ideia no ranking sem distorcer o veredito |
 
@@ -85,6 +85,8 @@ sua ideia
    ▼
 4. Julgamento  check.json: sinais de KILL citando ids de evidência, ponto de entrada,
    │           vantagem do fundador, próximo teste, premortem, contraponto
+   │           lotado: dores que os clientes ainda têm → 3 a 5 ângulos
+   │                   → os 2 melhores checados como ideias próprias
    ▼
 5. Cálculo     kob.py verdict  →  KILL / PIVOT / CROWDED / UNKNOWN / SURVIVES
    │
@@ -100,12 +102,12 @@ O agente faz a pesquisa e a leitura. O script faz o julgamento, então ninguém 
 |---|---|---|
 | **KILL** | Um bloqueio forte foi confirmado com fontes: uma plataforma que o comprador usa já oferece isso, um player domina o trabalho, uma regra que você não consegue superar, ou é mão de obra, não produto | Arquive e anote o que faria você olhar de novo |
 | **PIVOT** | Lotado ou dominado, mas há evidências de que um segmento não é atendido | Rode o próximo teste e depois verifique a ideia mais específica |
-| **CROWDED** | Concorrentes ativos suficientes com clientes reais. Os compradores já pagam por isso, então existe mercado, mas nenhum segmento não atendido foi encontrado | Não está morta. Rode o próximo teste indicado para ver se o seu diferencial é real. Construa só se passar |
+| **CROWDED** | Concorrentes ativos suficientes com clientes reais. Os compradores já pagam por isso, então existe mercado, mas nenhum segmento não atendido foi encontrado | Não está morta. Veja primeiro as dores e os ângulos: cada ângulo vem com o seu próprio veredito. Depois rode o próximo teste para ver se o seu diferencial ou ângulo é real. Construa só se passar |
 | **UNKNOWN** | Algo que decide o veredito não está na internet, e você ainda não contou. Não é aprovação | Responda às perguntas que ele faz. Pesquisa que ele mesmo pode fazer nunca acaba aqui |
 | **SURVIVES** | Cobertura de pesquisa completa e nada a matou | Validação mais profunda e conversas com compradores. Não é um "pode ir" |
 | **INCOMPLETE** | Os arquivos de evidências estão faltando ou malformados | O agente corrige e roda o veredito de novo |
 
-Veja três execuções reais, com todos os arquivos que o agente escreveu, em [examples](../../examples/README.md): os três são CROWDED, incluindo um que era SURVIVES até a v0.6.0 checar direito seus concorrentes globais.
+Veja três execuções reais, com todos os arquivos que o agente escreveu, em [examples](../../examples/README.md): os três são CROWDED, cada um com as dores que seus clientes ainda têm e dois ângulos checados como ideias próprias.
 
 ### Sinais de KILL
 
@@ -220,7 +222,7 @@ docs/USAGE.md               guia de uso
 
 ## Status
 
-A **v0.6.0** ([mudanças](../../CHANGELOG.md)) faz a verificação de mercado nos idiomas do comprador, o veredito e o ranking. Cada veredito lista os concorrentes contados com link, preço e adoção. Um mercado lotado recebe CROWDED, não KILL, com um próximo teste e um diferencial do fundador opcional, comprovado por evidências. Ele pergunta o que você tem para cada ideia, inclusive se você já alcança o comprador, e sinaliza qualquer próximo teste que pressuponha isso. Um SURVIVES precisa ser conquistado: concorrentes que fazem o trabalho principal contam mesmo sem o seu extra, e ferramentas globais contam quando seus compradores podem usá-las. Oito pacotes de região: global, EUA, Reino Unido e UE, MENA, América Latina, Índia, Sudeste Asiático e África. Instala com `npx skills`, como plugin do Claude Code ou como extensão do Gemini CLI. Próximo passo: uma etapa de validação profunda, cobrindo evidências de demanda e disposição para pagar. Depois, uma etapa de teste no mundo real, com critérios de aprovação escritos antes do teste.
+A **v0.7.0** ([mudanças](../../CHANGELOG.md)) faz a verificação de mercado nos idiomas do comprador, o veredito e o ranking. Cada veredito lista os concorrentes contados com link, preço e adoção. Um mercado lotado recebe CROWDED, não KILL. Agora ele investiga do que os clientes dos concorrentes ainda reclamam, transforma essas dores em ângulos e checa os dois melhores como ideias próprias, além de um próximo teste e um diferencial do fundador opcional, comprovado por evidências. Ele pergunta o que você tem para cada ideia, inclusive se você já alcança o comprador, e sinaliza qualquer próximo teste que pressuponha isso. Um SURVIVES precisa ser conquistado: concorrentes que fazem o trabalho principal contam mesmo sem o seu extra, e ferramentas globais contam quando seus compradores podem usá-las. Oito pacotes de região: global, EUA, Reino Unido e UE, MENA, América Latina, Índia, Sudeste Asiático e África. Instala com `npx skills`, como plugin do Claude Code ou como extensão do Gemini CLI. Próximo passo: uma etapa de validação profunda, cobrindo evidências de demanda e disposição para pagar. Depois, uma etapa de teste no mundo real, com critérios de aprovação escritos antes do teste.
 
 ## Créditos
 

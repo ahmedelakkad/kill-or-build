@@ -29,7 +29,7 @@ kill-or-build est un skill pour agents qui fait l'étude de marché avant que vo
 
 Servez-vous-en pour évaluer une nouvelle idée, comparer une liste d'idées, cartographier les concurrents d'un produit que vous gérez déjà, trouver un créneau dans un marché encombré ou étudier un pays avant de vous y développer. D'autres usages sont dans « Utile aussi pour » plus bas.
 
-Une idée n'est éliminée que sur des preuves solides. Avoir des concurrents ne suffit jamais : un marché encombré obtient CROWDED (les gens paient pour ça, il vous faut un avantage) avec un test peu coûteux à faire avant de construire, et un marché encombré avec un créneau prouvé obtient PIVOT.
+Une idée n'est éliminée que sur des preuves solides. Avoir des concurrents ne suffit jamais : un marché encombré obtient CROWDED (les gens paient pour ça, il vous faut un avantage ou une meilleure piste). Il cherche ensuite ce dont les clients des concurrents se plaignent encore, transforme ces problèmes en nouvelles pistes, vérifie les plus solides comme des idées à part entière et indique un test peu coûteux à faire avant de construire. Un marché encombré avec un créneau prouvé obtient PIVOT.
 
 Il fonctionne avec Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot et tout autre agent capable de lire un `SKILL.md`, de chercher sur le web et d'exécuter du Python.
 
@@ -63,7 +63,7 @@ La plupart des validateurs d'idées demandent à un LLM de noter votre idée sur
 | « Il y a quelques concurrents » | Compte les concurrents actifs qui font le même travail pour le même acheteur, un par entreprise |
 | Cherche en anglais | Cherche dans les langues de l'acheteur et sur les marketplaces locales, les app stores, les sites d'emploi et l'actualité des levées de fonds |
 | Une recherche ratée se lit comme « pas de concurrents » | Une recherche ratée ou bloquée compte comme inconnue, jamais comme un marché vide |
-| Encombré veut dire mort | Encombré veut dire CROWDED : la demande est prouvée, il vous faut un avantage, et il indique le test peu coûteux qui tranche. Un segment non servi preuves à l'appui veut dire PIVOT |
+| Encombré veut dire mort | Encombré veut dire CROWDED : la demande est prouvée, et il montre où il reste de la place. Il trouve ce dont les clients se plaignent encore, vérifie les pistes qui en sortent et indique le test peu coûteux qui tranche. Un segment non servi preuves à l'appui veut dire PIVOT |
 | Vous donne raison | Chaque KILL exige un premortem inversé et le meilleur argument contre lui |
 | Devine qui vous êtes | Demande ce que vous ou votre entreprise avez vraiment, et ne le suppose jamais. Un avantage prouvé (clients, approvisionnement, audience) fait monter l'idée au classement sans plier le verdict |
 
@@ -85,6 +85,8 @@ votre idée
    ▼
 4. Jugement    check.json : signaux KILL citant des ids de preuves, angle d'attaque,
    │           avantage du fondateur, prochain test, premortem, avis contraire
+   │           encombré : problèmes que les clients ont encore → 3 à 5 pistes
+   │                      → les 2 meilleures vérifiées comme idées à part entière
    ▼
 5. Calcul      kob.py verdict  →  KILL / PIVOT / CROWDED / UNKNOWN / SURVIVES
    │
@@ -100,12 +102,12 @@ L'agent cherche et lit. Le script juge, donc personne ne peut gonfler le verdict
 |---|---|---|
 | **KILL** | Un blocage fort est confirmé par des sources : une plateforme utilisée par l'acheteur le propose, un acteur domine ce travail, une règle que vous ne pouvez pas contourner, ou c'est de la main-d'œuvre, pas un produit | Archivez l'idée et notez ce qui vous ferait la réexaminer |
 | **PIVOT** | Encombré ou dominé, mais des preuves montrent qu'un segment n'est pas servi | Faites le prochain test, puis vérifiez l'idée resserrée |
-| **CROWDED** | Assez de concurrents actifs avec de vrais clients. Les acheteurs paient déjà pour ça, donc le marché existe, mais aucun segment non servi n'a été trouvé | Pas morte. Faites le prochain test qu'il indique pour voir si votre avantage est réel. Ne construisez que s'il réussit |
+| **CROWDED** | Assez de concurrents actifs avec de vrais clients. Les acheteurs paient déjà pour ça, donc le marché existe, mais aucun segment non servi n'a été trouvé | Pas morte. Regardez d'abord les problèmes et les pistes : chaque piste a son propre verdict. Puis faites le prochain test pour voir si votre avantage ou votre piste tient. Ne construisez que s'il réussit |
 | **UNKNOWN** | Un élément qui décide du verdict est introuvable en ligne, et vous ne l'avez pas encore donné. Ce n'est pas une réussite | Répondez aux questions qu'il vous pose. Les recherches qu'il peut faire lui-même ne finissent jamais ici |
 | **SURVIVES** | Couverture de recherche complète et rien ne l'a tuée | Validation plus poussée et échanges avec des acheteurs. Ce n'est pas un « go » |
 | **INCOMPLETE** | Les fichiers de preuves sont absents ou mal formés | L'agent les corrige et relance le verdict |
 
-Trois vrais passages, avec tous les fichiers écrits par l'agent, sont dans [examples](../../examples/README.md) : tous les trois CROWDED, dont un qui était SURVIVES jusqu'à ce que la v0.6.0 vérifie correctement ses concurrents mondiaux.
+Trois vrais passages, avec tous les fichiers écrits par l'agent, sont dans [examples](../../examples/README.md) : tous les trois CROWDED, chacun avec les problèmes que ses clients ont encore et deux pistes vérifiées comme des idées à part entière.
 
 ### Signaux KILL
 
@@ -220,7 +222,7 @@ docs/USAGE.md               guide d'utilisation
 
 ## Statut
 
-La **v0.6.0** ([journal des modifications](../../CHANGELOG.md)) fait la vérification du marché dans les langues de l'acheteur, le verdict et le classement. Chaque verdict liste les concurrents comptés avec lien, prix et adoption. Un marché encombré donne CROWDED, pas KILL, avec un prochain test et un avantage du fondateur facultatif, preuves à l'appui. Il vous demande ce que vous avez pour chaque idée, y compris si vous atteignez déjà l'acheteur, et signale tout prochain test qui le suppose. Un SURVIVES se mérite : les concurrents qui font le travail principal comptent même s'il leur manque votre petit plus, et les outils mondiaux comptent quand vos acheteurs peuvent les utiliser. Huit packs de région : global, États-Unis, Royaume-Uni et UE, MENA, Amérique latine, Inde, Asie du Sud-Est et Afrique. Il s'installe avec `npx skills`, comme plugin Claude Code ou comme extension Gemini CLI. Ensuite : une étape de validation approfondie, qui couvre les preuves de demande et la volonté de payer. Puis une étape de test en conditions réelles, avec des critères de réussite écrits avant le test.
+La **v0.7.0** ([journal des modifications](../../CHANGELOG.md)) fait la vérification du marché dans les langues de l'acheteur, le verdict et le classement. Chaque verdict liste les concurrents comptés avec lien, prix et adoption. Un marché encombré donne CROWDED, pas KILL. Il cherche maintenant ce dont les clients des concurrents se plaignent encore, transforme ces problèmes en pistes et vérifie les deux meilleures comme des idées à part entière, avec en plus un prochain test et un avantage du fondateur facultatif, preuves à l'appui. Il vous demande ce que vous avez pour chaque idée, y compris si vous atteignez déjà l'acheteur, et signale tout prochain test qui le suppose. Un SURVIVES se mérite : les concurrents qui font le travail principal comptent même s'il leur manque votre petit plus, et les outils mondiaux comptent quand vos acheteurs peuvent les utiliser. Huit packs de région : global, États-Unis, Royaume-Uni et UE, MENA, Amérique latine, Inde, Asie du Sud-Est et Afrique. Il s'installe avec `npx skills`, comme plugin Claude Code ou comme extension Gemini CLI. Ensuite : une étape de validation approfondie, qui couvre les preuves de demande et la volonté de payer. Puis une étape de test en conditions réelles, avec des critères de réussite écrits avant le test.
 
 ## Crédits
 

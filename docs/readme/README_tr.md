@@ -29,7 +29,7 @@ kill-or-build, bir fikre bağlanmadan önce pazar araştırmasını yapan bir aj
 
 Yeni bir fikri sınamak, bir fikir listesini karşılaştırmak, zaten yürüttüğünüz bir ürünün rakiplerini haritalamak, kalabalık bir pazarda boşluk bulmak ya da genişlemeden önce bir ülkeyi incelemek için kullanın. Diğer kullanım alanları aşağıda "Şunlar için de faydalı" bölümünde.
 
-Fikirler yalnızca sağlam kanıtla elenir. Rakiplerin olması asla yeterli değildir: kalabalık bir pazar CROWDED alır (insanlar bunun için para ödüyor, sizin bir avantaja ihtiyacınız var) ve geliştirmeden önce yapılacak ucuz bir test önerilir. Kanıtlanmış bir boşluğu olan kalabalık bir pazar ise PIVOT alır.
+Fikirler yalnızca sağlam kanıtla elenir. Rakiplerin olması asla yeterli değildir: kalabalık bir pazar CROWDED alır (insanlar bunun için para ödüyor, sizin bir avantaja ya da daha iyi bir açıya ihtiyacınız var). Ardından rakiplerin müşterilerinin hâlâ neden şikâyet ettiğini araştırır, bu sorunları yeni açılara dönüştürür, en güçlü açıları başlı başına birer fikir olarak kontrol eder ve geliştirmeden önce yapılacak ucuz bir test önerir. Kanıtlanmış bir boşluğu olan kalabalık bir pazar ise PIVOT alır.
 
 Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot ve bir `SKILL.md` dosyasını okuyabilen, web'de arama yapabilen ve Python çalıştırabilen diğer tüm ajanlarla çalışır.
 
@@ -63,7 +63,7 @@ Yeni misiniz? [Kurulum kılavuzu](../../docs/INSTALL.md) desteklenen tüm ajanla
 | "Bazı rakipler var" | Aynı işi aynı alıcıya satan aktif rakipleri, her şirketten bir tane olacak şekilde sayar |
 | İngilizce arar | Alıcının dillerinde ve yerel pazar yerlerinde, uygulama mağazalarında, iş ilanı sitelerinde ve yatırım haberlerinde arar |
 | Başarısız bir arama "rakip yok" diye okunur | Başarısız ya da engellenen bir arama bilinmiyor sayılır, asla boş pazar sayılmaz |
-| Kalabalık demek ölü demek | Kalabalık demek CROWDED demektir: talep kanıtlanmıştır, bir avantaja ihtiyacınız vardır ve meseleyi netleştirecek ucuz testi söyler. Hizmet almayan bir segment kanıtlanmışsa PIVOT demektir |
+| Kalabalık demek ölü demek | Kalabalık demek CROWDED demektir: talep kanıtlanmıştır ve nerede yer olduğunu gösterir. Müşterilerin hâlâ neden şikâyet ettiğini bulur, bundan çıkan açıları kontrol eder ve meseleyi netleştirecek ucuz testi söyler. Hizmet almayan bir segment kanıtlanmışsa PIVOT demektir |
 | Size hak verir | Her KILL için ters bir premortem ve ona karşı en güçlü argüman gerekir |
 | Kim olduğunuzu tahmin eder | Sizin ya da şirketinizin gerçekte neye sahip olduğunu sorar ve asla varsaymaz. Kanıtlanmış bir avantaj (müşteriler, tedarik, kitle) fikrin sıralamasını etkiler, ama kararı değiştirmez |
 
@@ -85,6 +85,8 @@ fikriniz
    ▼
 4. Yargı       check.json: kanıt kimliklerine atıf yapan kill bayrakları, giriş noktası,
    │           kurucu avantajı, sonraki test, premortem, karşı görüş
+   │           kalabalıksa: müşterilerin hâlâ yaşadığı sorunlar → 3 ila 5 açı
+   │                        → en iyi 2'si başlı başına fikir olarak kontrol edilir
    ▼
 5. Hesap       kob.py verdict  →  KILL / PIVOT / CROWDED / UNKNOWN / SURVIVES
    │
@@ -100,12 +102,12 @@ Arama ve okuma işini ajan yapar. Yargılama işini betik yapar, bu yüzden kara
 |---|---|---|
 | **KILL** | Kesin bir engel kaynaklarla doğrulandı: alıcının kullandığı bir platform bunu sunuyor, işi tek bir oyuncu sahipleniyor, aşamayacağınız bir kural var ya da bu bir ürün değil, emek | Arşivleyin ve sizi yeniden bakmaya neyin yönelteceğini not edin |
 | **PIVOT** | Kalabalık ya da tek bir oyuncunun elinde, ama bir segmentin hizmet almadığı kanıtlandı | Sonraki testi yapın, ardından daha dar fikri kontrol edin |
-| **CROWDED** | Gerçek müşterileri olan yeterince aktif rakip var. Alıcılar bunun için zaten ödüyor, yani bir pazar var, ama hizmet almayan bir segment bulunamadı | Ölü değil. Avantajınızın gerçek olup olmadığını görmek için önerilen sonraki testi yapın. Yalnızca geçerse geliştirin |
+| **CROWDED** | Gerçek müşterileri olan yeterince aktif rakip var. Alıcılar bunun için zaten ödüyor, yani bir pazar var, ama hizmet almayan bir segment bulunamadı | Ölü değil. Önce sorunlara ve açılara bakın: her açının kendi kararı vardır. Sonra avantajınızın ya da açınızın gerçek olup olmadığını görmek için sonraki testi yapın. Yalnızca geçerse geliştirin |
 | **UNKNOWN** | Kararı belirleyen bir şey internette bulunamıyor ve henüz siz de söylemediniz. Bu bir geçiş değil | Size sorduğu soruları yanıtlayın. Kendi yapabileceği araştırma asla burada kalmaz |
 | **SURVIVES** | Arama kapsamı tam ve hiçbir şey fikri öldürmedi | Daha derin doğrulama ve alıcılarla görüşmeler. Bu bir "başla" işareti değildir |
 | **INCOMPLETE** | Kanıt dosyaları eksik ya da hatalı | Ajan bunları düzeltir ve kararı yeniden çalıştırır |
 
-Ajanın yazdığı tüm dosyalarla birlikte üç gerçek çalıştırmayı [examples](../../examples/README.md) içinde görebilirsiniz: üçü de CROWDED; bunlardan biri, v0.6.0 küresel rakiplerini düzgünce kontrol edene kadar SURVIVES idi.
+Ajanın yazdığı tüm dosyalarla birlikte üç gerçek çalıştırmayı [examples](../../examples/README.md) içinde görebilirsiniz: üçü de CROWDED; her biri müşterilerinin hâlâ yaşadığı sorunları ve başlı başına fikir olarak kontrol edilmiş iki açıyı içeriyor.
 
 ### Kill bayrakları
 
@@ -220,7 +222,7 @@ docs/USAGE.md               kullanım kılavuzu
 
 ## Durum
 
-**v0.6.0** ([değişiklik günlüğü](../../CHANGELOG.md)), alıcının dillerinde pazar kontrolünü, kararı ve sıralama tablosunu yapar. Her karar, sayılan rakipleri bağlantı, fiyat ve kullanım kanıtıyla listeler. Kalabalık bir pazar KILL değil, CROWDED alır ve yanında bir sonraki test ile isteğe bağlı, kanıtlı bir kurucu avantajı gelir. Her fikir için, alıcıya zaten ulaşıp ulaşmadığınız da dahil olmak üzere neye sahip olduğunuzu sorar ve bunu varsayan her sonraki testi işaretler. SURVIVES hak edilerek alınır: temel işi yapan rakipler sizin ek özelliğiniz olmasa da sayılır, küresel araçlar da alıcılarınız kullanabiliyorsa sayılır. Sekiz bölge paketi: global, ABD, Birleşik Krallık ve AB, MENA, Latin Amerika, Hindistan, Güneydoğu Asya ve Afrika. `npx skills` ile, Claude Code eklentisi ya da Gemini CLI uzantısı olarak kurulur. Sırada, talep kanıtını ve ödeme isteğini kapsayan bir derin doğrulama aşaması var. Ardından, başarı ölçütleri testten önce yazılan gerçek dünya test aşaması gelecek.
+**v0.7.0** ([değişiklik günlüğü](../../CHANGELOG.md)), alıcının dillerinde pazar kontrolünü, kararı ve sıralama tablosunu yapar. Her karar, sayılan rakipleri bağlantı, fiyat ve kullanım kanıtıyla listeler. Kalabalık bir pazar KILL değil, CROWDED alır. Artık rakiplerin müşterilerinin hâlâ neden şikâyet ettiğini araştırır, bu sorunları açılara dönüştürür ve en iyi ikisini başlı başına birer fikir olarak kontrol eder; yanında bir sonraki test ile isteğe bağlı, kanıtlı bir kurucu avantajı gelir. Her fikir için, alıcıya zaten ulaşıp ulaşmadığınız da dahil olmak üzere neye sahip olduğunuzu sorar ve bunu varsayan her sonraki testi işaretler. SURVIVES hak edilerek alınır: temel işi yapan rakipler sizin ek özelliğiniz olmasa da sayılır, küresel araçlar da alıcılarınız kullanabiliyorsa sayılır. Sekiz bölge paketi: global, ABD, Birleşik Krallık ve AB, MENA, Latin Amerika, Hindistan, Güneydoğu Asya ve Afrika. `npx skills` ile, Claude Code eklentisi ya da Gemini CLI uzantısı olarak kurulur. Sırada, talep kanıtını ve ödeme isteğini kapsayan bir derin doğrulama aşaması var. Ardından, başarı ölçütleri testten önce yazılan gerçek dünya test aşaması gelecek.
 
 ## Teşekkürler
 

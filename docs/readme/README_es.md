@@ -29,7 +29,7 @@ kill-or-build es un skill para agentes que hace el estudio de mercado antes de q
 
 Úsalo para evaluar una idea nueva, comparar una lista de ideas, mapear la competencia de un producto que ya tienes, encontrar un hueco en un mercado concurrido o estudiar un país antes de expandirte a él. Hay más usos en "También sirve para", más abajo.
 
-Las ideas solo se descartan con evidencias sólidas. Tener competidores nunca basta: un mercado concurrido recibe CROWDED (la gente paga por esto, necesitas una ventaja) con una prueba barata que hacer antes de construir, y un mercado concurrido con un hueco respaldado por evidencias recibe PIVOT.
+Las ideas solo se descartan con evidencias sólidas. Tener competidores nunca basta: un mercado concurrido recibe CROWDED (la gente paga por esto, necesitas una ventaja o un ángulo mejor). Después investiga de qué se siguen quejando los clientes de los rivales, convierte esos problemas en ángulos nuevos, comprueba los más fuertes como ideas propias e indica una prueba barata que hacer antes de construir. Un mercado concurrido con un hueco respaldado por evidencias recibe PIVOT.
 
 Funciona con Hermes Agent, Claude Code, Codex, OpenCode, Gemini CLI, Cursor, GitHub Copilot y cualquier otro agente que pueda leer un `SKILL.md`, buscar en la web y ejecutar Python.
 
@@ -63,7 +63,7 @@ La mayoría de los validadores de ideas le piden a un LLM que puntúe tu idea so
 | "Hay algunos competidores" | Cuenta los rivales activos que hacen el mismo trabajo para el mismo comprador, uno por empresa |
 | Busca en inglés | Busca en los idiomas del comprador y en marketplaces locales, tiendas de apps, portales de empleo y noticias de financiación |
 | Una búsqueda fallida se lee como "sin competidores" | Una búsqueda fallida o bloqueada cuenta como desconocida, nunca como un mercado vacío |
-| Concurrido significa muerto | Concurrido significa CROWDED: la demanda está probada, necesitas una ventaja, y indica la prueba barata que lo decide. Un segmento desatendido respaldado por evidencias significa PIVOT |
+| Concurrido significa muerto | Concurrido significa CROWDED: la demanda está probada, y muestra dónde hay espacio. Encuentra de qué se siguen quejando los clientes, comprueba los ángulos que salen de ahí e indica la prueba barata que lo decide. Un segmento desatendido respaldado por evidencias significa PIVOT |
 | Te da la razón | Cada KILL necesita una premortem inversa y el argumento más fuerte en su contra |
 | Adivina quién eres | Pregunta qué tienes tú o tu empresa de verdad y nunca lo supone. Una ventaja demostrada (clientes, suministro, audiencia) sube la idea en la clasificación sin torcer el veredicto |
 
@@ -85,6 +85,8 @@ tu idea
    ▼
 4. Juicio      check.json: señales de KILL que citan ids de evidencia, cuña,
    │           ventaja del fundador, siguiente prueba, premortem, argumento en contra
+   │           concurrido: problemas que los clientes aún tienen → 3 a 5 ángulos
+   │                       → los 2 mejores, comprobados como ideas propias
    ▼
 5. Cálculo     kob.py verdict  →  KILL / PIVOT / CROWDED / UNKNOWN / SURVIVES
    │
@@ -100,12 +102,12 @@ El agente busca y lee. El script juzga, así que nadie puede maquillar el veredi
 |---|---|---|
 | **KILL** | Se confirma con fuentes un bloqueo duro: una plataforma que usa el comprador ya lo ofrece, un actor domina el trabajo, una norma que no puedes superar, o es mano de obra y no un producto | Archívala y anota qué te haría volver a mirarla |
 | **PIVOT** | Concurrido o dominado, pero hay evidencias de que un segmento está desatendido | Haz la siguiente prueba y luego comprueba la idea más acotada |
-| **CROWDED** | Suficientes rivales activos con clientes reales. Los compradores ya pagan por esto, así que hay mercado, pero no se encontró ningún segmento desatendido | No está muerta. Haz la siguiente prueba que indica para ver si tu ventaja es real. Construye solo si la supera |
+| **CROWDED** | Suficientes rivales activos con clientes reales. Los compradores ya pagan por esto, así que hay mercado, pero no se encontró ningún segmento desatendido | No está muerta. Mira primero los problemas y los ángulos: cada ángulo trae su propio veredicto. Luego haz la siguiente prueba para ver si tu ventaja o tu ángulo es real. Construye solo si la supera |
 | **UNKNOWN** | Algo que decide el veredicto no se encuentra en internet y aún no se lo has dicho. No es un aprobado | Responde las preguntas que te hace. La investigación que puede hacer por sí mismo nunca acaba aquí |
 | **SURVIVES** | Cobertura de búsqueda completa y nada la ha matado | Validación más profunda y conversaciones con compradores. No es un "adelante" |
 | **INCOMPLETE** | Faltan los archivos de evidencias o tienen un formato incorrecto | El agente los corrige y vuelve a calcular el veredicto |
 
-Mira tres ejecuciones reales, con todos los archivos que escribió el agente, en [examples](../../examples/README.md): las tres son CROWDED, incluida una que era SURVIVES hasta que la v0.6.0 comprobó bien sus rivales globales.
+Mira tres ejecuciones reales, con todos los archivos que escribió el agente, en [examples](../../examples/README.md): las tres son CROWDED, cada una con los problemas que sus clientes aún tienen y dos ángulos comprobados como ideas propias.
 
 ### Señales de KILL
 
@@ -220,7 +222,7 @@ docs/USAGE.md               guía de uso
 
 ## Estado
 
-La **v0.6.0** ([cambios](../../CHANGELOG.md)) hace la comprobación del mercado en los idiomas del comprador, el veredicto y la clasificación. Cada veredicto lista los rivales contados con enlace, precio y adopción. Un mercado concurrido es CROWDED, no KILL, con una siguiente prueba y una ventaja opcional del fundador respaldada por evidencias. Te pregunta qué tienes para cada idea, incluido si ya llegas al comprador, y señala cualquier siguiente prueba que lo dé por hecho. Un SURVIVES hay que ganárselo: los rivales que hacen el trabajo principal cuentan aunque no tengan tu extra, y las herramientas globales cuentan cuando tus compradores pueden usarlas. Ocho paquetes de región: global, EE. UU., Reino Unido y UE, MENA, América Latina, India, el Sudeste Asiático y África. Se instala con `npx skills`, como plugin de Claude Code o como extensión de Gemini CLI. Lo siguiente: una fase de validación profunda que cubre la evidencia de demanda y la disposición a pagar. Después, una fase de prueba en el mundo real, con criterios de éxito escritos antes de la prueba.
+La **v0.7.0** ([cambios](../../CHANGELOG.md)) hace la comprobación del mercado en los idiomas del comprador, el veredicto y la clasificación. Cada veredicto lista los rivales contados con enlace, precio y adopción. Un mercado concurrido es CROWDED, no KILL. Ahora investiga de qué se siguen quejando los clientes de los rivales, convierte esos problemas en ángulos y comprueba los dos mejores como ideas propias, además de una siguiente prueba y una ventaja opcional del fundador respaldada por evidencias. Te pregunta qué tienes para cada idea, incluido si ya llegas al comprador, y señala cualquier siguiente prueba que lo dé por hecho. Un SURVIVES hay que ganárselo: los rivales que hacen el trabajo principal cuentan aunque no tengan tu extra, y las herramientas globales cuentan cuando tus compradores pueden usarlas. Ocho paquetes de región: global, EE. UU., Reino Unido y UE, MENA, América Latina, India, el Sudeste Asiático y África. Se instala con `npx skills`, como plugin de Claude Code o como extensión de Gemini CLI. Lo siguiente: una fase de validación profunda que cubre la evidencia de demanda y la disposición a pagar. Después, una fase de prueba en el mundo real, con criterios de éxito escritos antes de la prueba.
 
 ## Créditos
 
