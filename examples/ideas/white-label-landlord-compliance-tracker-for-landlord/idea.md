@@ -21,7 +21,7 @@ For UK landlord associations, deposit schemes and landlord insurers who want to 
 ## Assumptions
 <!-- Answers to intake questions, or best guesses if the user said "just run it". Buyer / job / regions / core part / founder's angle.
      Also write the one-line reading here: "Checking: <job> for <buyer> in <regions>". -->
-- This is an angle of a "just run it" idea, checked by a subagent without a user to ask, so buyer, job and core are best guesses.
+- This is an angle of a "just run it" idea, checked by the agent without a user to ask, so buyer, job and core are best guesses.
 - **Buyer (the one change):** an organisation, not the landlord. UK landlord membership bodies (NRLA, TLA, local associations), the three tenancy deposit schemes (DPS, mydeposits, TDS) and landlord insurers. The end user stays the self-managing landlord with 1-5 properties in England.
 - **Job:** same as the parent (track RRA and safety deadlines, store evidence), delivered white-label or co-branded through the buyer.
 - **Model:** B2B licence or revenue share per member, not a consumer subscription.

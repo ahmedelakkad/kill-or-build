@@ -21,7 +21,7 @@ For self-managing landlords in England with 1-5 properties who must now win any 
 ## Assumptions
 <!-- Answers to intake questions, or best guesses if the user said "just run it". Buyer / job / regions / core part / founder's angle.
      Also write the one-line reading here: "Checking: <job> for <buyer> in <regions>". -->
-- This is an angle of a "just run it" idea, checked by a subagent without a user to ask, so buyer, job and core are best guesses.
+- This is an angle of a "just run it" idea, checked by the agent without a user to ask, so buyer, job and core are best guesses.
 - **Buyer:** same as the parent: individual private landlord in England, 1-5 let properties, self-managing. Pays personally.
 - **Job (the one change):** record proof of service (what, when, how, to whom, evidence) for statutory documents and notices (gas safety record, EICR, EPC, deposit prescribed information, Information Sheet, written statement, Section 13 and Section 8 notices) and export a dated evidence pack. Reminders and the obligation checklist are not the core here.
 - **Regions:** uk-eu (England) plus the global baseline. Same language choice as the parent.
