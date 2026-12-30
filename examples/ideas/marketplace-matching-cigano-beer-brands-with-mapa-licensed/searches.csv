@@ -1,0 +1,33 @@
+id,region,language,layer,query,tool,status,results_kept
+S1,global,en,competitor,contract brewing marketplace find host brewery,search,ok,2
+S2,global,en,competitor,platform connect beer brands with contract breweries spare capacity,search,ok,2
+S3,global,en,alternative,BrewBroker alternative contract brewing,search,ok,0
+S4,global,en,alternative,Capacity Tap vs BrewBroker,search,ok,0
+S5,global,en,platform,Brewbound marketplace contract brewing capacity listings,search,ok,1
+S6,global,en,platform,Untappd for Business contract brewing,search,ok,0
+S7,global,en,failure,contract brewing marketplace startup shut down,search,ok,1
+S8,global,en,failure,Capacity Tap contract brewing platform closed,search,ok,0
+S9,latam,pt,competitor,plataforma para encontrar cervejaria para produção cigana,search,ok,2
+S10,latam,pt,competitor,marketplace cervejaria cigana fábrica parceira capacidade ociosa,search,ok,1
+S11,latam,pt,competitor,site encontrar fábrica de cerveja para terceirizar produção da minha marca,search,ok,1
+S12,latam,pt,alternative,BrewBroker Brasil cervejaria cigana,search,ok,0
+S13,latam,pt,alternative,consultoria encontrar fábrica para cervejaria cigana,search,ok,1
+S14,latam,pt,workaround,grupo facebook cervejarias ciganas fábrica para produzir,search,ok,1
+S15,latam,pt,workaround,fábricas que produzem para cervejarias ciganas lista,search,ok,3
+S16,latam,pt,marketplace,site:mercadolivre.com.br produção terceirizada cerveja,search,ok,0
+S17,latam,pt,marketplace,OLX produção cerveja terceirizada fábrica,search,ok,1
+S18,latam,pt,funding,startup cervejaria cigana plataforma investimento,search,ok,0
+S19,latam,pt,funding,startup conecta cervejarias fábricas capta rodada,search,ok,2
+S20,latam,pt,regulatory,Decreto 12.709 terceirização produção bebida registro contratante MAPA,search,ok,1
+S21,latam,pt,regulatory,produção de cerveja fora da planta contrato registro MAPA orientação,search,ok,1
+S22,latam,en,competitor,Brazil contract brewing marketplace,search,ok,0
+S23,latam,en,competitor,gypsy brewing Brazil host brewery platform,search,ok,2
+S24,latam,en,alternative,BrewBroker Brazil OR Latin America contract brewing,search,ok,1
+S25,latam,pt,competitor,app conecta cervejeiro cigano a fábrica com capacidade ociosa,search,empty_verified,0
+S26,latam,pt,alternative,Abracerva fábricas disponíveis para produção cigana bolsa de capacidade,search,ok,0
+S27,latam,pt,workaround,encontre fábrica para sua cerveja cigana plataforma online orçamento várias fábricas,search,ok,2
+S28,latam,en,competitor,GrowinCo cerveja cervejaria comanufatura bebidas alcoólicas,search,ok,1
+S29,latam,pt,alternative,https://www.jb.com.br/economia/2019/04/996883-cervejaria-ambev-abre-as-portas-para-cervejeiros-ciganos-e-ofere,fetch,failed,0
+S30,global,en,competitor,https://www.craftbrewingbusiness.com/news/capacity-tap-wants-to-connect-craft-breweries-with-contract-brewers-here,fetch,failed,0
+S31,latam,pt,competitor,https://www.brewcontrol.app.br/,fetch,ok,1
+S32,latam,pt,competitor,"re-check of parent rival pages (beersales.com.br/modulos, bierheld.com.br, mkt.arbrain.com.br, inexsis.com.br/beer, beerops.com.br, beermash.com.br, mjcr.com.br/cervejariapro, pomumrastreabilidade.com.br, foambyte.com/pt-br, controle-de-barris.divtechdev.com.br, breww.com/pt-br/features)",fetch,ok,11

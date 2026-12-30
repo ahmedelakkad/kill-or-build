@@ -160,9 +160,9 @@
     "Omie"
   ],
   "coverage": {
-    "global/en": 8,
-    "latam/pt": 38,
-    "latam/en": 3
+    "global/en": 11,
+    "latam/pt": 47,
+    "latam/en": 6
   },
   "coverage_missing": [],
   "failed_searches": [
@@ -170,10 +170,12 @@
     "S99",
     "S102",
     "S106",
-    "S114"
+    "S114",
+    "S130",
+    "S131"
   ],
   "wedge": "",
-  "no_wedge_reason": "Every segment tried is already served: Imposto Seletivo small-producer paperwork (FazNota NF-e already applies the litres-of-alcohol reduction, E31); contract/cigano brewers (BrewControl sells a Cigano plan at R$129/mo, E6, and MAPA registration sits with the host plant, E33); Decreto 12.709 autocontrole records (Pomum checklist E13, BeerSales 'atenda ao Bloco K e MAPA' E1, Beer Mash 'Rastreabilidade MAPA' E9); nano/free tier (Foambyte free E16, Beer Mash no mandatory fee E9); Portuguese UI (all Brazilian vendors). No empty_verified search, demand row or review complaint was found.",
+  "no_wedge_reason": "Every segment tried is already served: Imposto Seletivo small-producer paperwork (FazNota NF-e already applies the litres-of-alcohol reduction, E31); contract/cigano brewers (BrewControl sells a Cigano plan at R$129/mo, E6, and MAPA registration sits with the host plant, E33); Decreto 12.709 autocontrole records (Pomum checklist E13, BeerSales 'atenda ao Bloco K e MAPA' E1, Beer Mash 'Rastreabilidade MAPA' E9); nano/free tier (Foambyte free E16, Beer Mash no mandatory fee E9); Portuguese UI (all Brazilian vendors). No gap signal for the parent's own job was found. The later demand and review rows (E41-E58) point to other jobs or buyers: see angles.",
   "founder_resources": "unknown",
   "open_questions": [],
   "questions_for_user": [
@@ -181,9 +183,124 @@
   ],
   "todo": [],
   "edge": "",
-  "next_test": "Before building: ask 10 responsaveis tecnicos (via Abracerva or MAPA consultancies) to show the last Decreto 12.709 autocontrole binder they produced and which software made it. Build only if most still assemble it by hand despite BeerSales/ArBrain, and 2+ will pre-pay or refer breweries.",
+  "next_test": "Before building: ask 10 responsaveis tecnicos (via Abracerva or MAPA consultancies) to show the last Decreto 12.709 autocontrole binder they produced and which software made it. Build only if most still assemble it by hand despite BeerSales/ArBrain, and 2+ will pre-pay or refer breweries. Angle check (2026-12-30): the two strongest angles both came out SURVIVES (contract-production records for host plants, 2 direct rivals; brand-to-plant matching, 0 direct rivals but tarpit and precedent-failure warnings). Run the host-plant test first: ask 10 plants that brew for cigano brands how they keep per-client records.",
   "classification_rule": "A rival is direct if it sells brewery production/batch management software to Brazilian craft breweries (Portuguese, Brazil-targeted); it need not generate every MAPA/tax document, because the buyer pays for the production-records job. Generic ERPs without a brewery module are adjacent. Global brewery software counts as same_buyer=yes only with a pt-BR UI or other Brazil targeting (evidence-rules.md), otherwise unclear.",
-  "checked_on": "2026-12-20",
+  "pivot_of": "",
+  "pains": [
+    {
+      "pain": "\"Ekos is absolute garbage for pretty much everything past seeing what beer is in what tank\": brewers keep brewing data in Excel or a second tool next to the ERP.",
+      "evidence": [
+        "E43",
+        "E44",
+        "E48"
+      ],
+      "rivals": [
+        "Ekos"
+      ],
+      "shared": false
+    },
+    {
+      "pain": "\"One day it stopped working, it's been like 4 months... no fix\": the phone apps for floor and keg work break or scale badly (Ekos, Ollie, Breww keg scanning).",
+      "evidence": [
+        "E41",
+        "E42",
+        "E47",
+        "E49"
+      ],
+      "rivals": [
+        "Breww",
+        "Ekos"
+      ],
+      "shared": true
+    },
+    {
+      "pain": "\"No reliable way to track which lots went into each batch\" while distributors and inspectors now ask for traceability records; some tools do not deduct used inventory.",
+      "evidence": [
+        "E58",
+        "E46"
+      ],
+      "rivals": [],
+      "shared": false
+    },
+    {
+      "pain": "\"You definitely need to be of a certain size\": a full brewery ERP cost one brewery about 3/4 of an employee.",
+      "evidence": [
+        "E45"
+      ],
+      "rivals": [],
+      "shared": false
+    },
+    {
+      "pain": "\"Busco cervejaria regularizada para produzir... qual a litragem mínima\": a new brand cannot easily find a MAPA-licensed plant that takes a small run.",
+      "evidence": [
+        "E54"
+      ],
+      "rivals": [],
+      "shared": false
+    }
+  ],
+  "angles": [
+    {
+      "angle": "Contract-production records for Brazilian host breweries that brew for cigano brands",
+      "change": "job",
+      "buyer": "Owner or production manager of a Brazilian brewery that brews under contract for cigano brands",
+      "evidence": [
+        "E54",
+        "E58",
+        "E56"
+      ],
+      "slug": "contract-production-records-for-brazilian-host-breweries",
+      "verdict": "SURVIVES",
+      "direct_same_buyer": 2,
+      "next_test": "Pick 10 Brazilian breweries that publicly offer production for cigano brands (start with E24-E28) and ask each how it keeps records per client brand today and what that costs in hours per month. Pass: 6 of 10 run it on spreadsheets or paper next to their ERP, and 3 agree to a paid pilot at a stated monthly price. Fail: most already use DIV KEG, Breww or an ERP module.",
+      "warnings": []
+    },
+    {
+      "angle": "Marketplace matching cigano beer brands with MAPA-licensed host breweries in Brazil",
+      "change": "model",
+      "buyer": "Owner of a small cigano (contract) beer brand in Brazil looking for a MAPA-licensed host brewery",
+      "evidence": [
+        "E54",
+        "E57"
+      ],
+      "slug": "marketplace-matching-cigano-beer-brands-with-mapa-licensed",
+      "verdict": "SURVIVES",
+      "direct_same_buyer": 0,
+      "next_test": "Run a free one-page listing of 20 MAPA-registered host plants that publish cigano offers (minimum run, packaging, region) for 4 weeks and see if small brands send requests. Pass: 15 or more real quote requests and 3 plants willing to pay per lead. Fail: few requests, or plants say they already have enough clients.",
+      "warnings": [
+        "tarpit",
+        "precedent_failure"
+      ]
+    },
+    {
+      "angle": "Lot-trace records that Brazilian beverage distributors collect from the small breweries they carry",
+      "change": "buyer",
+      "buyer": "Brazilian beer distributor that carries many small brands",
+      "evidence": [
+        "E58"
+      ],
+      "slug": "",
+      "verdict": "",
+      "direct_same_buyer": null,
+      "next_test": ""
+    },
+    {
+      "angle": "Brew-day and cellar log for breweries that keep their ERP for sales but record brewing in Excel",
+      "change": "job",
+      "buyer": "Head brewer of a small brewery that already runs a sales and inventory ERP",
+      "evidence": [
+        "E43",
+        "E44",
+        "E48"
+      ],
+      "slug": "",
+      "verdict": "",
+      "direct_same_buyer": null,
+      "next_test": ""
+    }
+  ],
+  "best_angle": "contract-production-records-for-brazilian-host-breweries",
+  "checked_on": "2026-12-30",
   "stale": false,
   "errors": [],
   "notes": [

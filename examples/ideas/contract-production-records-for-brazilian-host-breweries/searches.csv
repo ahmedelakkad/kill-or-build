@@ -1,0 +1,42 @@
+id,region,language,layer,query,tool,status,results_kept
+S1,global,en,competitor,contract brewing management software host brewery client brands,search,ok,1
+S2,global,en,competitor,brewery software contract production alternating proprietorship tracking,search,ok,1
+S3,global,en,competitor,contract brewer software track batches per client brand,search,ok,2
+S4,global,en,alternative,Breww contract brewing feature,search,ok,1
+S5,global,en,alternative,Ekos contract brewing client inventory,search,ok,1
+S6,global,en,platform,QuickBooks contract manufacturing customer owned inventory brewery,search,ok,0
+S7,global,en,platform,Odoo subcontracting brewery contract production,search,ok,1
+S8,global,en,failure,contract brewing software startup shut down,search,ok,0
+S9,global,en,failure,brewery contract production platform closed,search,ok,0
+S10,global,en,failure,https://broodoo.com/ (closure notice seen in snippet),fetch,failed,0
+S11,latam,pt,competitor,sistema para cervejaria que produz para ciganos controle por cliente,search,ok,1
+S12,latam,pt,competitor,software cervejaria clientes ciganos lotes industrialização por encomenda,search,ok,1
+S13,latam,pt,competitor,ERP cervejaria produção para terceiros nota fiscal industrialização por encomenda,search,ok,2
+S14,latam,pt,alternative,BeerSales produção para terceiros cervejaria cigana,search,ok,2
+S15,latam,pt,alternative,ArBrain BierHeld cervejaria cigana produção terceirizada,search,ok,2
+S16,latam,pt,workaround,planilha controle produção cervejaria cigana fábrica,search,ok,2
+S17,latam,pt,workaround,modelo contrato produção cerveja cigana fábrica controle de lotes,search,ok,1
+S18,latam,pt,marketplace,site:capterra.com.br cervejaria produção terceirizada,search,ok,0
+S19,latam,pt,marketplace,site:b2bstack.com.br ERP industrialização por encomenda,search,ok,0
+S20,latam,pt,funding,startup software cervejaria investimento 2026,search,ok,1
+S21,latam,pt,funding,startup gestão industrialização por encomenda capta,search,ok,0
+S22,latam,pt,regulatory,industrialização por encomenda cerveja CFOP 5124 IPI cervejaria,search,ok,0
+S23,latam,pt,regulatory,terceirização produção cerveja MAPA contratado registro responsabilidade,search,ok,2
+S24,latam,pt,demand,fábricas que produzem para cervejarias ciganas lista,search,ok,3
+S25,latam,pt,demand,encontre fábrica para sua cerveja cigana plataforma online orçamento várias fábricas,search,ok,2
+S26,latam,en,competitor,Brazil brewery software contract brewing gypsy clients,search,ok,0
+S27,latam,en,competitor,DIV KEG brewery software Brazil,search,ok,0
+S28,latam,en,alternative,Breww Brazil contract production,search,ok,1
+S29,latam,pt,competitor,https://www.controle-de-barris.divtechdev.com.br/,fetch,ok,1
+S30,latam,pt,competitor,https://beersales.com.br/modulos,fetch,ok,1
+S31,latam,pt,competitor,https://bierheld.com.br,fetch,ok,1
+S32,latam,pt,competitor,https://mkt.arbrain.com.br/erp-cervejaria,fetch,ok,1
+S33,latam,pt,competitor,https://www.brewcontrol.app.br/,fetch,ok,1
+S34,latam,pt,competitor,https://inexsis.com.br/beer,fetch,ok,1
+S35,latam,pt,competitor,https://beerops.com.br/,fetch,ok,1
+S36,latam,pt,competitor,https://beermash.com.br/manual.html,fetch,ok,1
+S37,latam,pt,competitor,https://mjcr.com.br/cervejariapro,fetch,ok,1
+S38,latam,pt,competitor,https://pomumrastreabilidade.com.br/segmentos/cervejarias,fetch,ok,1
+S39,latam,pt,competitor,https://foambyte.com/pt-br/,fetch,ok,1
+S40,latam,pt,competitor,https://breww.com/pt-br/features,fetch,ok,1
+S41,latam,pt,regulatory,https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12709.htm (browser),fetch,ok,1

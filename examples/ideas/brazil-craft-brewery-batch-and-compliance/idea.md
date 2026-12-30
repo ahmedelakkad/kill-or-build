@@ -39,6 +39,8 @@ Unknown (not provided)
 - Breww and Foambyte were set same_buyer=yes only because they have a pt-BR UI (evidence-rules.md). Neither shows Brazilian fiscal support. Dropping them still leaves 10 Brazil-native direct rivals, so the verdict doesn't change.
 - INEXSIS and DIV KEG have stage=unknown because they're demo-only with no customers shown. Excluding them changes nothing either.
 - Wedges tried (IS small-producer paperwork, cigano brewers, Decreto 12.709 autocontrole, free/nano tier) are listed in check.json `why_unserved`.
+- Pains (2026-12-30): no public complaints were found about the Brazilian brewery ERPs. E-Get, the maker of BeerSales, has no Reclame Aqui complaints (E52), and the Reclame Aqui searches for BierHeld and ArBrain were blocked (S130, S131). The complaints found are about US tools: Ekos users keep brewing data in Excel (E43, E44, E48), phone apps break (E41, E42, E47, E49), and small breweries cannot trace lots that distributors now ask for (E58).
+- Angles: the one Brazilian demand row is a new brand looking for a licensed plant with a small minimum run (E54). That points to the cigano side of the market. Two angles were checked as their own ideas: contract-production records for host plants (SURVIVES, 2 direct rivals) and a brand-to-plant marketplace (SURVIVES, 0 direct rivals, but tarpit and precedent-failure warnings). kob.py lists the marketplace as best_angle because it has fewer rivals. The host-plant records angle is the safer next test, because the marketplace model already failed once at BrewBroker.
 
 ## Adjacent opportunities
 <!-- Bigger or different ideas noticed during research. They do not change this idea's verdict. -->

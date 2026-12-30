@@ -1,0 +1,52 @@
+id,region,language,layer,query,tool,status,results_kept
+S1,global,en,competitor,white label landlord compliance software,search,ok,4
+S2,global,en,competitor,landlord compliance app partner programme associations insurers members,search,ok,3
+S3,global,en,competitor,"""white label"" landlord compliance UK insurer OR ""deposit scheme"" OR association",search,ok,1
+S4,global,en,alternative,Kamma property compliance alternative,search,ok,0
+S5,global,en,alternative,Landlord Association ORBIT software vs NRLA,search,ok,2
+S6,global,en,platform,NRLA landlord compliance tool members portal,search,ok,1
+S7,global,en,platform,mydeposits landlord compliance tool certificates,search,ok,1
+S8,global,en,failure,landlord association software partnership ended shut down,search,ok,1
+S9,uk-eu,en,competitor,white label landlord compliance platform UK insurers lenders,search,ok,1
+S10,uk-eu,en,competitor,tenancy deposit scheme landlord compliance tracker UK TDS DPS,search,ok,0
+S11,uk-eu,en,competitor,landlord insurance compliance hub UK certificate reminders policyholders,search,ok,0
+S12,uk-eu,en,competitor,landlord compliance software partnership buy-to-let lender 2026 landlords free access,search,ok,1
+S13,uk-eu,en,alternative,Kamma vs Goodlord compliance UK,search,ok,0
+S14,uk-eu,en,alternative,Landlord Studio partnership UK landlord association members discount,search,ok,2
+S15,uk-eu,en,alternative,Hammock partnership landlord association members,search,ok,2
+S16,uk-eu,en,workaround,landlord association member benefits compliance checklist UK,search,ok,1
+S17,uk-eu,en,workaround,Total Landlord insurance compliance hub app,search,ok,1
+S18,uk-eu,en,workaround,DPS deposit protection service landlord portal compliance reminders,search,ok,1
+S19,uk-eu,en,marketplace,site:g2.com property compliance software UK white label,search,ok,0
+S20,uk-eu,en,marketplace,Propertymark landlord compliance software partner members offer,search,ok,1
+S21,uk-eu,en,funding,Kamma raises funding compliance lenders landlords,search,ok,1
+S22,uk-eu,en,funding,landlord compliance API startup raises UK,search,ok,0
+S23,uk-eu,en,regulatory,landlord ombudsman scheme administrator England membership 2028,search,ok,1
+S24,uk-eu,en,regulatory,PRS database API third party software GOV.UK register your rental property,search,ok,1
+S25,uk-eu,en,competitor,fetch https://leasebase.ai/partners,fetch,ok,1
+S26,uk-eu,en,competitor,fetch https://properlease.app/partners,fetch,ok,1
+S27,uk-eu,en,competitor,fetch https://www.rentersrightsact2025.co.uk/white-label,fetch,ok,1
+S28,uk-eu,en,competitor,fetch https://clearnextai.com/whitelabel.html,fetch,ok,1
+S29,uk-eu,en,competitor,fetch https://www.comprent.co.uk/agencies,fetch,ok,1
+S30,uk-eu,en,competitor,fetch https://www.propworth.co.uk/,fetch,ok,1
+S31,uk-eu,en,competitor,fetch https://nrla.org.uk/services/portfolio,fetch,ok,1
+S32,uk-eu,en,competitor,fetch https://nrla.org.uk/services/property-management/landlord-vision,fetch,ok,1
+S33,uk-eu,en,competitor,fetch https://nrla.org.uk/services/deposit-protection/mydeposits,fetch,ok,1
+S34,uk-eu,en,competitor,fetch https://mydeposits.co.uk/nrla,fetch,ok,1
+S35,uk-eu,en,competitor,fetch https://www.totalproperty.co.uk/,fetch,ok,1
+S36,uk-eu,en,competitor,fetch https://landlordassociation.org.uk/about-us,fetch,ok,1
+S37,uk-eu,en,competitor,fetch https://landlordassociation.org.uk/orbit-suite,fetch,ok,1
+S38,uk-eu,en,competitor,fetch https://landlordassociation.org.uk/insurance-partners,fetch,ok,1
+S39,uk-eu,en,competitor,fetch https://www.depositprotection.com/how-to-use-our-service/during-tenancy/your-personalised-account-dashboard,fetch,ok,1
+S40,uk-eu,en,competitor,fetch https://landlordstudio.com/uk/partners/habito,fetch,ok,1
+S41,uk-eu,en,competitor,fetch https://landlordstudio.com/uk/campaigns/bmmortgages,fetch,ok,1
+S42,uk-eu,en,competitor,fetch https://www.propertymark.co.uk/membership/industry-suppliers/hammock.html,fetch,ok,1
+S43,uk-eu,en,competitor,fetch https://scottishlandlords.com/resources/suppliers-and-discounts/hammock,fetch,ok,1
+S44,uk-eu,en,competitor,fetch https://www.augustapp.com/features/compliance,fetch,ok,1
+S45,uk-eu,en,competitor,fetch https://letcompliance.com/landlord-record-keeping,fetch,ok,1
+S46,uk-eu,en,competitor,fetch https://www.uktech.news/proptech/kamma-funding-20230822,fetch,ok,1
+S47,uk-eu,en,competitor,fetch https://www.gov.uk/government/publications/renters-rights-act-2025-implementation-roadmap/implementing-the-renters-rights-act-2025-our-roadmap-for-reforming-the-private-rented-sector,fetch,ok,1
+S48,uk-eu,en,competitor,fetch https://within28.uk/guides/prs-database-api-bulk-upload,fetch,ok,1
+S49,uk-eu,en,competitor,fetch https://www.capterra.co.uk/software/182473/landlord-studio,fetch,ok,1
+S50,uk-eu,en,competitor,fetch https://www.trustpilot.com/review/landlordvision.co.uk?stars=1&stars=2&stars=3,fetch,ok,1
+S51,uk-eu,en,competitor,fetch https://reddit.com/r/uklandlords/comments/1mjim4w/compliance_monitoring_app,fetch,ok,1

@@ -1,0 +1,159 @@
+{
+  "slug": "contract-production-records-for-brazilian-host-breweries",
+  "title": "Contract-production records for Brazilian host breweries that brew for cigano brands",
+  "regions": [
+    "global",
+    "latam"
+  ],
+  "verdict": "SURVIVES",
+  "confirmed_kill_flags": [],
+  "crowded": false,
+  "market_shape": "",
+  "unsupported_kill_flags": [],
+  "unknown_kill_flags": [],
+  "warnings": [],
+  "direct_same_buyer": 2,
+  "direct_with_traction": 0,
+  "direct_names": [
+    "DIV KEG",
+    "Breww"
+  ],
+  "direct_rivals": [
+    {
+      "name": "DIV KEG",
+      "url": "https://www.controle-de-barris.divtechdev.com.br/",
+      "price": "",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E1"
+      ]
+    },
+    {
+      "name": "Breww",
+      "url": "https://breww.com/pt-br/features",
+      "price": "from £29.99/month (Capterra Brasil)",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E2"
+      ]
+    }
+  ],
+  "prelaunch_rivals": [],
+  "platform_native": [],
+  "platform_overlap": [],
+  "coverage": {
+    "global/en": 9,
+    "latam/pt": 15,
+    "latam/en": 3
+  },
+  "coverage_missing": [],
+  "failed_searches": [
+    "S10"
+  ],
+  "wedge": "",
+  "no_wedge_reason": "No gap signal yet: no empty_verified search, demand row or review complaint from host breweries. The open space is the Brazilian fiscal and MAPA side (industrialização por encomenda notes, who holds each registration), which Breww does not name (E2) and DIV KEG does not detail (E1).",
+  "founder_resources": "unknown",
+  "open_questions": [],
+  "questions_for_user": [
+    "What do you or your company already have for this idea: skills, team, budget, customers, supply, audience or partners?"
+  ],
+  "todo": [],
+  "edge": "",
+  "next_test": "Pick 10 Brazilian breweries that publicly offer production for cigano brands (start with E24-E28) and ask each how it keeps records per client brand today and what that costs in hours per month. Pass: 6 of 10 run it on spreadsheets or paper next to their ERP, and 3 agree to a paid pilot at a stated monthly price. Fail: most already use DIV KEG, Breww or an ERP module.",
+  "classification_rule": "A rival is direct if it sells software that runs contract production for client brands (client-owned inputs, per-client batches or a client view) to Brazilian breweries (pt-BR UI or Brazil focus). Parent rivals that sell own-brand brewery records to the same breweries are adjacent; generic ERPs with industrialização por encomenda are indirect.",
+  "pivot_of": "brazil-craft-brewery-batch-and-compliance",
+  "pains": [],
+  "angles": [],
+  "best_angle": "",
+  "checked_on": "2026-12-30",
+  "stale": false,
+  "errors": [],
+  "notes": [
+    "region pack 'latam' is an unverified draft",
+    "languages for 'latam' set by idea.md: pt, en (pack lists pt, es, en)",
+    "1 counted rival(s) have stage=unknown and count as live: DIV KEG. Mark them prelaunch or dead if that is what they are",
+    "founder resources unknown: no edge, reach or capability was judged. Ask the user before acting on this verdict; the next test should start by confirming what they have",
+    "SURVIVES with 10 same-buyer rivals explained as not direct in 'not_direct'. Say so in the report"
+  ],
+  "flags": {
+    "platform_native": {
+      "status": "not_found",
+      "evidence": [
+        "E16",
+        "E17",
+        "E18"
+      ],
+      "note": "Generic ERPs (Maxiprod, Senior, Odoo) handle the fiscal flow of production for third parties, but they have no brewing records and are not the host brewery's system of record. Partial overlap only."
+    },
+    "saturated": {
+      "status": "not_found",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "note": "2 live same-buyer rivals (threshold 5)"
+    },
+    "dominant_incumbent": {
+      "status": "not_found",
+      "evidence": [
+        "E2",
+        "E1",
+        "E9"
+      ],
+      "note": "No player owns contract-production records for Brazilian breweries. Breww offers it in pt-BR but without Brazilian tax; DIV KEG shows no customers; BrewControl serves the cigano brand side."
+    },
+    "done_for_you_labour": {
+      "status": "not_found",
+      "evidence": [
+        "E19"
+      ],
+      "note": "The angle is a product. SpiderHunts shows the labour version (a custom portal per brewery), which is not this."
+    },
+    "regulatory_blocker": {
+      "status": "not_found",
+      "evidence": [
+        "E21",
+        "E22"
+      ],
+      "note": "No licence is needed to sell record software. Decreto 12.709 art. 116 allows outsourced production and makes both parties responsible, and MAPA says the host plant holds the product registration, which creates the record burden."
+    },
+    "tarpit": {
+      "status": "not_found",
+      "evidence": [
+        "E2",
+        "E21"
+      ],
+      "note": "Close to a tarpit: it is a feature that Breww and DIV KEG already sell inside a full ERP, and Brazilian ERPs could add it. The why-now is Decreto 12.709/2025 art. 116 on outsourced production, so the rule as written is not met."
+    },
+    "precedent_failure": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "Failure searches (S8, S9) found no shut-down contract-production software; BrooDoo's page could not be fetched (S10)."
+    },
+    "platform_dependency": {
+      "status": "not_found",
+      "evidence": [
+        "E17"
+      ],
+      "note": "Depends on public NF-e and SIPEAGRO systems, not on one private platform."
+    },
+    "ai_commodity": {
+      "status": "not_found",
+      "evidence": [
+        "E20"
+      ],
+      "note": "A chatbot can draft a spreadsheet like the Cenini one, but it cannot be the shared record a host plant and its client brands both rely on."
+    },
+    "unreachable_buyer": {
+      "status": "unknown",
+      "evidence": [
+        "E24",
+        "E25",
+        "E27"
+      ],
+      "note": "Host plants publish 'produza conosco' pages with contact details, so the buyer is findable. Founder resources are unknown, so reach was not judged."
+    }
+  }
+}

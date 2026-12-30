@@ -662,6 +662,10 @@ def compute(idea_dir, ws=None, today=None):
         errors.append("check.json 'pains' must be a list of objects")
         pains_in = []
     pains_out, pain_problems = [], []
+    # A rival is a company logged as selling this or a nearby job, on a row that isn't itself a review.
+    rival_keys = {norm(r.get("company")) for r in evidence
+                  if r.get("kind") in ("direct", "adjacent", "indirect") and r.get("source_type") != "review"
+                  and norm(r.get("company"))} | set(direct)
     for i, p in enumerate(pains_in):
         if not isinstance(p, dict):
             pain_problems.append(f"pains[{i}] must be an object")
@@ -680,9 +684,13 @@ def compute(idea_dir, ws=None, today=None):
         if not quotes:
             pain_problems.append(f"pain '{name}' cites no complaint: cite review rows (source_type review) whose "
                                  "claim quotes a customer, or demand rows")
-        about = sorted({norm(ev_by_id[x].get("company")) or domain_of(ev_by_id[x].get("url", "")) for x in quotes})
-        pains_out.append({"pain": text, "evidence": ids, "rivals": [x for x in about if x],
-                          "shared": len([x for x in about if x]) >= 2})
+        # Shared = customers of 2+ different rivals say it. Forums, news and demand posts are sources, not rivals.
+        about = {}
+        for x in quotes:
+            r = ev_by_id[x]
+            if r.get("source_type") == "review" and norm(r.get("company")) in rival_keys:
+                about.setdefault(norm(r.get("company")), r.get("company").strip())
+        pains_out.append({"pain": text, "evidence": ids, "rivals": sorted(about.values()), "shared": len(about) >= 2})
     pain_cells = []
     for region, lang in lang_cells:
         n = sum(1 for s in searches if s.get("region") == region and s.get("language") == lang
@@ -740,7 +748,7 @@ def compute(idea_dir, ws=None, today=None):
             else:
                 c = compute(cdir, ws, today)
                 out.update(verdict=c["verdict"], direct_same_buyer=c.get("direct_same_buyer"),
-                           next_test=c.get("next_test", ""))
+                           next_test=c.get("next_test", ""), warnings=c.get("warnings", []))
                 if c["verdict"] == "INCOMPLETE":
                     angle_problems.append(f"angle '{slug}' isn't finished: " + "; ".join(c.get("errors", [])[:2]))
         angles_out.append(out)
@@ -795,8 +803,9 @@ def compute(idea_dir, ws=None, today=None):
             verdict = "INCOMPLETE"
     elif angle_problems and angles_in:
         notes.extend(angle_problems)
+    # Same order as the leaderboard: verdict, then fewer confirmed warnings (tarpit, past failures), then fewer rivals.
     best = sorted((o for o in angles_out if o["verdict"] and o["verdict"] != "INCOMPLETE"),
-                  key=lambda o: (TIER[o["verdict"]], o["direct_same_buyer"] or 0))
+                  key=lambda o: (TIER[o["verdict"]], len(o.get("warnings") or []), o["direct_same_buyer"] or 0))
 
     dates = [r.get("checked_on") for r in evidence if r.get("checked_on")]
     checked = check.get("checked_on") or (max(dates) if dates else "")
@@ -873,6 +882,7 @@ def cmd_new(a):
         if not (parent / "idea.md").exists():
             print(json.dumps({"error": f"no idea '{a.pivot_of}' in {ws / 'ideas'}"}))
             return 2
+    a.regions_from_parent = a.regions is None and parent is not None
     if a.regions is None:
         a.regions = ", ".join(read_frontmatter(parent / "idea.md")[0].get("regions") or []) if parent else "global"
     d.mkdir(parents=True)
@@ -884,6 +894,9 @@ def cmd_new(a):
     if parent:
         # Same founder, so their stated resources carry over. Reach to this angle's buyer is never assumed.
         tpl = tpl.replace("pivot_of:\n", f"pivot_of: {a.pivot_of}\n", 1)
+        langs = read_frontmatter(parent / "idea.md")[0].get("languages") or []
+        if langs and a.regions_from_parent:
+            tpl = tpl.replace("languages: []\n", f"languages: [{', '.join(langs)}]\n", 1)
         said = section_text(parent / "idea.md", "Founder resources")
         if not said or said.lower().startswith("unknown"):
             block = "Unknown (not provided)"

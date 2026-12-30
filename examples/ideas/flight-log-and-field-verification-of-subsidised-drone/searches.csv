@@ -1,0 +1,36 @@
+id,region,language,layer,query,tool,status,results_kept
+S1,global,en,competitor,aerial application verification software government program as-applied proof,search,ok,0
+S2,global,en,competitor,drone spraying subsidy verification flight data platform government China 植保无人机 作业 补贴 核查 平台,search,ok,2
+S3,global,en,alternative,FarmRaise government program verification payments,search,ok,1
+S4,global,en,alternative,GPS map camera app geo tagged photo agriculture scheme proof spraying,search,ok,1
+S5,global,en,platform,DJI agriculture platform government subsidy verification operation area data,search,ok,1
+S6,global,en,failure,agricultural program verification software startup shut down,search,ok,0
+S7,global,en,competitor,"fetch xa.com/news/official/xplanet/284, repair.dji.com 统防统治 article, nmj.bynr.gov.cn 杭锦后旗 一喷多促, docs.planet.com geotagged photo application, farmraise.com/government-solutions",fetch,ok,5
+S8,india,en,competitor,state agriculture department drone spraying monitoring dashboard India tender,search,ok,3
+S9,india,en,competitor,drone spray monitoring software government India real time tracking acres sprayed dashboard,search,ok,3
+S10,india,en,competitor,Skylark Drones government drone spraying programme monitoring,search,ok,1
+S11,india,en,competitor,namodronedidi.da.gov.in drone portal live tracking spraying,search,ok,1
+S12,india,en,competitor,fetch https://namodronedidi.da.gov.in/ (HTTP 403),fetch,failed,0
+S13,india,en,competitor,fetch https://www.dronemissionops.com/agri (no readable text),fetch,failed,0
+S14,india,en,competitor,"fetch agridrone.ecorprx.com/app, krishijagran PDRL AeroGCS Enterprise, siliconindia Skylark DMO-AG, skyspray.in government programmes page, play.google.com in.book.drone",fetch,ok,5
+S15,india,en,alternative,Sky Spray government programme drone spraying alternative India,search,ok,1
+S16,india,en,alternative,Andhra Pradesh drone corporation spraying monitoring app,search,ok,2
+S17,india,en,alternative,fetch thehindu.com AI to help check genuineness of farm data in A.P. and appgoblin com.edrones.user,fetch,ok,2
+S18,india,en,marketplace,site:play.google.com drone spraying monitoring government officers app India,search,ok,2
+S19,india,en,marketplace,GeM drone spraying services bid monitoring geo tagged report,search,ok,0
+S20,india,en,marketplace,Google Play India agriculture department drone spraying verification app officers,search,ok,0
+S21,india,en,funding,drone spraying software startup funding India 2026 raises,search,ok,1
+S22,india,en,funding,agri drone platform India seed funding 2026 Inc42,search,ok,0
+S23,india,en,regulatory,GeM startup relaxation prior experience turnover DPIIT services,search,ok,1
+S24,india,en,regulatory,GeM mandatory procurement software services state government department rules,search,ok,0
+S25,india,en,regulatory,Digital Personal Data Protection Act farmer data agriculture department vendor,search,ok,0
+S26,india,en,regulatory,drone service provider empanelment state agriculture department per acre spraying tender India 2026,search,ok,1
+S27,india,en,demand,drone spraying scheme irregularities inquiry India acres fake,search,ok,0
+S28,india,en,demand,"fetch tender247 Gujarat multispraying copter operator dashboard tender, skillcouncils tender 1994, thehindu Telangana drone spraying monitoring pilot",fetch,ok,3
+S29,india,en,failure,drone spraying marketplace India shut down startup,search,ok,1
+S30,india,hi,competitor,ड्रोन छिड़काव निगरानी पोर्टल कृषि विभाग,search,ok,1
+S31,india,hi,competitor,ड्रोन से छिड़काव सत्यापन जियो टैग फोटो पोर्टल कृषि समन्वयक,search,ok,0
+S32,india,hi,demand,ड्रोन छिड़काव घोटाला जांच फ्लाइट लॉग,search,ok,3
+S33,india,hi,workaround,जियो टैग फोटो ऐप खेत छिड़काव प्रमाण,search,ok,1
+S34,india,hi,regulatory,ड्रोन छिड़काव सेवा प्रदाता शर्तें निविदा डीजीसीए प्रमाणपत्र,search,ok,0
+S35,india,hi,demand,"fetch livehindustan Biharsharif drone spraying scandal story and Nursarai-Tharthari inquiry story, amarujala Haridwar drone inquiry (Hindi)",fetch,ok,3

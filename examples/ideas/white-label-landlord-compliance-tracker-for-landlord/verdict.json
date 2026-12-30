@@ -1,0 +1,117 @@
+{
+  "slug": "white-label-landlord-compliance-tracker-for-landlord",
+  "title": "White-label landlord compliance tracker for landlord associations, deposit schemes and insurers",
+  "regions": [
+    "global",
+    "uk-eu"
+  ],
+  "verdict": "SURVIVES",
+  "confirmed_kill_flags": [],
+  "crowded": false,
+  "market_shape": "",
+  "unsupported_kill_flags": [],
+  "unknown_kill_flags": [],
+  "warnings": [],
+  "direct_same_buyer": 0,
+  "direct_with_traction": 0,
+  "direct_names": [],
+  "direct_rivals": [],
+  "prelaunch_rivals": [],
+  "platform_native": [],
+  "platform_overlap": [],
+  "coverage": {
+    "global/en": 8,
+    "uk-eu/en": 16
+  },
+  "coverage_missing": [],
+  "failed_searches": [],
+  "wedge": "",
+  "no_wedge_reason": "",
+  "founder_resources": "unknown",
+  "open_questions": [],
+  "questions_for_user": [
+    "Do you already know anyone at a UK landlord association, a tenancy deposit scheme or a landlord insurer who could buy this, and how many?",
+    "What do you or your company already have for this idea: skills, team, budget, customers, supply, audience or partners?"
+  ],
+  "todo": [],
+  "edge": "",
+  "next_test": "Before building: list every UK landlord association, the three deposit schemes and the top landlord insurers, and mark which already run their own tracker (NRLA, TLA and the HFIS group already do: E7, E12, E10). Then book 10 calls with the ones that do not (local landlord associations, other insurers, TDS). Build only if 3+ say they would pay a set fee or revenue share for a branded tracker in the next 6 months, and 1+ agrees to a paid pilot with 25 members.",
+  "classification_rule": "Direct if a vendor already sells, licenses or white-labels a landlord compliance tracker to a landlord association, deposit scheme or landlord insurer for its members. White-label sold to letting agents, solicitors or accountants is a different buyer (adjacent). Trackers sold direct to landlords are adjacent. A buyer that built its own tool is diy.",
+  "pivot_of": "uk-landlord-renters-rights-compliance",
+  "pains": [],
+  "angles": [],
+  "best_angle": "",
+  "checked_on": "2026-12-30",
+  "stale": false,
+  "errors": [],
+  "notes": [
+    "languages for 'uk-eu' set by idea.md: en (pack lists en, de, fr, es)",
+    "founder resources unknown: no edge, reach or capability was judged. Ask the user before acting on this verdict; the next test should start by confirming what they have"
+  ],
+  "flags": {
+    "platform_native": {
+      "status": "not_found",
+      "evidence": [
+        "E9",
+        "E15"
+      ],
+      "note": "No platform these buyers use ships a white-label tracker for them. The biggest buyers built their own instead (E7, E10, E12): logged as diy, a demand risk, not a platform feature. DPS's dashboard is deposit-only (E15)."
+    },
+    "saturated": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "0 live same-buyer rivals (threshold 5)"
+    },
+    "dominant_incumbent": {
+      "status": "not_found",
+      "evidence": [
+        "E1",
+        "E3"
+      ],
+      "note": "No vendor sells white-label landlord compliance to UK associations, deposit schemes or insurers. White-label vendors in the UK sell to letting agents (E3, E4, E5, E6). LeaseBase does it only in the US (E1)."
+    },
+    "done_for_you_labour": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "Licensed software, not founder hours per client."
+    },
+    "regulatory_blocker": {
+      "status": "not_found",
+      "evidence": [
+        "E23",
+        "E24"
+      ],
+      "note": "No licence needed to sell software to these bodies. The PRS Database has no API (E24), which limits automation but blocks nothing."
+    },
+    "tarpit": {
+      "status": "not_found",
+      "evidence": [
+        "IDEA",
+        "E8"
+      ],
+      "note": "Not a known tarpit shape. Closest risk: few, large buyers that prefer to build (E8 shows NRLA moved off a partner)."
+    },
+    "precedent_failure": {
+      "status": "not_found",
+      "evidence": [
+        "E8"
+      ],
+      "note": "NRLA ended its Landlord Vision partnership in Feb 2022 and now runs its own Portfolio (E7). Landlord Vision is still alive, so this is a lost partner, not a startup that died. Logged as other."
+    },
+    "platform_dependency": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "Each buyer is a separate contract; no single platform API."
+    },
+    "ai_commodity": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "A general AI does not give an association a branded, multi-member tracker."
+    },
+    "unreachable_buyer": {
+      "status": "unknown",
+      "evidence": [],
+      "note": "Founder resources unknown (not provided), so reach to associations, deposit schemes or insurers can't be judged."
+    }
+  }
+}

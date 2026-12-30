@@ -116,3 +116,20 @@ S114,latam,pt,discovery,curl source check https://www.reclameaqui.com.br/,fetch,
 S115,latam,pt,discovery,curl source check https://www.linkedin.com/jobs/,fetch,ok,0
 S116,latam,pt,discovery,curl source check https://www.mercadolivre.com.br/,fetch,ok,0
 S117,latam,pt,discovery,curl source check https://distrito.me/,fetch,ok,0
+S118,global,en,pain,Ekos brewery software reviews complaints,search,ok,3
+S119,global,en,pain,brewery management software frustrating reddit,search,ok,6
+S120,global,en,pain,Breww reviews capterra,search,ok,1
+S121,latam,pt,pain,BeerSales reclame aqui,search,ok,1
+S122,latam,pt,pain,BierHeld reclame aqui,search,ok,0
+S123,latam,pt,pain,ArBrain reclame aqui cervejaria,search,ok,0
+S124,latam,pt,pain,site:reclameaqui.com.br cervejaria sistema,search,ok,1
+S125,latam,pt,pain,site:reclameaqui.com.br microcervejaria sistema de gestão,search,ok,0
+S126,latam,pt,pain,BierHeld app Google Play avaliações,search,ok,0
+S127,latam,pt,pain,site:reddit.com cervejaria sistema de gestão ERP,search,ok,1
+S128,latam,pt,pain,site:reddit.com r/brasil cervejaria artesanal burocracia MAPA,search,ok,2
+S129,latam,pt,pain,cervejeiro cigano problemas com fábrica parceira lote rastreabilidade,search,ok,2
+S130,latam,pt,pain,https://www.reclameaqui.com.br/busca/?q=arbrain (browser; Cloudflare check),fetch,blocked,0
+S131,latam,pt,pain,https://reclameaqui.com.br/.well-known/search?q=bierheld,fetch,failed,0
+S132,latam,en,pain,Brazil brewery software complaints review,search,ok,1
+S133,latam,en,pain,Breww review Brazil brewery,search,ok,0
+S134,latam,en,pain,Breww Brazil Portuguese brewery fiscal nota fiscal,search,ok,1

@@ -106,7 +106,7 @@ The agent does the searching and reading. The script does the judging, so the ve
 | **SURVIVES** | Full search coverage and nothing killed it | Deeper validation and buyer conversations. It is not a "go" |
 | **INCOMPLETE** | The evidence files are missing or malformed | The agent fixes them and runs the verdict again |
 
-See three real runs, with every file the agent wrote, in [examples](examples/README.md): all three CROWDED, including one that was SURVIVES until v0.6.0 checked its global rivals properly.
+See three real runs, with every file the agent wrote, in [examples](examples/README.md): all three CROWDED, each with the pains its customers still have and two angles checked as ideas of their own.
 
 ### Kill flags
 

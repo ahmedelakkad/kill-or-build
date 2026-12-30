@@ -1,0 +1,98 @@
+{
+  "checked_on": "2026-12-30",
+  "flags": {
+    "platform_native": {
+      "status": "not_found",
+      "evidence": [
+        "E9",
+        "E15"
+      ],
+      "note": "No platform these buyers use ships a white-label tracker for them. The biggest buyers built their own instead (E7, E10, E12): logged as diy, a demand risk, not a platform feature. DPS's dashboard is deposit-only (E15)."
+    },
+    "saturated": {
+      "status": "unknown",
+      "evidence": [],
+      "note": "computed by kob.py; leave as is"
+    },
+    "dominant_incumbent": {
+      "status": "not_found",
+      "evidence": [
+        "E1",
+        "E3"
+      ],
+      "note": "No vendor sells white-label landlord compliance to UK associations, deposit schemes or insurers. White-label vendors in the UK sell to letting agents (E3, E4, E5, E6). LeaseBase does it only in the US (E1)."
+    },
+    "done_for_you_labour": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "Licensed software, not founder hours per client."
+    },
+    "regulatory_blocker": {
+      "status": "not_found",
+      "evidence": [
+        "E23",
+        "E24"
+      ],
+      "note": "No licence needed to sell software to these bodies. The PRS Database has no API (E24), which limits automation but blocks nothing."
+    },
+    "tarpit": {
+      "status": "not_found",
+      "evidence": [
+        "IDEA",
+        "E8"
+      ],
+      "note": "Not a known tarpit shape. Closest risk: few, large buyers that prefer to build (E8 shows NRLA moved off a partner)."
+    },
+    "precedent_failure": {
+      "status": "not_found",
+      "evidence": [
+        "E8"
+      ],
+      "note": "NRLA ended its Landlord Vision partnership in Feb 2022 and now runs its own Portfolio (E7). Landlord Vision is still alive, so this is a lost partner, not a startup that died. Logged as other."
+    },
+    "platform_dependency": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "Each buyer is a separate contract; no single platform API."
+    },
+    "ai_commodity": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "A general AI does not give an association a branded, multi-member tracker."
+    },
+    "unreachable_buyer": {
+      "status": "unknown",
+      "evidence": [],
+      "note": "Founder resources unknown (not provided), so reach to associations, deposit schemes or insurers can't be judged."
+    }
+  },
+  "wedge": {
+    "segment": "",
+    "evidence": [],
+    "why_unserved": ""
+  },
+  "edge": {
+    "claim": "",
+    "evidence": [],
+    "note": "Founder resources unknown (not provided): no edge on file."
+  },
+  "next_test": "Before building: list every UK landlord association, the three deposit schemes and the top landlord insurers, and mark which already run their own tracker (NRLA, TLA and the HFIS group already do: E7, E12, E10). Then book 10 calls with the ones that do not (local landlord associations, other insurers, TDS). Build only if 3+ say they would pay a set fee or revenue share for a branded tracker in the next 6 months, and 1+ agrees to a paid pilot with 25 members.",
+  "open_questions": [
+    {
+      "cause": "founder",
+      "type": "ask_user",
+      "question": "Do you already know anyone at a UK landlord association, a tenancy deposit scheme or a landlord insurer who could buy this, and how many?"
+    }
+  ],
+  "classification_rule": "Direct if a vendor already sells, licenses or white-labels a landlord compliance tracker to a landlord association, deposit scheme or landlord insurer for its members. White-label sold to letting agents, solicitors or accountants is a different buyer (adjacent). Trackers sold direct to landlords are adjacent. A buyer that built its own tool is diy.",
+  "not_direct": {},
+  "pains": [],
+  "no_pains": "",
+  "angles": [],
+  "no_angles": {
+    "why": "",
+    "tried": []
+  },
+  "premortem": "We built it and it failed a year later. Why? (1) The buyers who matter most already own a tool: NRLA Portfolio, TLA ORBIT and the HFIS group's Total Property cover the biggest association, a large association and a deposit scheme plus insurer (E7, E12, E10). (2) NRLA showed it would rather own the platform than license one (E8). (3) The remaining buyers are small local associations with little budget, so sales cycles were long and deals tiny. (4) Small landlords still felt diary reminders were enough (E26), so even free branded access had low use, and buyers did not renew.",
+  "dissent": "Strongest case against SURVIVES: the evidence shows no vendor selling this to UK bodies, but it also shows why. The three biggest buyers built their own (E7, E10, E12) and one walked away from a partner (E8). An empty market with the main buyers already self-served may be empty for a structural reason. Whether smaller associations, TDS or other insurers would pay is not yet evidenced. Founder resources are unknown, and this is a slow, relationship-led B2B sale, so reach to these buyers decides it. It also rests on the buyer split: RentersRightsAct2025.co.uk, ClearNext AI and Propworth already white-label RRA compliance tools to letting agents (E3, E4, E6), and an association could likely buy the same plans, so they are one sales decision away from being direct rivals (re-checked 2026-12-30)."
+}

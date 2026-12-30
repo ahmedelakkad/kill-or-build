@@ -1,0 +1,49 @@
+id,region,language,layer,query,tool,status,results_kept
+S1,global,en,competitor,landlord proof of service app tenant documents,search,ok,3
+S2,global,en,competitor,landlord compliance evidence pack software tribunal,search,ok,2
+S3,global,en,alternative,LLCR landlord compliance register alternative,search,ok,0
+S4,global,en,alternative,TenancyVault vs LLCR,search,ok,0
+S5,global,en,platform,OpenRent proof of service prescribed information served record,search,ok,2
+S6,global,en,platform,DocuSign Adobe Sign serve tenancy notice proof of delivery landlord,search,ok,0
+S7,global,en,failure,landlord evidence app startup shut down,search,ok,0
+S8,uk-eu,en,competitor,proof of service landlord software England Renters Rights Act,search,ok,3
+S9,uk-eu,en,competitor,landlord audit trail served documents app UK section 8,search,ok,2
+S10,uk-eu,en,alternative,LLCR vs Landlord Studio UK,search,ok,1
+S11,uk-eu,en,workaround,how to prove you served gas safety certificate to tenant UK,search,ok,0
+S12,uk-eu,en,workaround,landlord certificate of service form N215 recorded delivery tenant documents UK,search,ok,1
+S13,uk-eu,en,marketplace,Google Play landlord evidence proof of service app UK,search,ok,0
+S14,uk-eu,en,marketplace,iTunes Search API country=gb term=landlord proof of service,search,ok,1
+S15,uk-eu,en,marketplace,iTunes Search API country=gb term=landlord evidence,search,ok,0
+S16,uk-eu,en,funding,landlord compliance evidence startup raises UK 2026,search,ok,1
+S17,uk-eu,en,regulatory,section 8 notice service method evidence requirements England 2026 Renters Rights Act,search,ok,2
+S18,uk-eu,en,regulatory,prescribed information how to rent guide proof of service requirement England landlord,search,ok,0
+S19,uk-eu,en,competitor,fetch https://www.landlordstudio.com/uk/features/landlord-compliance,fetch,ok,1
+S20,uk-eu,en,competitor,fetch https://www.llcr.uk/features.html,fetch,ok,1
+S21,uk-eu,en,competitor,fetch https://www.llcr.uk/pricing.html,fetch,ok,1
+S22,uk-eu,en,competitor,fetch https://www.housefile.app/,fetch,ok,1
+S23,uk-eu,en,competitor,fetch https://rentdocs.co.uk/,fetch,ok,1
+S24,uk-eu,en,competitor,fetch https://www.landlordzone.co.uk/news/new-platform-aims-to-end-landlords-compliance-headaches,fetch,ok,1
+S25,uk-eu,en,competitor,fetch https://www.propcert.io/proof-of-service,fetch,ok,1
+S26,uk-eu,en,competitor,fetch https://www.lettingsledger.co.uk/,fetch,ok,1
+S27,uk-eu,en,competitor,fetch https://serveproof.co.uk/faq,fetch,ok,1
+S28,uk-eu,en,competitor,fetch https://letcompliance.com/landlord-record-keeping,fetch,ok,1
+S29,uk-eu,en,competitor,fetch https://www.trustpilot.com/review/letcompliance.com,fetch,ok,1
+S30,uk-eu,en,competitor,fetch https://tenancy-vault.co.uk/product/renters-rights-act,fetch,ok,1
+S31,uk-eu,en,competitor,fetch https://www.homedash.co.uk/features/stay-legal,fetch,ok,1
+S32,uk-eu,en,competitor,fetch https://complywithme.co/landlord,fetch,ok,1
+S33,uk-eu,en,competitor,fetch https://www.augustapp.com/features/compliance,fetch,ok,1
+S34,uk-eu,en,competitor,fetch https://letavo.co.uk/,fetch,ok,1
+S35,uk-eu,en,competitor,fetch https://landlordassociation.org.uk/renters-rights-compliance-software,fetch,ok,1
+S36,uk-eu,en,competitor,fetch https://getletready.co.uk/,fetch,ok,1
+S37,uk-eu,en,competitor,fetch https://www.landlordvision.co.uk/compliance-property-management-software.html,fetch,ok,1
+S38,uk-eu,en,competitor,fetch https://propready.co.uk/,fetch,ok,1
+S39,uk-eu,en,competitor,fetch https://landlordcheckmate.co.uk/,fetch,ok,1
+S40,uk-eu,en,competitor,fetch https://help.openrent.co.uk/hc/en-gb/articles/115001591131-Do-you-serve-tenants-the-prescribed-information-relating-to-the-deposit,fetch,ok,1
+S41,uk-eu,en,competitor,fetch https://help.openrent.co.uk/hc/en-gb/articles/360004561532-How-can-I-serve-notice-to-tenants,fetch,ok,1
+S42,uk-eu,en,competitor,fetch https://www.gov.uk/guidance/repossessing-your-privately-rented-property-after-1-may-2026,fetch,ok,1
+S43,uk-eu,en,competitor,fetch https://assets.publishing.service.gov.uk/media/69eb1f6b606c20d412163363/Form_3A_Guidance_for_landlords.pdf,fetch,ok,1
+S44,uk-eu,en,competitor,fetch https://disrupts.disruptsmedia.com/property/harthing-launches-tamper-proof-landlord-record-uk-rules-tighten,fetch,ok,1
+S45,uk-eu,en,competitor,fetch https://itunes.apple.com/lookup?id=1109898840&country=gb,fetch,ok,1
+S46,uk-eu,en,competitor,fetch https://itunes.apple.com/lookup?id=6472718103&country=gb,fetch,ok,1
+S47,uk-eu,en,competitor,fetch https://www.capterra.co.uk/software/182473/landlord-studio,fetch,ok,1
+S48,uk-eu,en,competitor,fetch https://apps.apple.com/gb/app/august/id6472718103?see-all=reviews&platform=iphone,fetch,ok,1

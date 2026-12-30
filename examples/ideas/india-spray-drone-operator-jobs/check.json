@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-29",
+  "checked_on": "2026-12-30",
   "flags": {
     "platform_native": {
       "status": "not_found",
@@ -75,10 +75,94 @@
   "wedge": {
     "segment": "",
     "evidence": [],
-    "why_unserved": "Crowded on the core job: 6 live same-buyer rivals after the 2026-12-29 re-check (the two Odoo modules, E45/E46, can be bought and run from India). Candidate segment noted in idea.md: operators doing state-subsidised spraying (Bihar DBT, Haryana Drone Didi) that need per-farmer subsidy-claim records; S120/S122 found no software for it, but no paid request for such software was found, so it is not an evidenced wedge yet."
+    "why_unserved": "Crowded on the core job: 6 live same-buyer rivals after the 2026-12-29 re-check (the two Odoo modules, E45/E46, can be bought and run from India). Candidate segment noted in idea.md: operators doing state-subsidised spraying (Bihar DBT, Haryana Drone Didi) that need per-farmer subsidy-claim records; S120/S122 found no software for it, but no paid request for such software was found, so it is not an evidenced wedge yet. Re-check 2026-12-30: the subsidy-claim segment was checked as its own angle and came out SURVIVES with 0 direct rivals, but its buyer pool may be a handful of tendered agencies per state (Bihar uses four), so it stays a separate idea, not a wedge for this one."
   },
   "classification_rule": "Direct only if an Indian spray-drone operator can buy/use it to manage their OWN farmer bookings/job orders AND per-acre billing or spray records. Lead-supply marketplaces and OEM/aggregator networks whose operator apps only manage jobs the network sends (Leher, Tatya, AgriWings, Salam Kisan, Sky Spray, Spradel, kisan.ag) are adjacent; flight-planning/compliance tools without farmer booking (Drone DSMS, DJI SmartFarm) are adjacent/platform; global tools are same_buyer=yes when an Indian operator can buy and run them with nothing tied to another country's rules (the two Odoo modules, E45/E46), and unclear with the reason in the claim otherwise (FAA Part 137 tools E48/E49; SprayBooks E47 states no countries).",
-  "premortem": "We skipped this idea. A year later someone else won with it. Why? (1) The 15,000 Namo Drone Didi drones and state per-acre subsidy schemes (Bihar 2.85 lakh acres, Haryana 1 lakh acres; E34, E37) created thousands of new small operators who needed simple Hindi-first records and subsidy-claim paperwork that BhuMeet's fleet/DSP portal did not target. (2) Marketplace networks (Leher, Sky Spray, Salam Kisan) only manage jobs they send; operators' own village customers stayed on WhatsApp and paper (E38), which a neutral operator-owned tool captured. (3) BhuMeet's free tier proved operators would adopt software (500+/5K+ downloads) but it stayed small, leaving the category open. Verdict stands as CROWDED: rivals exist and the free tier caps price, so only a proven gap is worth building.",
-  "dissent": "Strongest case for KILL/PIVOT: the market already has a funded Indian incumbent with a free tier (BhuMeet, E1/E4), a ₹1,999/mo MSME OS with a drone-operator template (MatruOS, E6), DCB OS (E7), a Bengaluru custom-software vendor (E8), two Odoo modules (E10/E11) and at least six marketplace/OEM networks giving operators free job apps (E14-E20). The 2026-12-29 re-check counted the Odoo apps as direct, which crossed saturation. Operator incomes are small (₹300-600/acre, nil GST), so willingness to pay for yet another tool is unproven; the founder profile is empty, so no distribution advantage is known.",
-  "next_test": "15 calls with Indian spray-drone operators (1-20 drones) who have tried BhuMeet, MatruOS, Drocon or an Odoo module, found through OEM dealer lists or Namo Drone Didi federations. Build only if 5+ name the same step those tools leave on paper or WhatsApp (for example subsidy-claim records) and 3+ say they would pay for it monthly."
+  "premortem": "We skipped this idea. A year later someone else won with it. Why? (1) The 15,000 Namo Drone Didi drones and state per-acre subsidy schemes (Bihar 2.85 lakh acres, Haryana 1 lakh acres; E34, E37) created thousands of new small operators who needed simple Hindi-first records and subsidy-claim paperwork that BhuMeet's fleet/DSP portal did not target. (2) Marketplace networks (Leher, Sky Spray, Salam Kisan) only manage jobs they send; operators' own village customers stayed on WhatsApp and paper (E38), which a neutral operator-owned tool captured. (3) BhuMeet's free tier proved operators would adopt software (500+/5K+ downloads) but it stayed small, leaving the category open. Verdict stands as CROWDED: rivals exist and the free tier caps price, so only a proven gap is worth building. Re-check 2026-12-30: the pains found point away from the operator back-office and toward subsidy proof, for agencies (claim records) and for departments (flight-log checks).",
+  "dissent": "Strongest case for KILL/PIVOT: the market already has a funded Indian incumbent with a free tier (BhuMeet, E1/E4), a ₹1,999/mo MSME OS with a drone-operator template (MatruOS, E6), DCB OS (E7), a Bengaluru custom-software vendor (E8), two Odoo modules (E10/E11) and at least six marketplace/OEM networks giving operators free job apps (E14-E20). The 2026-12-29 re-check counted the Odoo apps as direct, which crossed saturation. Operator incomes are small (₹300-600/acre, nil GST), so willingness to pay for yet another tool is unproven; the founder profile is empty, so no distribution advantage is known. Re-check 2026-12-30: no complaint about the counted direct rivals was found at all, so there is no evidence that their users are unhappy; the pains came from DJI, IFFCO and network app users, scheme news and Reddit.",
+  "next_test": "15 calls with Indian spray-drone operators (1-20 drones) who have tried BhuMeet, MatruOS, Drocon or an Odoo module, found through OEM dealer lists or Namo Drone Didi federations. Build only if 5+ name the same step those tools leave on paper or WhatsApp (for example subsidy-claim records) and 3+ say they would pay for it monthly. Added 2026-12-30: no written complaints about BhuMeet, MatruOS, Drocon or the Odoo modules were found (their store pages have no written reviews), so these calls are also the only way to learn their pains. The two checked angles have their own next tests: the four Bihar scheme agencies plus 10 other scheme operators for claim records, and RTI requests plus 5 district offices for flight-log verification.",
+  "pains": [
+    {
+      "pain": "Spray data stays with the drone owner: 'only the person set as the owner can view the data', and farmers ask for a check of agencies' flight logs instead of paper",
+      "evidence": [
+        "E50",
+        "E54"
+      ]
+    },
+    {
+      "pain": "Subsidised jobs need proof per field and the state's share comes late: 'spending from our own pockets. We hope the promised reimbursement comes through'",
+      "evidence": [
+        "E54",
+        "E55",
+        "E56"
+      ]
+    },
+    {
+      "pain": "Network apps shut out independent drone owners: 'I have my personal individual drone... this app is not register new accounts'",
+      "evidence": [
+        "E52"
+      ]
+    },
+    {
+      "pain": "Records end up 'all over the place', in 'a mess of spreadsheets, a Jira board', and the one bundled tool is 'crazy expensive'",
+      "evidence": [
+        "E51"
+      ]
+    },
+    {
+      "pain": "Farmers cancel after booking, so operators want 'a deposit' up front and a bill as proof; work is seasonal and scattered",
+      "evidence": [
+        "E60",
+        "E59"
+      ]
+    }
+  ],
+  "angles": [
+    {
+      "angle": "Subsidy-claim and acreage-proof records for agencies doing state-subsidised drone spraying",
+      "change": "segment",
+      "buyer": "Drone spraying agencies and operators paid per acre under Indian state subsidy schemes (Bihar, Haryana, Gujarat and similar)",
+      "evidence": [
+        "E54",
+        "E55",
+        "S120",
+        "S122"
+      ],
+      "why": "Proof per field and late state payments are the pains that tie to money, and two searches (S120, S122) found no software for scheme claim records. The parent's rivals bill per acre but keep no claim pack.",
+      "slug": "subsidy-claim-and-acreage-proof-records-for-agencies-doing"
+    },
+    {
+      "angle": "Flight-log and field verification of subsidised drone spraying for state agriculture departments",
+      "change": "buyer",
+      "buyer": "State agriculture and plant protection departments that pay per acre for drone spraying",
+      "evidence": [
+        "E54",
+        "E50"
+      ],
+      "why": "Farmers ask for a technical check of agencies' flight logs (E54) while spray data stays with the owner (E50). The payer of the subsidy, not the operator, wants this proof, and the parent's rivals sell only to operators.",
+      "slug": "flight-log-and-field-verification-of-subsidised-drone"
+    },
+    {
+      "angle": "Proof-of-spray record shared with each farmer from the drone log",
+      "change": "job",
+      "buyer": "Operators spraying for many farmers who need to show each farmer what was sprayed",
+      "evidence": [
+        "E50"
+      ],
+      "why": "The DJI review asks to share spray data with the farmers being sprayed for. Risk: GullySystem and the Odoo modules already print spray records, so this may be closed by a setting.",
+      "slug": ""
+    },
+    {
+      "angle": "Booking deposits and cancellation records for village drone spraying",
+      "change": "job",
+      "buyer": "Owner-operators taking bookings from scattered farmers in a short season",
+      "evidence": [
+        "E60",
+        "E59"
+      ],
+      "why": "Operators lose trips when farmers cancel and ask for a token deposit and a bill. No parent rival shows deposit or no-show handling, but this was seen in one thread only.",
+      "slug": ""
+    }
+  ],
+  "no_pains": ""
 }

@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-20",
+  "checked_on": "2026-12-30",
   "flags": {
     "platform_native": {
       "status": "not_found",
@@ -74,15 +74,105 @@
   "wedge": {
     "segment": "",
     "evidence": [],
-    "why_unserved": "Every segment tried is already served: Imposto Seletivo small-producer paperwork (FazNota NF-e already applies the litres-of-alcohol reduction, E31); contract/cigano brewers (BrewControl sells a Cigano plan at R$129/mo, E6, and MAPA registration sits with the host plant, E33); Decreto 12.709 autocontrole records (Pomum checklist E13, BeerSales 'atenda ao Bloco K e MAPA' E1, Beer Mash 'Rastreabilidade MAPA' E9); nano/free tier (Foambyte free E16, Beer Mash no mandatory fee E9); Portuguese UI (all Brazilian vendors). No empty_verified search, demand row or review complaint was found."
+    "why_unserved": "Every segment tried is already served: Imposto Seletivo small-producer paperwork (FazNota NF-e already applies the litres-of-alcohol reduction, E31); contract/cigano brewers (BrewControl sells a Cigano plan at R$129/mo, E6, and MAPA registration sits with the host plant, E33); Decreto 12.709 autocontrole records (Pomum checklist E13, BeerSales 'atenda ao Bloco K e MAPA' E1, Beer Mash 'Rastreabilidade MAPA' E9); nano/free tier (Foambyte free E16, Beer Mash no mandatory fee E9); Portuguese UI (all Brazilian vendors). No gap signal for the parent's own job was found. The later demand and review rows (E41-E58) point to other jobs or buyers: see angles."
   },
   "edge": {
     "claim": "",
     "evidence": [],
     "note": "Founder profile in config.json is empty: no edge on file."
   },
-  "next_test": "Before building: ask 10 responsaveis tecnicos (via Abracerva or MAPA consultancies) to show the last Decreto 12.709 autocontrole binder they produced and which software made it. Build only if most still assemble it by hand despite BeerSales/ArBrain, and 2+ will pre-pay or refer breweries.",
+  "next_test": "Before building: ask 10 responsaveis tecnicos (via Abracerva or MAPA consultancies) to show the last Decreto 12.709 autocontrole binder they produced and which software made it. Build only if most still assemble it by hand despite BeerSales/ArBrain, and 2+ will pre-pay or refer breweries. Angle check (2026-12-30): the two strongest angles both came out SURVIVES (contract-production records for host plants, 2 direct rivals; brand-to-plant matching, 0 direct rivals but tarpit and precedent-failure warnings). Run the host-plant test first: ask 10 plants that brew for cigano brands how they keep per-client records.",
   "classification_rule": "A rival is direct if it sells brewery production/batch management software to Brazilian craft breweries (Portuguese, Brazil-targeted); it need not generate every MAPA/tax document, because the buyer pays for the production-records job. Generic ERPs without a brewery module are adjacent. Global brewery software counts as same_buyer=yes only with a pt-BR UI or other Brazil targeting (evidence-rules.md), otherwise unclear.",
-  "premortem": "We skipped this idea and a year later someone won with it. Why? (1) Decreto 12.709/2025 made autocontrole programs auditable and the Imposto Seletivo started in Feb 2027; incumbents were slow (BrewControl's fiscal module still in homologation, Beer Mash does not issue NF-e), so a compliance-first product that turned batch logs into MAPA autocontrole binders and IS small-producer proofs took the switching wave. (2) The incumbents' claims of 300-800 customers include distributors and brewpubs, so many of the ~1,954 plants may still run on spreadsheets plus an accountant, and a cheap compliance-first tool reached them through Abracerva and the responsible technicians (responsaveis tecnicos) who serve many breweries. (3) Incumbent claims about 'MAPA' support are vendor marketing; if they only track lots, the actual paperwork gap was real. Why it is CROWDED, not SURVIVES: at least five Brazil-targeted, live brewery systems sell this exact job in Portuguese, four with customer counts in the hundreds, and two (BeerSales, ArBrain) explicitly claim the fiscal/MAPA outputs; no gap signal was found for any segment.",
-  "dissent": "Strongest case for PIVOT/SURVIVES: adoption claims are vendor claims (one third-party article for BeerSales), several rivals are young or demo-only (BeerOps has 3 breweries, INEXSIS and DIV KEG show no customers), and no source shows any rival actually producing the Decreto 12.709 autocontrole documentation or IS small-producer volume proof end to end. A founder with access to responsaveis tecnicos or MAPA consultancies (E25, E26) could distribute a compliance-first product through them. But the founder profile is empty, and without a demand row, a review complaint or an empty search for that segment, this is a hypothesis to test with buyer interviews, not an evidenced wedge."
+  "premortem": "We skipped this idea and a year later someone won with it. Why? (1) Decreto 12.709/2025 made autocontrole programs auditable and the Imposto Seletivo started in Feb 2027; incumbents were slow (BrewControl's fiscal module still in homologation, Beer Mash does not issue NF-e), so a compliance-first product that turned batch logs into MAPA autocontrole binders and IS small-producer proofs took the switching wave. (2) The incumbents' claims of 300-800 customers include distributors and brewpubs, so many of the ~1,954 plants may still run on spreadsheets plus an accountant, and a cheap compliance-first tool reached them through Abracerva and the responsible technicians (responsaveis tecnicos) who serve many breweries. (3) Incumbent claims about 'MAPA' support are vendor marketing; if they only track lots, the actual paperwork gap was real. Why it is CROWDED, not SURVIVES: at least five Brazil-targeted, live brewery systems sell this exact job in Portuguese, four with customer counts in the hundreds, and two (BeerSales, ArBrain) explicitly claim the fiscal/MAPA outputs; no gap signal was found for any segment. (4) The winner was not an own-plant tool at all: it served the host plants that brew for many cigano brands, a job the Brazilian ERPs do not name (see angle 1).",
+  "dissent": "Strongest case for PIVOT/SURVIVES: adoption claims are vendor claims (one third-party article for BeerSales), several rivals are young or demo-only (BeerOps has 3 breweries, INEXSIS and DIV KEG show no customers), and no source shows any rival actually producing the Decreto 12.709 autocontrole documentation or IS small-producer volume proof end to end. A founder with access to responsaveis tecnicos or MAPA consultancies (E25, E26) could distribute a compliance-first product through them. But the founder profile is empty, and without a demand row, a review complaint or an empty search for that segment, this is a hypothesis to test with buyer interviews, not an evidenced wedge. Pain research (2026-12-30) did not change this: no public complaints were found about Brazilian brewery ERPs (E52; Reclame Aqui searches were blocked, S130, S131). The complaints found are about US tools (Ekos, Beer30, Ollie, Breww). The only Brazilian demand row is for contract production (E54), which is a different job.",
+  "pains": [
+    {
+      "pain": "\"Ekos is absolute garbage for pretty much everything past seeing what beer is in what tank\": brewers keep brewing data in Excel or a second tool next to the ERP.",
+      "evidence": [
+        "E43",
+        "E44",
+        "E48"
+      ]
+    },
+    {
+      "pain": "\"One day it stopped working, it's been like 4 months... no fix\": the phone apps for floor and keg work break or scale badly (Ekos, Ollie, Breww keg scanning).",
+      "evidence": [
+        "E41",
+        "E42",
+        "E47",
+        "E49"
+      ]
+    },
+    {
+      "pain": "\"No reliable way to track which lots went into each batch\" while distributors and inspectors now ask for traceability records; some tools do not deduct used inventory.",
+      "evidence": [
+        "E58",
+        "E46"
+      ]
+    },
+    {
+      "pain": "\"You definitely need to be of a certain size\": a full brewery ERP cost one brewery about 3/4 of an employee.",
+      "evidence": [
+        "E45"
+      ]
+    },
+    {
+      "pain": "\"Busco cervejaria regularizada para produzir... qual a litragem mínima\": a new brand cannot easily find a MAPA-licensed plant that takes a small run.",
+      "evidence": [
+        "E54"
+      ]
+    }
+  ],
+  "no_pains": "",
+  "angles": [
+    {
+      "angle": "Contract-production records for Brazilian host breweries that brew for cigano brands",
+      "change": "job",
+      "buyer": "Owner or production manager of a Brazilian brewery that brews under contract for cigano brands",
+      "evidence": [
+        "E54",
+        "E58",
+        "E56"
+      ],
+      "why": "Cigano brands must brew in a licensed plant (E54) that holds the MAPA registration, buyers ask for lot records (E58), and switching plant needs lot and registration records (E56). Brazilian ERPs sell own-brand records; only DIV KEG and Breww name contract production.",
+      "slug": "contract-production-records-for-brazilian-host-breweries"
+    },
+    {
+      "angle": "Marketplace matching cigano beer brands with MAPA-licensed host breweries in Brazil",
+      "change": "model",
+      "buyer": "Owner of a small cigano (contract) beer brand in Brazil looking for a MAPA-licensed host brewery",
+      "evidence": [
+        "E54",
+        "E57"
+      ],
+      "why": "A brand owner asks in public for a licensed plant and its minimum run (E54) and brands spread runs over several plants (E57); no Brazilian beer-specific matching site was found.",
+      "slug": "marketplace-matching-cigano-beer-brands-with-mapa-licensed"
+    },
+    {
+      "angle": "Lot-trace records that Brazilian beverage distributors collect from the small breweries they carry",
+      "change": "buyer",
+      "buyer": "Brazilian beer distributor that carries many small brands",
+      "evidence": [
+        "E58"
+      ],
+      "why": "Distributors have started to ask breweries for traceability records (E58); the distributor, not the brewery, would pay to get them in one format from many suppliers.",
+      "slug": ""
+    },
+    {
+      "angle": "Brew-day and cellar log for breweries that keep their ERP for sales but record brewing in Excel",
+      "change": "job",
+      "buyer": "Head brewer of a small brewery that already runs a sales and inventory ERP",
+      "evidence": [
+        "E43",
+        "E44",
+        "E48"
+      ],
+      "why": "Ekos users keep inventory in the ERP but move brewing data to Excel or Grist (E43, E44); a brewing-only log that feeds the ERP is a different job from a full ERP.",
+      "slug": ""
+    }
+  ],
+  "no_angles": {
+    "why": "",
+    "tried": []
+  }
 }

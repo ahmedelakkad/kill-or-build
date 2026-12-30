@@ -1,0 +1,100 @@
+{
+  "checked_on": "2026-12-30",
+  "flags": {
+    "platform_native": {
+      "status": "not_found",
+      "evidence": [
+        "E15",
+        "E6"
+      ],
+      "note": "No general marketplace (OLX, Mercado Livre) has a category for brewing capacity; OLX results are equipment and hobby items."
+    },
+    "saturated": {
+      "status": "unknown",
+      "evidence": [],
+      "note": "computed by kob.py; leave as is"
+    },
+    "dominant_incumbent": {
+      "status": "not_found",
+      "evidence": [
+        "E1",
+        "E3"
+      ],
+      "note": "GrowinCo is the only Brazilian co-manufacturing marketplace found and it serves big CPG brands; Capacity Tap is US only. No one owns this in Brazil."
+    },
+    "done_for_you_labour": {
+      "status": "not_found",
+      "evidence": [
+        "E14"
+      ],
+      "note": "Planned as a self-serve marketplace. Host plants already sell consultancy up to MAPA registration (E14); if the product turns into hand matching or consulting it becomes labour."
+    },
+    "regulatory_blocker": {
+      "status": "not_found",
+      "evidence": [
+        "E17",
+        "E16"
+      ],
+      "note": "No licence needed to list plants. The rule that ciganos must use registered plants creates the need."
+    },
+    "tarpit": {
+      "status": "confirmed",
+      "evidence": [
+        "IDEA",
+        "E3",
+        "E7"
+      ],
+      "note": "Matches the tarpit list: an 'Uber for X' two-sided marketplace with no supply advantage. Capacity Tap and BrewBroker ran the same model; nothing in the evidence gives a supply advantage in Brazil."
+    },
+    "precedent_failure": {
+      "status": "confirmed",
+      "evidence": [
+        "E7"
+      ],
+      "note": "BrewBroker (same model, raised $1.14M) was liquidated in May 2025. Reason not stated, so it is a warning, not proof the model fails in Brazil."
+    },
+    "platform_dependency": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "Runs on its own site; no single platform controls access."
+    },
+    "ai_commodity": {
+      "status": "not_found",
+      "evidence": [
+        "E11"
+      ],
+      "note": "A chatbot can list plants it finds, but cannot show live free capacity or minimum runs."
+    },
+    "unreachable_buyer": {
+      "status": "unknown",
+      "evidence": [],
+      "note": "Founder resources unknown, so reach was not judged. Small brands post in public forums (E9)."
+    }
+  },
+  "wedge": {
+    "segment": "Small cigano beer brands in Brazil that need a MAPA-registered plant with a low minimum run",
+    "evidence": [
+      "E9",
+      "S25"
+    ],
+    "why_unserved": "GrowinCo serves big CPG brands and foreign platforms list no Brazilian plants; brands search plant sites one by one."
+  },
+  "edge": {
+    "claim": "",
+    "evidence": [],
+    "note": "Founder resources unknown: no edge on file."
+  },
+  "next_test": "Run a free one-page listing of 20 MAPA-registered host plants that publish cigano offers (minimum run, packaging, region) for 4 weeks and see if small brands send requests. Pass: 15 or more real quote requests and 3 plants willing to pay per lead. Fail: few requests, or plants say they already have enough clients.",
+  "open_questions": [],
+  "classification_rule": "A rival is direct if it matches beer or beverage brands with contract production plants. It is same_buyer yes only if it serves small cigano beer brands in Brazil. Records software for breweries or brands is adjacent.",
+  "not_direct": {},
+  "pains": [],
+  "no_pains": "",
+  "angles": [],
+  "no_angles": {
+    "why": "",
+    "tried": []
+  },
+  "premortem": "We skipped this angle and a year later someone won with it. Why? Many small brands start each year and cannot tell which plants are registered, have free capacity or accept small runs. A free directory with live minimums and capacity became the default first stop, host plants paid for leads to fill idle tanks, and the directory added contract and registration templates on top.",
+  "dissent": "Strongest case against: this is a two-sided marketplace with no supply advantage (tarpit), the same model died at BrewBroker, a brand needs a plant once and then stays because switching costs registration work, and the big host plants already get clients direct (Antuérpia serves 60+). Demand evidence is one Reddit post. It may work only as a free lead source inside a records product, not alone."
+}

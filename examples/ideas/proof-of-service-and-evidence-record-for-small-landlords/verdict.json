@@ -1,0 +1,268 @@
+{
+  "slug": "proof-of-service-and-evidence-record-for-small-landlords",
+  "title": "Proof-of-service and evidence record for small landlords in England",
+  "regions": [
+    "global",
+    "uk-eu"
+  ],
+  "verdict": "CROWDED",
+  "confirmed_kill_flags": [],
+  "crowded": true,
+  "market_shape": "fragmented",
+  "unsupported_kill_flags": [],
+  "unknown_kill_flags": [],
+  "warnings": [],
+  "direct_same_buyer": 12,
+  "direct_with_traction": 2,
+  "direct_names": [
+    "Landlord Studio",
+    "LLCR",
+    "HouseFile",
+    "RentDocs",
+    "PropCert",
+    "LettingsLedger",
+    "ServeProof",
+    "LetCompliance",
+    "TenancyVault",
+    "HomeDash",
+    "ComplyWithMe",
+    "Harthing"
+  ],
+  "direct_rivals": [
+    {
+      "name": "Landlord Studio",
+      "url": "https://apps.apple.com/gb/app/landlord-studio-mtd-tax/id1109898840",
+      "price": "Free; 1 user £14.99/mo IAP",
+      "scale": "181 ratings 4.3 UK App Store",
+      "adoption_counts": true,
+      "evidence_ids": [
+        "E2"
+      ]
+    },
+    {
+      "name": "LLCR",
+      "url": "https://www.llcr.uk/features.html",
+      "price": "Free 1 property; Starter £19/mo up to 5",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E3"
+      ]
+    },
+    {
+      "name": "HouseFile",
+      "url": "https://www.housefile.app/",
+      "price": "from £2.99/mo after 14-day trial",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E5"
+      ]
+    },
+    {
+      "name": "RentDocs",
+      "url": "https://rentdocs.co.uk/",
+      "price": "£50 per property/year",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E6"
+      ]
+    },
+    {
+      "name": "PropCert",
+      "url": "https://www.propcert.io/proof-of-service",
+      "price": "Pro £120/yr (10 properties)",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E8"
+      ]
+    },
+    {
+      "name": "LettingsLedger",
+      "url": "https://www.lettingsledger.co.uk/",
+      "price": "from £29/year",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E9"
+      ]
+    },
+    {
+      "name": "ServeProof",
+      "url": "https://serveproof.co.uk/faq",
+      "price": "",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E10"
+      ]
+    },
+    {
+      "name": "LetCompliance",
+      "url": "https://www.trustpilot.com/review/letcompliance.com",
+      "price": "from £7.99/mo",
+      "scale": "8 reviews 4.3 Trustpilot",
+      "adoption_counts": true,
+      "evidence_ids": [
+        "E12",
+        "E11"
+      ]
+    },
+    {
+      "name": "TenancyVault",
+      "url": "https://tenancy-vault.co.uk/product/renters-rights-act",
+      "price": "Free for one property",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E13"
+      ]
+    },
+    {
+      "name": "HomeDash",
+      "url": "https://www.homedash.co.uk/features/stay-legal",
+      "price": "",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E14"
+      ]
+    },
+    {
+      "name": "ComplyWithMe",
+      "url": "https://complywithme.co/landlord",
+      "price": "£79/yr or £9.99/mo",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E15"
+      ]
+    },
+    {
+      "name": "Harthing",
+      "url": "https://disrupts.disruptsmedia.com/property/harthing-launches-tamper-proof-landlord-record-uk-rules-tighten",
+      "price": "",
+      "scale": "",
+      "adoption_counts": false,
+      "evidence_ids": [
+        "E16"
+      ]
+    }
+  ],
+  "prelaunch_rivals": [],
+  "platform_native": [],
+  "platform_overlap": [
+    "OpenRent"
+  ],
+  "coverage": {
+    "global/en": 7,
+    "uk-eu/en": 11
+  },
+  "coverage_missing": [],
+  "failed_searches": [],
+  "wedge": "",
+  "no_wedge_reason": "No unserved segment: proof-of-service logs and evidence packs for small landlords in England are already sold by Landlord Studio (free up to 3 properties), LetCompliance, LLCR (free for 1), HouseFile (£2.99/mo), PropCert, LettingsLedger, ServeProof, RentDocs, TenancyVault, HomeDash and ComplyWithMe. The document-store complaints (E29, E30) are about two bundled apps and are already solved by these specialists.",
+  "founder_resources": "unknown",
+  "open_questions": [],
+  "questions_for_user": [
+    "What do you have for this angle: skills, budget, team, or existing contact with landlords in England who self-manage 1-5 properties (roughly how many)?",
+    "What do you or your company already have for this idea: skills, team, budget, customers, supply, audience or partners?"
+  ],
+  "todo": [],
+  "edge": "",
+  "next_test": "Before building: 15 calls with landlords in England who self-manage 1-5 properties and already use a tracker or an evidence app (find them in public landlord forums or local landlord meet-ups). Ask each to show, live, how they would prove they served last year's gas safety record and the Information Sheet. Build only if 8+ cannot produce proof in 10 minutes and 5+ say the tools they tried (LLCR, HouseFile, Landlord Studio or similar) did not fix it, and name why.",
+  "classification_rule": "Direct if a small landlord in England can sign up for software that records when, how and to whom each statutory document or notice was served (delivery or view log, or uploaded proof) and keeps it with the tenancy. Trackers that only track dates, store files or remind are adjacent; GOV.UK forms and manual N215s are diy.",
+  "pivot_of": "uk-landlord-renters-rights-compliance",
+  "pains": [],
+  "angles": [],
+  "best_angle": "",
+  "checked_on": "2026-12-30",
+  "stale": false,
+  "errors": [],
+  "notes": [
+    "languages for 'uk-eu' set by idea.md: en (pack lists en, de, fr, es)",
+    "founder resources unknown: no edge, reach or capability was judged. Ask the user before acting on this verdict; the next test should start by confirming what they have"
+  ],
+  "flags": {
+    "platform_native": {
+      "status": "not_found",
+      "evidence": [
+        "E25",
+        "E26"
+      ],
+      "note": "Partial only: OpenRent's Rent Now emails the deposit prescribed information and How to Rent guide for tenancies made through Rent Now, but has no Section 8 serving tool and no general service log (E26). No evidence OpenRent covers a clear majority of these landlords."
+    },
+    "saturated": {
+      "status": "confirmed",
+      "evidence": [
+        "E2",
+        "E3",
+        "E5",
+        "E6",
+        "E8",
+        "E9",
+        "E10",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "note": "12 live same-buyer rivals, 2 with adoption evidence (threshold 5)"
+    },
+    "dominant_incumbent": {
+      "status": "not_found",
+      "evidence": [
+        "E2",
+        "E12"
+      ],
+      "note": "Fragmented: Landlord Studio has the most visible UK adoption (181 UK App Store ratings) but is accounting-first; LetCompliance has 8 Trustpilot reviews; LLCR, HouseFile, PropCert, LettingsLedger, ServeProof are 2026 launches. No player owns the job."
+    },
+    "done_for_you_labour": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "Software log and export, not founder hours per client."
+    },
+    "regulatory_blocker": {
+      "status": "not_found",
+      "evidence": [
+        "E27",
+        "E28"
+      ],
+      "note": "No licence is needed to keep records. GOV.UK tells landlords to keep a record of service (N215), which creates demand."
+    },
+    "tarpit": {
+      "status": "not_found",
+      "evidence": [
+        "IDEA",
+        "E1",
+        "E11"
+      ],
+      "note": "Partly matches 'feature funded vertical incumbents already sell, rebuilt standalone' (Landlord Studio and LetCompliance ship served-document records), but there is a why-now: since 1 May 2026 only Section 8 can end a tenancy (E28). Not confirmed."
+    },
+    "precedent_failure": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "Failure search (S7) found landlord software closures (Property Hawk, a US app) but none that tried this job and died for a reason that still applies."
+    },
+    "platform_dependency": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "Email, SMS and post all work; no single platform API."
+    },
+    "ai_commodity": {
+      "status": "not_found",
+      "evidence": [
+        "E10"
+      ],
+      "note": "A general AI can draft a notice but cannot create a dated, tamper-evident delivery log; rivals sell exactly that (E10)."
+    },
+    "unreachable_buyer": {
+      "status": "unknown",
+      "evidence": [],
+      "note": "Founder resources unknown (not provided), so reach can't be judged."
+    }
+  }
+}

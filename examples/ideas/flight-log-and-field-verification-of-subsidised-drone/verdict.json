@@ -1,0 +1,144 @@
+{
+  "slug": "flight-log-and-field-verification-of-subsidised-drone",
+  "title": "Flight-log and field verification of subsidised drone spraying for state agriculture departments, India",
+  "regions": [
+    "global",
+    "india"
+  ],
+  "verdict": "SURVIVES",
+  "confirmed_kill_flags": [],
+  "crowded": false,
+  "market_shape": "",
+  "unsupported_kill_flags": [],
+  "unknown_kill_flags": [],
+  "warnings": [],
+  "direct_same_buyer": 1,
+  "direct_with_traction": 1,
+  "direct_names": [
+    "Sky Spray"
+  ],
+  "direct_rivals": [
+    {
+      "name": "Sky Spray",
+      "url": "https://play.google.com/store/apps/details?id=in.book.drone&hl=en_IN&gl=IN",
+      "price": "No fee to enquire; terms per partner",
+      "scale": "1K+ downloads, 8 reviews (Google Play)",
+      "adoption_counts": true,
+      "evidence_ids": [
+        "E9",
+        "E8"
+      ]
+    }
+  ],
+  "prelaunch_rivals": [],
+  "platform_native": [],
+  "platform_overlap": [
+    "Andhra Pradesh Agriculture Department",
+    "Namo Drone Didi Portal (DA&FW)"
+  ],
+  "coverage": {
+    "global/en": 6,
+    "india/en": 17,
+    "india/hi": 5
+  },
+  "coverage_missing": [],
+  "failed_searches": [
+    "S12",
+    "S13"
+  ],
+  "wedge": "",
+  "no_wedge_reason": "",
+  "founder_resources": "unknown",
+  "open_questions": [],
+  "questions_for_user": [
+    "What do you or your company already have for this idea: skills, team, budget, customers, supply, audience or partners?"
+  ],
+  "todo": [],
+  "edge": "",
+  "next_test": "First ask the user what they have for this. Then file RTI requests or read published scheme orders in 3 states that pay per acre for drone spraying (for example Bihar, Haryana, Gujarat) to learn how claims are verified today and how many are rejected; and ask 5 district plant protection offices, through their public contact numbers, whether they would trial a free flight-log check for one season. Continue only if 2+ states have no flight-log check and 1+ office agrees to a written pilot.",
+  "classification_rule": "Direct if sold or offered to a scheme owner (department, programme, CSR fund) to verify subsidised drone spraying per job or per field. Tools sold to operators are adjacent (they sell the parent job to another buyer, same_buyer=no). Government portals the buyer already uses are platform_native partial overlaps. Foreign tools for foreign agencies are direct with same_buyer=unclear and a region gap in the claim.",
+  "pivot_of": "india-spray-drone-operator-jobs",
+  "pains": [],
+  "angles": [],
+  "best_angle": "",
+  "checked_on": "2026-12-30",
+  "stale": false,
+  "errors": [],
+  "notes": [
+    "region pack 'india' is an unverified draft",
+    "founder resources unknown: no edge, reach or capability was judged. Ask the user before acting on this verdict; the next test should start by confirming what they have"
+  ],
+  "flags": {
+    "platform_native": {
+      "status": "not_found",
+      "evidence": [
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "note": "Partial overlaps only. The central Drone Portal tracks drone operations but for Namo Drone Didi drones, not state per-acre schemes run by tendered agencies (E14). Andhra Pradesh verifies geo-tagged photos with AI in its own staff app, but not drone flight logs (E15). Bihar's portal takes applications and proof uploads but no flight-log check is described (E16). No platform states use ships flight-log verification for subsidised spraying."
+    },
+    "saturated": {
+      "status": "not_found",
+      "evidence": [
+        "E9"
+      ],
+      "note": "1 live same-buyer rivals (threshold 5)"
+    },
+    "dominant_incumbent": {
+      "status": "not_found",
+      "evidence": [
+        "E9",
+        "E10"
+      ],
+      "note": "No one owns this in India. Sky Spray's app shows 1K+ downloads (E9). DJI does own it in China (E10), but has no Indian version on file."
+    },
+    "done_for_you_labour": {
+      "status": "not_found",
+      "evidence": [
+        "E7"
+      ],
+      "note": "The idea is software. Risk: in China one county bought it as a third-party supervision service (E7), so buyers may want a service with people, which the founder rules exclude."
+    },
+    "regulatory_blocker": {
+      "status": "not_found",
+      "evidence": [
+        "E25",
+        "E4"
+      ],
+      "note": "Selling to government needs a tender or GeM listing. DPIIT-recognised startups are exempt from prior turnover, experience and EMD (E25). Bundled tenders can still ask for Rs 400 lakh turnover (E4); that is a hurdle that depends on who bids, not a ban."
+    },
+    "tarpit": {
+      "status": "not_found",
+      "evidence": [
+        "IDEA",
+        "E8"
+      ],
+      "note": "Not on the tarpit list: no funded incumbent sells this to Indian departments; the one rival is a marketplace offering proof for its own jobs (E8)."
+    },
+    "precedent_failure": {
+      "status": "not_found",
+      "evidence": [
+        "E28"
+      ],
+      "note": "No failed spraying-verification venture found. GuruDrone (deadpooled, E28) was a spraying service with no reason given."
+    },
+    "platform_dependency": {
+      "status": "not_found",
+      "evidence": [
+        "E10"
+      ],
+      "note": "Flight logs come from many drone makers; DJI already shares logs with bureaus in China (E10). Without log access the product can fall back on geo-tagged photos and field boundaries, so no single platform decides it."
+    },
+    "ai_commodity": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "Needs flight logs, field boundaries and claim data joined per scheme; a general AI assistant prompt does not do that."
+    },
+    "unreachable_buyer": {
+      "status": "unknown",
+      "evidence": [],
+      "note": "Founder resources are Unknown (not provided). Government buyers are reached through tenders and pilots (E6, E26), but reach was not judged."
+    }
+  }
+}

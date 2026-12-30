@@ -95,9 +95,9 @@
     "Vyapar"
   ],
   "coverage": {
-    "global/en": 14,
-    "india/en": 42,
-    "india/hi": 9
+    "global/en": 18,
+    "india/en": 51,
+    "india/hi": 14
   },
   "coverage_missing": [],
   "failed_searches": [
@@ -115,7 +115,7 @@
     "S56"
   ],
   "wedge": "",
-  "no_wedge_reason": "Crowded on the core job: 6 live same-buyer rivals after the 2026-12-29 re-check (the two Odoo modules, E45/E46, can be bought and run from India). Candidate segment noted in idea.md: operators doing state-subsidised spraying (Bihar DBT, Haryana Drone Didi) that need per-farmer subsidy-claim records; S120/S122 found no software for it, but no paid request for such software was found, so it is not an evidenced wedge yet.",
+  "no_wedge_reason": "Crowded on the core job: 6 live same-buyer rivals after the 2026-12-29 re-check (the two Odoo modules, E45/E46, can be bought and run from India). Candidate segment noted in idea.md: operators doing state-subsidised spraying (Bihar DBT, Haryana Drone Didi) that need per-farmer subsidy-claim records; S120/S122 found no software for it, but no paid request for such software was found, so it is not an evidenced wedge yet. Re-check 2026-12-30: the subsidy-claim segment was checked as its own angle and came out SURVIVES with 0 direct rivals, but its buyer pool may be a handful of tendered agencies per state (Bihar uses four), so it stays a separate idea, not a wedge for this one.",
   "founder_resources": "unknown",
   "open_questions": [],
   "questions_for_user": [
@@ -123,14 +123,120 @@
   ],
   "todo": [],
   "edge": "",
-  "next_test": "15 calls with Indian spray-drone operators (1-20 drones) who have tried BhuMeet, MatruOS, Drocon or an Odoo module, found through OEM dealer lists or Namo Drone Didi federations. Build only if 5+ name the same step those tools leave on paper or WhatsApp (for example subsidy-claim records) and 3+ say they would pay for it monthly.",
+  "next_test": "15 calls with Indian spray-drone operators (1-20 drones) who have tried BhuMeet, MatruOS, Drocon or an Odoo module, found through OEM dealer lists or Namo Drone Didi federations. Build only if 5+ name the same step those tools leave on paper or WhatsApp (for example subsidy-claim records) and 3+ say they would pay for it monthly. Added 2026-12-30: no written complaints about BhuMeet, MatruOS, Drocon or the Odoo modules were found (their store pages have no written reviews), so these calls are also the only way to learn their pains. The two checked angles have their own next tests: the four Bihar scheme agencies plus 10 other scheme operators for claim records, and RTI requests plus 5 district offices for flight-log verification.",
   "classification_rule": "Direct only if an Indian spray-drone operator can buy/use it to manage their OWN farmer bookings/job orders AND per-acre billing or spray records. Lead-supply marketplaces and OEM/aggregator networks whose operator apps only manage jobs the network sends (Leher, Tatya, AgriWings, Salam Kisan, Sky Spray, Spradel, kisan.ag) are adjacent; flight-planning/compliance tools without farmer booking (Drone DSMS, DJI SmartFarm) are adjacent/platform; global tools are same_buyer=yes when an Indian operator can buy and run them with nothing tied to another country's rules (the two Odoo modules, E45/E46), and unclear with the reason in the claim otherwise (FAA Part 137 tools E48/E49; SprayBooks E47 states no countries).",
-  "checked_on": "2026-12-29",
+  "pivot_of": "",
+  "pains": [
+    {
+      "pain": "Spray data stays with the drone owner: 'only the person set as the owner can view the data', and farmers ask for a check of agencies' flight logs instead of paper",
+      "evidence": [
+        "E50",
+        "E54"
+      ],
+      "rivals": [],
+      "shared": false
+    },
+    {
+      "pain": "Subsidised jobs need proof per field and the state's share comes late: 'spending from our own pockets. We hope the promised reimbursement comes through'",
+      "evidence": [
+        "E54",
+        "E55",
+        "E56"
+      ],
+      "rivals": [],
+      "shared": false
+    },
+    {
+      "pain": "Network apps shut out independent drone owners: 'I have my personal individual drone... this app is not register new accounts'",
+      "evidence": [
+        "E52"
+      ],
+      "rivals": [],
+      "shared": false
+    },
+    {
+      "pain": "Records end up 'all over the place', in 'a mess of spreadsheets, a Jira board', and the one bundled tool is 'crazy expensive'",
+      "evidence": [
+        "E51"
+      ],
+      "rivals": [],
+      "shared": false
+    },
+    {
+      "pain": "Farmers cancel after booking, so operators want 'a deposit' up front and a bill as proof; work is seasonal and scattered",
+      "evidence": [
+        "E60",
+        "E59"
+      ],
+      "rivals": [],
+      "shared": false
+    }
+  ],
+  "angles": [
+    {
+      "angle": "Subsidy-claim and acreage-proof records for agencies doing state-subsidised drone spraying",
+      "change": "segment",
+      "buyer": "Drone spraying agencies and operators paid per acre under Indian state subsidy schemes (Bihar, Haryana, Gujarat and similar)",
+      "evidence": [
+        "E54",
+        "E55",
+        "S120",
+        "S122"
+      ],
+      "slug": "subsidy-claim-and-acreage-proof-records-for-agencies-doing",
+      "verdict": "SURVIVES",
+      "direct_same_buyer": 0,
+      "next_test": "First ask the user what they have for this. Then, in one week, call the four Bihar scheme providers named on public pages (E2) and 10 Haryana or other state per-acre scheme operators found through state agriculture department notices. Ask how many claims they filed last season, how many were rejected or delayed and who prepares them. Continue only if 3+ say rejected or late claims cost them money and 2+ agree to a paid pilot for the coming season.",
+      "warnings": []
+    },
+    {
+      "angle": "Flight-log and field verification of subsidised drone spraying for state agriculture departments",
+      "change": "buyer",
+      "buyer": "State agriculture and plant protection departments that pay per acre for drone spraying",
+      "evidence": [
+        "E54",
+        "E50"
+      ],
+      "slug": "flight-log-and-field-verification-of-subsidised-drone",
+      "verdict": "SURVIVES",
+      "direct_same_buyer": 1,
+      "next_test": "First ask the user what they have for this. Then file RTI requests or read published scheme orders in 3 states that pay per acre for drone spraying (for example Bihar, Haryana, Gujarat) to learn how claims are verified today and how many are rejected; and ask 5 district plant protection offices, through their public contact numbers, whether they would trial a free flight-log check for one season. Continue only if 2+ states have no flight-log check and 1+ office agrees to a written pilot.",
+      "warnings": []
+    },
+    {
+      "angle": "Proof-of-spray record shared with each farmer from the drone log",
+      "change": "job",
+      "buyer": "Operators spraying for many farmers who need to show each farmer what was sprayed",
+      "evidence": [
+        "E50"
+      ],
+      "slug": "",
+      "verdict": "",
+      "direct_same_buyer": null,
+      "next_test": ""
+    },
+    {
+      "angle": "Booking deposits and cancellation records for village drone spraying",
+      "change": "job",
+      "buyer": "Owner-operators taking bookings from scattered farmers in a short season",
+      "evidence": [
+        "E60",
+        "E59"
+      ],
+      "slug": "",
+      "verdict": "",
+      "direct_same_buyer": null,
+      "next_test": ""
+    }
+  ],
+  "best_angle": "subsidy-claim-and-acreage-proof-records-for-agencies-doing",
+  "checked_on": "2026-12-30",
   "stale": false,
   "errors": [],
   "notes": [
     "region pack 'india' is an unverified draft",
-    "founder resources unknown: no edge, reach or capability was judged. Ask the user before acting on this verdict; the next test should start by confirming what they have"
+    "founder resources unknown: no edge, reach or capability was judged. Ask the user before acting on this verdict; the next test should start by confirming what they have",
+    "every pain comes from one rival's customers: check the others' reviews too"
   ],
   "flags": {
     "platform_native": {

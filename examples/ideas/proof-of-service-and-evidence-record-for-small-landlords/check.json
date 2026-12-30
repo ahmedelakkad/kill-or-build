@@ -1,0 +1,33 @@
+{
+  "checked_on": "2026-12-30",
+  "flags": {
+    "platform_native": {"status": "not_found", "evidence": ["E25", "E26"], "note": "Partial only: OpenRent's Rent Now emails the deposit prescribed information and How to Rent guide for tenancies made through Rent Now, but has no Section 8 serving tool and no general service log (E26). No evidence OpenRent covers a clear majority of these landlords."},
+    "saturated": {"status": "unknown", "evidence": [], "note": "computed by kob.py; leave as is"},
+    "dominant_incumbent": {"status": "not_found", "evidence": ["E2", "E12"], "note": "Fragmented: Landlord Studio has the most visible UK adoption (181 UK App Store ratings) but is accounting-first; LetCompliance has 8 Trustpilot reviews; LLCR, HouseFile, PropCert, LettingsLedger, ServeProof are 2026 launches. No player owns the job."},
+    "done_for_you_labour": {"status": "not_found", "evidence": [], "note": "Software log and export, not founder hours per client."},
+    "regulatory_blocker": {"status": "not_found", "evidence": ["E27", "E28"], "note": "No licence is needed to keep records. GOV.UK tells landlords to keep a record of service (N215), which creates demand."},
+    "tarpit": {"status": "not_found", "evidence": ["IDEA", "E1", "E11"], "note": "Partly matches 'feature funded vertical incumbents already sell, rebuilt standalone' (Landlord Studio and LetCompliance ship served-document records), but there is a why-now: since 1 May 2026 only Section 8 can end a tenancy (E28). Not confirmed."},
+    "precedent_failure": {"status": "not_found", "evidence": [], "note": "Failure search (S7) found landlord software closures (Property Hawk, a US app) but none that tried this job and died for a reason that still applies."},
+    "platform_dependency": {"status": "not_found", "evidence": [], "note": "Email, SMS and post all work; no single platform API."},
+    "ai_commodity": {"status": "not_found", "evidence": ["E10"], "note": "A general AI can draft a notice but cannot create a dated, tamper-evident delivery log; rivals sell exactly that (E10)."},
+    "unreachable_buyer": {"status": "unknown", "evidence": [], "note": "Founder resources unknown (not provided), so reach can't be judged."}
+  },
+  "wedge": {
+    "segment": "",
+    "evidence": [],
+    "why_unserved": "No unserved segment: proof-of-service logs and evidence packs for small landlords in England are already sold by Landlord Studio (free up to 3 properties), LetCompliance, LLCR (free for 1), HouseFile (£2.99/mo), PropCert, LettingsLedger, ServeProof, RentDocs, TenancyVault, HomeDash and ComplyWithMe. The document-store complaints (E29, E30) are about two bundled apps and are already solved by these specialists."
+  },
+  "edge": {"claim": "", "evidence": [], "note": "Founder resources unknown (not provided): no edge on file."},
+  "next_test": "Before building: 15 calls with landlords in England who self-manage 1-5 properties and already use a tracker or an evidence app (find them in public landlord forums or local landlord meet-ups). Ask each to show, live, how they would prove they served last year's gas safety record and the Information Sheet. Build only if 8+ cannot produce proof in 10 minutes and 5+ say the tools they tried (LLCR, HouseFile, Landlord Studio or similar) did not fix it, and name why.",
+  "open_questions": [
+    {"cause": "founder", "type": "ask_user", "question": "What do you have for this angle: skills, budget, team, or existing contact with landlords in England who self-manage 1-5 properties (roughly how many)?"}
+  ],
+  "classification_rule": "Direct if a small landlord in England can sign up for software that records when, how and to whom each statutory document or notice was served (delivery or view log, or uploaded proof) and keeps it with the tenancy. Trackers that only track dates, store files or remind are adjacent; GOV.UK forms and manual N215s are diy.",
+  "not_direct": {},
+  "pains": [],
+  "no_pains": "",
+  "angles": [],
+  "no_angles": {"why": "", "tried": []},
+  "premortem": "We skipped this angle. A year later someone else won with it. Why? (1) Section 8 claims and council penalties grew, and the first landlord to lose a claim on service became a news story; a specialist with a court-tested certificate of service won trust fast. (2) Most rivals are 2026 launches with no visible adoption, so the crowd was thin and one with a distribution partner (deposit scheme, insurer) took the category. (3) The bundled apps (Landlord Studio, August) kept weak document stores (E29, E30), so landlords who cared about proof moved to a specialist. Why it is still CROWDED: at least 11 live tools already sell a served-document record to this buyer, two with independent adoption, and none of the three reasons is backed by a gap signal for a segment they miss.",
+  "dissent": "Strongest case for SURVIVES or PIVOT: only Landlord Studio and LetCompliance show independent adoption, and Landlord Studio's proof feature sits inside an accounting app whose own users complain about its document store (E29). The specialists are months old. If landlords now lose Section 8 claims on service, the job is forced and still early. But nothing in the evidence shows a segment the specialists miss, and founder resources are unknown, so no edge can be claimed."
+}

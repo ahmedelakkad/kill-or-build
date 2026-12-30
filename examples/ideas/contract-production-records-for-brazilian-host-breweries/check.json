@@ -1,0 +1,113 @@
+{
+  "checked_on": "2026-12-30",
+  "flags": {
+    "platform_native": {
+      "status": "not_found",
+      "evidence": [
+        "E16",
+        "E17",
+        "E18"
+      ],
+      "note": "Generic ERPs (Maxiprod, Senior, Odoo) handle the fiscal flow of production for third parties, but they have no brewing records and are not the host brewery's system of record. Partial overlap only."
+    },
+    "saturated": {
+      "status": "unknown",
+      "evidence": [],
+      "note": "computed by kob.py; leave as is"
+    },
+    "dominant_incumbent": {
+      "status": "not_found",
+      "evidence": [
+        "E2",
+        "E1",
+        "E9"
+      ],
+      "note": "No player owns contract-production records for Brazilian breweries. Breww offers it in pt-BR but without Brazilian tax; DIV KEG shows no customers; BrewControl serves the cigano brand side."
+    },
+    "done_for_you_labour": {
+      "status": "not_found",
+      "evidence": [
+        "E19"
+      ],
+      "note": "The angle is a product. SpiderHunts shows the labour version (a custom portal per brewery), which is not this."
+    },
+    "regulatory_blocker": {
+      "status": "not_found",
+      "evidence": [
+        "E21",
+        "E22"
+      ],
+      "note": "No licence is needed to sell record software. Decreto 12.709 art. 116 allows outsourced production and makes both parties responsible, and MAPA says the host plant holds the product registration, which creates the record burden."
+    },
+    "tarpit": {
+      "status": "not_found",
+      "evidence": [
+        "E2",
+        "E21"
+      ],
+      "note": "Close to a tarpit: it is a feature that Breww and DIV KEG already sell inside a full ERP, and Brazilian ERPs could add it. The why-now is Decreto 12.709/2025 art. 116 on outsourced production, so the rule as written is not met."
+    },
+    "precedent_failure": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "Failure searches (S8, S9) found no shut-down contract-production software; BrooDoo's page could not be fetched (S10)."
+    },
+    "platform_dependency": {
+      "status": "not_found",
+      "evidence": [
+        "E17"
+      ],
+      "note": "Depends on public NF-e and SIPEAGRO systems, not on one private platform."
+    },
+    "ai_commodity": {
+      "status": "not_found",
+      "evidence": [
+        "E20"
+      ],
+      "note": "A chatbot can draft a spreadsheet like the Cenini one, but it cannot be the shared record a host plant and its client brands both rely on."
+    },
+    "unreachable_buyer": {
+      "status": "unknown",
+      "evidence": [
+        "E24",
+        "E25",
+        "E27"
+      ],
+      "note": "Host plants publish 'produza conosco' pages with contact details, so the buyer is findable. Founder resources are unknown, so reach was not judged."
+    }
+  },
+  "wedge": {
+    "segment": "",
+    "evidence": [],
+    "why_unserved": "No gap signal yet: no empty_verified search, demand row or review complaint from host breweries. The open space is the Brazilian fiscal and MAPA side (industrialização por encomenda notes, who holds each registration), which Breww does not name (E2) and DIV KEG does not detail (E1)."
+  },
+  "edge": {
+    "claim": "",
+    "evidence": [],
+    "note": "Founder resources unknown: no edge on file."
+  },
+  "next_test": "Pick 10 Brazilian breweries that publicly offer production for cigano brands (start with E24-E28) and ask each how it keeps records per client brand today and what that costs in hours per month. Pass: 6 of 10 run it on spreadsheets or paper next to their ERP, and 3 agree to a paid pilot at a stated monthly price. Fail: most already use DIV KEG, Breww or an ERP module.",
+  "open_questions": [],
+  "classification_rule": "A rival is direct if it sells software that runs contract production for client brands (client-owned inputs, per-client batches or a client view) to Brazilian breweries (pt-BR UI or Brazil focus). Parent rivals that sell own-brand brewery records to the same breweries are adjacent; generic ERPs with industrialização por encomenda are indirect.",
+  "not_direct": {
+    "BeerSales": "Sells own-brand production and sales modules; no contract-production feature found (E6). Could add it as a module.",
+    "BierHeld": "Own-brand production, stock and sales; no client-brand feature found (E7). Easy to add on its batch records.",
+    "ArBrain": "Only keg-loan contracts named, no production for client brands (E8).",
+    "BrewControl": "Its Cigano plan serves the brand that brews elsewhere, not the host plant (E9). The host side is a small step for it.",
+    "INEXSIS": "Own-brand brewery production and quality; no client-brand feature found (E10).",
+    "BeerOps": "Three breweries, own-brand cellar and costs; no client-brand feature found (E11).",
+    "Beer Mash": "One brewery or brewpub; no client-brand feature in its manual (E12).",
+    "CervejariaPro": "Own-brand supply-to-sale flow; no client-brand feature found (E13).",
+    "Pomum": "Configurable traceability forms could cover it, but no client-brand feature is named (E14).",
+    "Foambyte": "Homebrew and nano batch tracking; no client-brand feature (E15)."
+  },
+  "pains": [],
+  "no_pains": "",
+  "angles": [],
+  "no_angles": {
+    "why": "",
+    "tried": []
+  },
+  "premortem": "We skipped this angle and a year later someone won with it. Why? Decreto 12.709 made both the host plant and the brand responsible for outsourced production, MAPA keeps the registration with the host plant, and distributors began asking for lot records. Host plants that brew for several brands found their own-brand ERP could not separate client materials, batches and registrations, so a Portuguese tool built for the host side, with the industrialização por encomenda notes, spread from plant to plant.",
+  "dissent": "Strongest case against: this may be a feature, not a product. Breww already ships contract production in pt-BR, DIV KEG lists cigano clients, and BeerSales or BrewControl could add a host-side view in a release. The number of Brazilian host plants is unknown and may be small (MAPA does not count ciganos), so even a good tool may have few buyers. The next test should count plants and check what they use before any build."
+}

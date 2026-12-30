@@ -156,8 +156,8 @@
     "OpenRent"
   ],
   "coverage": {
-    "global/en": 20,
-    "uk-eu/en": 33
+    "global/en": 29,
+    "uk-eu/en": 40
   },
   "coverage_missing": [],
   "failed_searches": [
@@ -172,9 +172,117 @@
   ],
   "todo": [],
   "edge": "",
-  "next_test": "Before building: 15 calls with English landlords of 1-5 properties who already use Landlord Studio, August or a free tracker. Ask what they did for the last Section 8 or PRS Database step and what broke. Build only if 5+ name the same unsolved step, or a landlord association or deposit scheme agrees to distribute.",
+  "next_test": "Before building: 15 calls with English landlords of 1-5 properties who already use Landlord Studio, August or a free tracker. Ask what they did for the last Section 8 or PRS Database step and what broke. Build only if 5+ name the same unsolved step, or a landlord association or deposit scheme agrees to distribute. Pains check (2026-12-30): if testing an angle instead, the white-label angle (SURVIVES, 0 direct UK rivals) is the cheapest to test: 10 calls with UK landlord associations, deposit schemes or insurers that do not already run their own tracker; pass if 3+ would pay and 1+ agrees to a paid 25-member pilot.",
   "classification_rule": "A rival is direct if a UK small landlord can sign up (free or paid) for software that tracks their property compliance obligations/certificate deadlines AND stores documents/evidence. Full landlord-management apps aimed at self-managing small UK landlords that include compliance tracking + document storage count as direct. Guidance-only checklists are diy; letting agents/audit services are indirect; accounting-only landlord apps are adjacent.",
-  "checked_on": "2026-12-20",
+  "pivot_of": "",
+  "pains": [
+    {
+      "pain": "Documents are hard to find and fix: 'Documents don't seem to be organised into any order other than when they were uploaded' (Landlord Studio); editing one 'means deleting and re-uploading' (August).",
+      "evidence": [
+        "E29",
+        "E30"
+      ],
+      "rivals": [
+        "August",
+        "Landlord Studio"
+      ],
+      "shared": true
+    },
+    {
+      "pain": "Too expensive for 1-3 properties: small landlords 'still need a platform for small landlord 2 to 3 properties, competitively priced' (Landlord Vision); '£19 a month for tracking a few files... £5 a month maybe'. Some say diary reminders are enough.",
+      "evidence": [
+        "E32",
+        "E38",
+        "E37"
+      ],
+      "rivals": [
+        "Landlord Vision"
+      ],
+      "shared": false
+    },
+    {
+      "pain": "Non-standard lets don't fit: 'Does not support rent a room' (Hammock); 'I have a mix of limited company properties and private properties. It's not at all suited' (Landlord Studio); lodger and company-let landlords say tools and the PRS Database assume one whole-property tenancy.",
+      "evidence": [
+        "E34",
+        "E31",
+        "E35",
+        "E39"
+      ],
+      "rivals": [
+        "Hammock",
+        "Landlord Studio"
+      ],
+      "shared": true
+    },
+    {
+      "pain": "Landlords don't trust new RRA compliance apps to get the law right: 'only 1 didn't have a glaringly obvious mistake... A fair few would have gained you a £7,000 fine'.",
+      "evidence": [
+        "E36"
+      ],
+      "rivals": [],
+      "shared": false
+    }
+  ],
+  "angles": [
+    {
+      "angle": "Proof-of-service and evidence record: log what was served to each tenant, when, how and with what proof, and export an evidence pack for a Section 8 claim or council check.",
+      "change": "job",
+      "buyer": "UK private landlord (individual) with 1-5 let properties in England, self-managing",
+      "evidence": [
+        "E29",
+        "E30",
+        "E36"
+      ],
+      "slug": "proof-of-service-and-evidence-record-for-small-landlords",
+      "verdict": "CROWDED",
+      "direct_same_buyer": 12,
+      "next_test": "Before building: 15 calls with landlords in England who self-manage 1-5 properties and already use a tracker or an evidence app (find them in public landlord forums or local landlord meet-ups). Ask each to show, live, how they would prove they served last year's gas safety record and the Information Sheet. Build only if 8+ cannot produce proof in 10 minutes and 5+ say the tools they tried (LLCR, HouseFile, Landlord Studio or similar) did not fix it, and name why.",
+      "warnings": []
+    },
+    {
+      "angle": "White-label compliance tracker sold to landlord associations, deposit schemes and landlord insurers, who give it to their members under their own brand.",
+      "change": "buyer",
+      "buyer": "UK landlord membership body, tenancy deposit scheme or landlord insurer serving small private landlords in England",
+      "evidence": [
+        "E32",
+        "E37",
+        "E38"
+      ],
+      "slug": "white-label-landlord-compliance-tracker-for-landlord",
+      "verdict": "SURVIVES",
+      "direct_same_buyer": 0,
+      "next_test": "Before building: list every UK landlord association, the three deposit schemes and the top landlord insurers, and mark which already run their own tracker (NRLA, TLA and the HFIS group already do: E7, E12, E10). Then book 10 calls with the ones that do not (local landlord associations, other insurers, TDS). Build only if 3+ say they would pay a set fee or revenue share for a branded tracker in the next 6 months, and 1+ agrees to a paid pilot with 25 members.",
+      "warnings": []
+    },
+    {
+      "angle": "Compliance tracker for resident landlords with lodgers and rent-a-room lets, whose duties differ from a whole-property assured tenancy.",
+      "change": "segment",
+      "buyer": "Resident landlord in England letting a room to a lodger",
+      "evidence": [
+        "E34",
+        "E35",
+        "E39"
+      ],
+      "slug": "",
+      "verdict": "",
+      "direct_same_buyer": null,
+      "next_test": ""
+    },
+    {
+      "angle": "Compliance tracker for landlords with a mix of personal and limited-company properties, keeping duties and records per owner entity.",
+      "change": "segment",
+      "buyer": "Self-managing landlord in England holding properties both personally and through a limited company",
+      "evidence": [
+        "E31"
+      ],
+      "slug": "",
+      "verdict": "",
+      "direct_same_buyer": null,
+      "next_test": ""
+    }
+  ],
+  "best_angle": "white-label-landlord-compliance-tracker-for-landlord",
+  "checked_on": "2026-12-30",
   "stale": false,
   "errors": [],
   "notes": [

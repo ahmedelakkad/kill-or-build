@@ -1,0 +1,129 @@
+{
+  "slug": "marketplace-matching-cigano-beer-brands-with-mapa-licensed",
+  "title": "Marketplace matching cigano beer brands with MAPA-licensed host breweries in Brazil",
+  "regions": [
+    "global",
+    "latam"
+  ],
+  "verdict": "SURVIVES",
+  "confirmed_kill_flags": [],
+  "crowded": false,
+  "market_shape": "",
+  "unsupported_kill_flags": [],
+  "unknown_kill_flags": [],
+  "warnings": [
+    "tarpit",
+    "precedent_failure"
+  ],
+  "direct_same_buyer": 0,
+  "direct_with_traction": 0,
+  "direct_names": [],
+  "direct_rivals": [],
+  "prelaunch_rivals": [],
+  "platform_native": [],
+  "platform_overlap": [],
+  "coverage": {
+    "global/en": 8,
+    "latam/pt": 16,
+    "latam/en": 4
+  },
+  "coverage_missing": [],
+  "failed_searches": [
+    "S29",
+    "S30"
+  ],
+  "wedge": "Small cigano beer brands in Brazil that need a MAPA-registered plant with a low minimum run",
+  "no_wedge_reason": "",
+  "founder_resources": "unknown",
+  "open_questions": [],
+  "questions_for_user": [
+    "What do you or your company already have for this idea: skills, team, budget, customers, supply, audience or partners?"
+  ],
+  "todo": [],
+  "edge": "",
+  "next_test": "Run a free one-page listing of 20 MAPA-registered host plants that publish cigano offers (minimum run, packaging, region) for 4 weeks and see if small brands send requests. Pass: 15 or more real quote requests and 3 plants willing to pay per lead. Fail: few requests, or plants say they already have enough clients.",
+  "classification_rule": "A rival is direct if it matches beer or beverage brands with contract production plants. It is same_buyer yes only if it serves small cigano beer brands in Brazil. Records software for breweries or brands is adjacent.",
+  "pivot_of": "brazil-craft-brewery-batch-and-compliance",
+  "pains": [],
+  "angles": [],
+  "best_angle": "",
+  "checked_on": "2026-12-30",
+  "stale": false,
+  "errors": [],
+  "notes": [
+    "region pack 'latam' is an unverified draft",
+    "languages for 'latam' set by idea.md: pt, en (pack lists pt, es, en)",
+    "founder resources unknown: no edge, reach or capability was judged. Ask the user before acting on this verdict; the next test should start by confirming what they have"
+  ],
+  "flags": {
+    "platform_native": {
+      "status": "not_found",
+      "evidence": [
+        "E15",
+        "E6"
+      ],
+      "note": "No general marketplace (OLX, Mercado Livre) has a category for brewing capacity; OLX results are equipment and hobby items."
+    },
+    "saturated": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "0 live same-buyer rivals (threshold 5)"
+    },
+    "dominant_incumbent": {
+      "status": "not_found",
+      "evidence": [
+        "E1",
+        "E3"
+      ],
+      "note": "GrowinCo is the only Brazilian co-manufacturing marketplace found and it serves big CPG brands; Capacity Tap is US only. No one owns this in Brazil."
+    },
+    "done_for_you_labour": {
+      "status": "not_found",
+      "evidence": [
+        "E14"
+      ],
+      "note": "Planned as a self-serve marketplace. Host plants already sell consultancy up to MAPA registration (E14); if the product turns into hand matching or consulting it becomes labour."
+    },
+    "regulatory_blocker": {
+      "status": "not_found",
+      "evidence": [
+        "E17",
+        "E16"
+      ],
+      "note": "No licence needed to list plants. The rule that ciganos must use registered plants creates the need."
+    },
+    "tarpit": {
+      "status": "confirmed",
+      "evidence": [
+        "IDEA",
+        "E3",
+        "E7"
+      ],
+      "note": "Matches the tarpit list: an 'Uber for X' two-sided marketplace with no supply advantage. Capacity Tap and BrewBroker ran the same model; nothing in the evidence gives a supply advantage in Brazil."
+    },
+    "precedent_failure": {
+      "status": "confirmed",
+      "evidence": [
+        "E7"
+      ],
+      "note": "BrewBroker (same model, raised $1.14M) was liquidated in May 2025. Reason not stated, so it is a warning, not proof the model fails in Brazil."
+    },
+    "platform_dependency": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "Runs on its own site; no single platform controls access."
+    },
+    "ai_commodity": {
+      "status": "not_found",
+      "evidence": [
+        "E11"
+      ],
+      "note": "A chatbot can list plants it finds, but cannot show live free capacity or minimum runs."
+    },
+    "unreachable_buyer": {
+      "status": "unknown",
+      "evidence": [],
+      "note": "Founder resources unknown, so reach was not judged. Small brands post in public forums (E9)."
+    }
+  }
+}

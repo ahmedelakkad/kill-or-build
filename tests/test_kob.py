@@ -1082,6 +1082,29 @@ class PainsAndAnglesTests(Base):
         c2 = self.angle_child(u, title="Angle of unknown")
         self.assertEqual(kob.compute(c2, self.ws)["founder_resources"], "unknown")
 
+    def test_shared_pain_means_two_rivals_customers_not_two_forums(self):
+        d = self.crowded()
+        self.add_evidence(d, [
+            {"id": "F1", "kind": "other", "company": "r/accounting", "url": "https://reddit.com/r/accounting/1",
+             "source_type": "review", "claim": "'Rival 0 still can't do bilingual invoices'"},
+            {"id": "F2", "kind": "demand", "company": "Upwork", "url": "https://upwork.com/job/1",
+             "source_type": "job", "claim": "Hiring someone to make bilingual invoices"}])
+        self.set_check(d, next_test="15 calls", angles=[self.ANGLE],
+                       pains=[{"pain": "Bilingual invoices", "evidence": ["R1", "F1", "F2"]},
+                              {"pain": "Bilingual invoices again", "evidence": ["R1", "R2"]}])
+        p = kob.compute(d, self.ws)["pains"]
+        self.assertEqual((p[0]["shared"], p[0]["rivals"]), (False, ["Rival 0"]))
+        self.assertTrue(p[1]["shared"])
+
+    def test_new_angle_keeps_the_parents_language_override(self):
+        d = self.crowded()
+        md = (d / "idea.md").read_text().replace("languages: []", "languages: [en]")
+        (d / "idea.md").write_text(md)
+        run(["new", str(self.ws), "--title", "Lang angle", "--pivot-of", d.name])
+        self.assertIn("languages: [en]", (self.ws / "ideas" / "lang-angle" / "idea.md").read_text())
+        run(["new", str(self.ws), "--title", "Other region angle", "--pivot-of", d.name, "--regions", "us"])
+        self.assertIn("languages: []", (self.ws / "ideas" / "other-region-angle" / "idea.md").read_text())
+
     def test_new_with_missing_parent_fails_cleanly(self):
         code, out = run(["new", str(self.ws), "--title", "Orphan", "--pivot-of", "no-such-idea"])
         self.assertEqual(code, 2)

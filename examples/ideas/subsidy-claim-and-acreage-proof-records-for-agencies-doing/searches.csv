@@ -1,0 +1,44 @@
+id,region,language,layer,query,tool,status,results_kept
+S1,global,en,competitor,agricultural spraying subsidy claim records software contractors,search,ok,0
+S2,global,en,competitor,drone spraying government program reporting software proof of application,search,ok,0
+S3,global,en,competitor,custom application records software subsidy program payment claims farmers,search,ok,1
+S4,global,en,alternative,FarmRaise government program verification payments,search,ok,0
+S5,global,en,alternative,FieldTrack Air alternative drone spraying cooperative console,search,ok,0
+S6,global,en,platform,DJI agriculture platform government subsidy verification operation area data,search,ok,1
+S7,global,en,platform,DJI SmartFarm operation report export government subsidy proof,search,ok,0
+S8,global,en,failure,agri drone service startup shut down subsidy dependent,search,ok,0
+S9,global,en,failure,agricultural program verification software startup shut down,search,ok,0
+S10,global,en,workaround,GPS map camera app geo tagged photo agriculture scheme proof spraying,search,ok,0
+S11,india,en,competitor,drone spraying subsidy claim software agency India,search,empty_verified,0
+S12,india,en,competitor,drone spraying scheme agency flight log upload portal geo-tagged photo farmer list,search,ok,2
+S13,india,en,competitor,Bihar drone spraying scheme vendor agency tender 419 per acre,search,ok,2
+S14,india,en,competitor,BhuMeet government scheme subsidy drone spraying reports,search,ok,0
+S15,india,en,competitor,bhumeet.app subsidy,search,ok,1
+S16,india,en,competitor,GullySystem agri drone government scheme subsidy records FPO,search,ok,1
+S17,india,en,competitor,drone spraying app geo-tagged photo proof subsidy share farmer share bill India operator,search,ok,1
+S18,india,en,competitor,FieldTrack Air agridrone ecorprx district officials,search,ok,1
+S19,india,en,competitor,Kisan drone portal DA&FW drone usage data spraying portal,search,ok,1
+S20,india,en,alternative,Sky Spray government programme drone spraying alternative India,search,ok,0
+S21,india,en,alternative,MatruOS drone service operator subsidy,search,ok,1
+S22,india,en,alternative,Drocon Bharat DCB OS government clients acres payouts,search,ok,0
+S23,india,en,marketplace,Google Play India drone spraying subsidy operator app,search,ok,1
+S24,india,en,marketplace,IndiaMART drone spraying management software India subsidy scheme,search,ok,0
+S25,india,en,funding,drone spraying software startup funding India 2026 raises,search,ok,0
+S26,india,en,funding,agri drone platform India seed funding 2026 Inc42,search,ok,0
+S27,india,en,regulatory,Bihar drone chhidkav yojana agency payment process documents,search,ok,1
+S28,india,en,regulatory,Gujarat drone spraying scheme IFFCO claim payment process i-khedut,search,ok,1
+S29,india,en,regulatory,drone spraying service provider eligibility DGCA certificate tender conditions agriculture department,search,ok,0
+S30,india,en,failure,drone spraying marketplace India shut down startup,search,ok,1
+S31,india,en,demand,drone spraying scheme irregularities inquiry India acres fake,search,ok,1
+S32,india,hi,competitor,ड्रोन छिड़काव योजना एजेंसी भुगतान प्रक्रिया फ्लाइट लॉग जियो टैग फोटो,search,ok,0
+S33,india,hi,competitor,ड्रोन छिड़काव रिकॉर्ड सॉफ्टवेयर अनुदान दावा,search,empty_verified,0
+S34,india,hi,regulatory,ड्रोन छिड़काव अनुदान वेंडर एजेंसी चयन निविदा बिहार,search,ok,0
+S35,india,hi,workaround,जियो टैग फोटो ऐप खेत छिड़काव प्रमाण,search,ok,0
+S36,india,hi,demand,ड्रोन छिड़काव घोटाला जांच फ्लाइट लॉग,search,ok,1
+S37,india,hi,regulatory,ड्रोन छिड़काव सेवा प्रदाता शर्तें निविदा डीजीसीए प्रमाणपत्र,search,ok,0
+S38,india,en,competitor,fetch https://kisankendra.com/schemes/drone-spraying-subsidy-bihar,fetch,ok,0
+S39,india,en,regulatory,fetch https://onlinedbtagriservice.bihar.gov.in/pp/GairRaiyat/Lt%20522%20dt%2027.07.2026.pdf (official scheme letter),fetch,failed,0
+S40,india,en,competitor,"fetch rival pages to re-classify for the angle: matruos.com drone operator, droconbharat.com/dcb-os, apps.odoo.com dev_drone_spraying_management and agri_drone_spraying, leher.ag/drone-partner",fetch,ok,5
+S41,india,en,competitor,"fetch bhumeet.app/bhumeet-dsp/services, gullysystem area-billing-and-spray-records, play.google.com com.ecorprx.agridrone, agridrone.ecorprx.com, play.google.com com.edrones.user",fetch,ok,5
+S42,india,en,alternative,fetch skyspray.in/partners/government-programmes-and-csr and kisankendra.com/schemes/drone-spraying-sahay-gujarat and skillupbihar Bihar drone chhidkav anudan page,fetch,ok,3
+S43,india,hi,platform,"fetch https://onlinedbtagriservice.bihar.gov.in/pp/ and /pp/InputFormDrone.aspx (Bihar plant protection portal, Hindi)",fetch,ok,1

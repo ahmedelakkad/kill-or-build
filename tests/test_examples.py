@@ -19,6 +19,13 @@ EXPECTED = {
     "india-spray-drone-operator-jobs": "CROWDED",
     "uk-landlord-renters-rights-compliance": "CROWDED",
     "brazil-craft-brewery-batch-and-compliance": "CROWDED",
+    # Angles of the crowded examples, checked as ideas of their own (pivot_of points at the parent).
+    "subsidy-claim-and-acreage-proof-records-for-agencies-doing": "SURVIVES",
+    "flight-log-and-field-verification-of-subsidised-drone": "SURVIVES",
+    "proof-of-service-and-evidence-record-for-small-landlords": "CROWDED",
+    "white-label-landlord-compliance-tracker-for-landlord": "SURVIVES",
+    "contract-production-records-for-brazilian-host-breweries": "SURVIVES",
+    "marketplace-matching-cigano-beer-brands-with-mapa-licensed": "SURVIVES",
 }
 
 
@@ -37,6 +44,16 @@ class ExampleTests(unittest.TestCase):
                     r = kob.compute(ws / "ideas" / slug, ws)
                     self.assertEqual(r["verdict"], verdict)
                     self.assertFalse(r.get("errors"), r.get("errors"))
+
+    def test_every_crowded_example_has_checked_angles(self):
+        for slug, verdict in EXPECTED.items():
+            saved = json.loads((EXAMPLES / "ideas" / slug / "verdict.json").read_text(encoding="utf-8"))
+            if verdict == "CROWDED" and not saved.get("pivot_of"):
+                with self.subTest(slug=slug):
+                    self.assertTrue(saved["pains"])
+                    checked = [a for a in saved["angles"] if a["verdict"]]
+                    self.assertGreaterEqual(len(checked), 2)
+                    self.assertTrue(saved["best_angle"])
 
     def test_committed_verdict_files_match(self):
         for slug, verdict in EXPECTED.items():

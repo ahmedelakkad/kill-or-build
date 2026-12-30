@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-20",
+  "checked_on": "2026-12-30",
   "flags": {
     "platform_native": {
       "status": "not_found",
@@ -84,8 +84,88 @@
     "evidence": [],
     "note": "Founder profile in config.json is empty: no edge on file."
   },
-  "next_test": "Before building: 15 calls with English landlords of 1-5 properties who already use Landlord Studio, August or a free tracker. Ask what they did for the last Section 8 or PRS Database step and what broke. Build only if 5+ name the same unsolved step, or a landlord association or deposit scheme agrees to distribute.",
+  "next_test": "Before building: 15 calls with English landlords of 1-5 properties who already use Landlord Studio, August or a free tracker. Ask what they did for the last Section 8 or PRS Database step and what broke. Build only if 5+ name the same unsolved step, or a landlord association or deposit scheme agrees to distribute. Pains check (2026-12-30): if testing an angle instead, the white-label angle (SURVIVES, 0 direct UK rivals) is the cheapest to test: 10 calls with UK landlord associations, deposit schemes or insurers that do not already run their own tracker; pass if 3+ would pay and 1+ agrees to a paid 25-member pilot.",
   "classification_rule": "A rival is direct if a UK small landlord can sign up (free or paid) for software that tracks their property compliance obligations/certificate deadlines AND stores documents/evidence. Full landlord-management apps aimed at self-managing small UK landlords that include compliance tracking + document storage count as direct. Guidance-only checklists are diy; letting agents/audit services are indirect; accounting-only landlord apps are adjacent.",
-  "premortem": "We skipped this idea. A year later someone else won with it. Why? (1) Most rivals are tiny or bundled: most standalone RRA trackers launched in 2026 with 0-2 app ratings, so 'saturation' is a crowd of near-zero-adoption entrants and a focused, well-distributed one (via a landlord association, broker or deposit scheme) still took the category. (2) The PRS Database rollout (Dec 2026 to Nov 2027) and Ombudsman/Decent Homes phases kept generating new obligations, and the winner shipped those evidence flows first, leapfrogging general landlord apps. (3) Bundled incumbents (Landlord Studio, August) are accounting/MTD-first; a compliance-first product with legal-grade proof of service won landlords afraid of failed Section 8 claims. Why it is CROWDED, not SURVIVES: 12 live same-buyer direct rivals exist, several free for 1-3 properties, two with real UK app adoption (Landlord Studio 181 ratings, August 54 ratings plus seed funding), plus OpenRent's free reminders; none of the three reasons is backed by a gap signal (demand or review row) for a specific segment.",
-  "dissent": "Strongest case for SURVIVES/PIVOT: adoption evidence is thin outside two bundled apps (Landlord Studio, August); most RRA-specific trackers are 2026 launches with 0-2 ratings, so supply is crowded but demand saturation is unproven. The RRA plus the PRS Database (paid per-property registration, regional deadlines to Nov 2027) is a fresh legally forced trigger for nearly all English landlords, and distribution, not product, will decide the winner; a founder with a landlord audience or a deposit-scheme/insurer partnership could still win. But the founder profile in config.json is empty, so no asset evidences that advantage."
+  "pains": [
+    {
+      "pain": "Documents are hard to find and fix: 'Documents don't seem to be organised into any order other than when they were uploaded' (Landlord Studio); editing one 'means deleting and re-uploading' (August).",
+      "evidence": [
+        "E29",
+        "E30"
+      ]
+    },
+    {
+      "pain": "Too expensive for 1-3 properties: small landlords 'still need a platform for small landlord 2 to 3 properties, competitively priced' (Landlord Vision); '£19 a month for tracking a few files... £5 a month maybe'. Some say diary reminders are enough.",
+      "evidence": [
+        "E32",
+        "E38",
+        "E37"
+      ]
+    },
+    {
+      "pain": "Non-standard lets don't fit: 'Does not support rent a room' (Hammock); 'I have a mix of limited company properties and private properties. It's not at all suited' (Landlord Studio); lodger and company-let landlords say tools and the PRS Database assume one whole-property tenancy.",
+      "evidence": [
+        "E34",
+        "E31",
+        "E35",
+        "E39"
+      ]
+    },
+    {
+      "pain": "Landlords don't trust new RRA compliance apps to get the law right: 'only 1 didn't have a glaringly obvious mistake... A fair few would have gained you a £7,000 fine'.",
+      "evidence": [
+        "E36"
+      ]
+    }
+  ],
+  "angles": [
+    {
+      "angle": "Proof-of-service and evidence record: log what was served to each tenant, when, how and with what proof, and export an evidence pack for a Section 8 claim or council check.",
+      "change": "job",
+      "buyer": "UK private landlord (individual) with 1-5 let properties in England, self-managing",
+      "evidence": [
+        "E29",
+        "E30",
+        "E36"
+      ],
+      "why": "Customers of the two biggest rivals complain about weak document handling, and since May 2026 every possession claim goes through Section 8, where proof of service matters. Checked: CROWDED, 12 live direct rivals already sell this.",
+      "slug": "proof-of-service-and-evidence-record-for-small-landlords"
+    },
+    {
+      "angle": "White-label compliance tracker sold to landlord associations, deposit schemes and landlord insurers, who give it to their members under their own brand.",
+      "change": "buyer",
+      "buyer": "UK landlord membership body, tenancy deposit scheme or landlord insurer serving small private landlords in England",
+      "evidence": [
+        "E32",
+        "E37",
+        "E38"
+      ],
+      "why": "Small landlords won't pay £8-£19 a month and many think reminders are enough, so let an organisation that already has them pay. Checked: SURVIVES with 0 direct UK rivals, but NRLA, TLA and the mydeposits/Total Landlord group already built their own tools.",
+      "slug": "white-label-landlord-compliance-tracker-for-landlord"
+    },
+    {
+      "angle": "Compliance tracker for resident landlords with lodgers and rent-a-room lets, whose duties differ from a whole-property assured tenancy.",
+      "change": "segment",
+      "buyer": "Resident landlord in England letting a room to a lodger",
+      "evidence": [
+        "E34",
+        "E35",
+        "E39"
+      ],
+      "why": "A paying customer says a landlord app does not support rent a room, and a lodger landlord found OpenRent's tools built for a whole-property tenancy. Not yet checked; replies say lodger landlords may not need a tool at all.",
+      "slug": ""
+    },
+    {
+      "angle": "Compliance tracker for landlords with a mix of personal and limited-company properties, keeping duties and records per owner entity.",
+      "change": "segment",
+      "buyer": "Self-managing landlord in England holding properties both personally and through a limited company",
+      "evidence": [
+        "E31"
+      ],
+      "why": "A Landlord Studio customer says the app is 'not at all suited' to mixed company and private ownership. One review only; not yet checked.",
+      "slug": ""
+    }
+  ],
+  "premortem": "We skipped this idea. A year later someone else won with it. Why? (1) Most rivals are tiny or bundled: most standalone RRA trackers launched in 2026 with 0-2 app ratings, so 'saturation' is a crowd of near-zero-adoption entrants and a focused, well-distributed one (via a landlord association, broker or deposit scheme) still took the category. (2) The PRS Database rollout (Dec 2026 to Nov 2027) and Ombudsman/Decent Homes phases kept generating new obligations, and the winner shipped those evidence flows first, leapfrogging general landlord apps. (3) Bundled incumbents (Landlord Studio, August) are accounting/MTD-first; a compliance-first product with legal-grade proof of service won landlords afraid of failed Section 8 claims. Why it is CROWDED, not SURVIVES: 12 live same-buyer direct rivals exist, several free for 1-3 properties, two with real UK app adoption (Landlord Studio 181 ratings, August 54 ratings plus seed funding), plus OpenRent's free reminders; none of the three reasons is backed by a gap signal (demand or review row) for a specific segment. Pains check (2026-12-30): the complaints found (messy document stores, price for 1-3 properties, no support for lodgers or mixed company ownership) fit reason (3), but the proof-of-service angle came out CROWDED too: 12 live tools already sell a served-document record.",
+  "dissent": "Strongest case for SURVIVES/PIVOT: adoption evidence is thin outside two bundled apps (Landlord Studio, August); most RRA-specific trackers are 2026 launches with 0-2 ratings, so supply is crowded but demand saturation is unproven. The RRA plus the PRS Database (paid per-property registration, regional deadlines to Nov 2027) is a fresh legally forced trigger for nearly all English landlords, and distribution, not product, will decide the winner; a founder with a landlord audience or a deposit-scheme/insurer partnership could still win. But the founder profile in config.json is empty, so no asset evidences that advantage. Pains check (2026-12-30): one angle survived. No vendor sells a white-label tracker to UK landlord associations, deposit schemes or insurers, which fits the distribution point above. But NRLA, TLA and the mydeposits/Total Landlord group already built their own, so that buyer pool may be small."
 }

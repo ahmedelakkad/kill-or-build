@@ -1,0 +1,125 @@
+{
+  "slug": "subsidy-claim-and-acreage-proof-records-for-agencies-doing",
+  "title": "Subsidy-claim and acreage-proof records for agencies doing state-subsidised drone spraying, India",
+  "regions": [
+    "global",
+    "india"
+  ],
+  "verdict": "SURVIVES",
+  "confirmed_kill_flags": [],
+  "crowded": false,
+  "market_shape": "",
+  "unsupported_kill_flags": [],
+  "unknown_kill_flags": [],
+  "warnings": [],
+  "direct_same_buyer": 0,
+  "direct_with_traction": 0,
+  "direct_names": [],
+  "direct_rivals": [],
+  "prelaunch_rivals": [],
+  "platform_native": [],
+  "platform_overlap": [
+    "Bihar Agriculture Department portal",
+    "DJI"
+  ],
+  "coverage": {
+    "global/en": 10,
+    "india/en": 21,
+    "india/hi": 6
+  },
+  "coverage_missing": [],
+  "failed_searches": [
+    "S39"
+  ],
+  "wedge": "",
+  "no_wedge_reason": "",
+  "founder_resources": "unknown",
+  "open_questions": [],
+  "questions_for_user": [
+    "What do you or your company already have for this idea: skills, team, budget, customers, supply, audience or partners?"
+  ],
+  "todo": [],
+  "edge": "",
+  "next_test": "First ask the user what they have for this. Then, in one week, call the four Bihar scheme providers named on public pages (E2) and 10 Haryana or other state per-acre scheme operators found through state agriculture department notices. Ask how many claims they filed last season, how many were rejected or delayed and who prepares them. Continue only if 3+ say rejected or late claims cost them money and 2+ agree to a paid pilot for the coming season.",
+  "classification_rule": "Direct only if an agency can use it to build per-farmer subsidy claim records for a state per-acre scheme (farmer and state share split, farmer consent, Aadhaar or DBT id, geo-tagged proof, upload-ready claim list). Operator job tools that only bill per acre or keep spray records are adjacent (they sell the parent job to this buyer and could add a claim pack). State portals that receive the proof are platform_native partial overlaps. Networks that only run their own jobs (Leher, Sky Spray, FieldTrack Air) are adjacent with same_buyer=no.",
+  "pivot_of": "india-spray-drone-operator-jobs",
+  "pains": [],
+  "angles": [],
+  "best_angle": "",
+  "checked_on": "2026-12-30",
+  "stale": false,
+  "errors": [],
+  "notes": [
+    "region pack 'india' is an unverified draft",
+    "founder resources unknown: no edge, reach or capability was judged. Ask the user before acting on this verdict; the next test should start by confirming what they have",
+    "SURVIVES with 7 same-buyer rivals explained as not direct in 'not_direct'. Say so in the report"
+  ],
+  "flags": {
+    "platform_native": {
+      "status": "not_found",
+      "evidence": [
+        "E22",
+        "E17"
+      ],
+      "note": "Partial overlap only: Bihar's own plant protection portal hosts the drone spraying application and receives the provider's bill, Aadhaar and geo-tag photo (E22, E1), but it does not capture the proof in the field or keep the agency's per-farmer claim list. DJI's government supervision platform does this kind of job only in China (E17, region gap)."
+    },
+    "saturated": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "0 live same-buyer rivals (threshold 5)"
+    },
+    "dominant_incumbent": {
+      "status": "not_found",
+      "evidence": [
+        "E7",
+        "E10"
+      ],
+      "note": "No one owns subsidy-claim records for Indian agencies. The nearest tools (BhuMeet, Drocon) sell the parent job and show small adoption (BhuMeet DSP 500+ downloads)."
+    },
+    "done_for_you_labour": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "Software for claim records and proof capture; value is not delivered by founder hours per client."
+    },
+    "regulatory_blocker": {
+      "status": "not_found",
+      "evidence": [
+        "E21",
+        "E1"
+      ],
+      "note": "DGCA pilot and drone rules bind the operator, not a records vendor (E21). The state sets the proof format and pays through SNA-SPARSH (E1); the product must follow it but is not blocked by it."
+    },
+    "tarpit": {
+      "status": "not_found",
+      "evidence": [
+        "IDEA",
+        "E7"
+      ],
+      "note": "Not a feature funded incumbents already sell: BhuMeet only has an optional per-chemical subsidy value (E7). Risk noted: it is a small step for them to add a claim pack."
+    },
+    "precedent_failure": {
+      "status": "not_found",
+      "evidence": [
+        "E19"
+      ],
+      "note": "GuruDrone, a Haryana drone-as-a-service spraying platform, is marked deadpooled (E19) but no reason is given and it was a service, not claim software."
+    },
+    "platform_dependency": {
+      "status": "not_found",
+      "evidence": [
+        "E22"
+      ],
+      "note": "Must export to each state's portal format (E22), but runs on its own; a portal change means a new export, not a dead product."
+    },
+    "ai_commodity": {
+      "status": "not_found",
+      "evidence": [],
+      "note": "Needs field capture (geo-tagged photo, farmer consent) and a running claim ledger per scheme; a general AI assistant prompt does not do that."
+    },
+    "unreachable_buyer": {
+      "status": "unknown",
+      "evidence": [],
+      "note": "Founder resources are Unknown (not provided). Buyers are few and named in some states (four Bihar providers, E2), but reach was not judged."
+    }
+  }
+}
